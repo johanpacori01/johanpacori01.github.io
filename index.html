@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michael Arapa | Certificados</title>
+<meta name="description" content="Certificados e formação complementar de Michael Johan Pacori Arapa, Engenharia Civil de Infraestrutura (UNILA).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#5c6670,#9fb0bb);--rule:light-dark(#d9dee2,#2a3a44);--pane:light-dark(#e3ecf0,#17252d);--slate:light-dark(#2e6f8e,#7fb6d0);--red:#e3120b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Source Serif 4",Georgia,serif}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,18px)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:0}
+.tab{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:6px 12px 5px;letter-spacing:.01em}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:end;padding:34px 0 30px;border-bottom:2px solid var(--ink)}
+.hero h1{margin:0;font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:600;text-wrap:balance}
+.hero .sub{margin:10px 0 0;font-size:17px;color:var(--mut)}
+.hero .lead{margin:18px 0 0;max-width:60ch;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
+.kpis>div{padding:14px 0 12px;border-bottom:1px solid var(--rule)}
+.kpis>div:nth-child(odd){padding-right:16px;border-right:1px solid var(--rule)}
+.kpis>div:nth-child(even){padding-left:16px}
+.kn{font:600 clamp(30px,3.6vw,40px)/1 "Source Serif 4",Georgia,serif}
+.kl{font-size:13px;color:var(--mut);margin-top:6px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<header class="wrap top">
+  <span class="tab">Formação complementar</span>
+  <div class="hero">
+    <div>
+      <h1 class="serif">Michael Johan Pacori Arapa</h1>
+      <p class="sub">Engenharia Civil de Infraestrutura · Universidade Federal da Integração Latino-Americana (UNILA)</p>
+      <p class="lead">Registro dos cursos, palestras, eventos e projetos de iniciação científica que complementam a graduação. Selecione qualquer item para ver o documento original.</p>
+    </div>
+    <div class="kpis">
+      <div><div class="kn" id="kN">–</div><div class="kl">documentos</div></div>
+      <div><div class="kn" id="kH">–</div><div class="kl">horas em cursos, palestras e eventos</div></div>
+      <div><div class="kn" id="kI">–</div><div class="kl">horas em iniciação científica</div></div>
+      <div><div class="kn" id="kY">–</div><div class="kl">período</div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.areas{padding-block:34px 10px}
+.areas h2,.list h2{font:600 24px/1.2 "Source Serif 4",Georgia,serif;margin:0}
+.areas .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px}
+.areas .hd p{margin:0;font-size:14px;color:var(--mut)}
+.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:4px 14px;align-items:center;width:100%;padding:11px 8px;border:0;border-top:1px solid var(--rule);background:none;text-align:left;cursor:pointer;min-height:44px}
+.ar:hover{background:var(--pane)}
+.ar[aria-pressed=true]{background:var(--pane);box-shadow:inset 3px 0 0 var(--red)}
+.ar .nm{font-weight:500;font-size:15px}
+.ar .st{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap}
+.ar .tr{grid-column:1/-1;height:4px;background:var(--rule)}
+.ar .tr i{display:block;height:100%;background:var(--slate)}
+@media(max-width:760px){.ag{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap areas">
+  <div class="hd"><h2>Áreas de atuação</h2><p>Horas de cursos, palestras e eventos por área. Selecione uma área para filtrar.</p></div>
+  <div class="ag" id="areas"></div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--rule);margin-top:26px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:10px}
+.bar input,.bar select{height:44px;font-size:16px;padding:0 12px;border:1px solid var(--rule);border-radius:3px;background:var(--bg)}
+.bar input{flex:1 1 260px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.seg button{height:42px;padding:0 14px;border:0;background:none;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#clr{height:44px;padding:0 12px;border:0;background:none;color:var(--red);cursor:pointer;font-size:14px;font-weight:500}
+.cnt{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<div class="bar"><div class="wrap">
+  <input id="q" type="search" placeholder="Buscar por tema ou instituição" aria-label="Buscar">
+  <select id="tp" aria-label="Tipo de atividade"><option value="">Todos os tipos</option></select>
+  <select id="so" aria-label="Ordenar">
+    <option value="data:-1">Mais recentes</option><option value="data:1">Mais antigos</option>
+    <option value="horas:-1">Maior carga horária</option><option value="nome:1">Nome (A a Z)</option><option value="tipo:1">Tipo</option>
+  </select>
+  <div class="seg" role="group" aria-label="Agrupar"><button id="vG" aria-pressed="true">Por área</button><button id="vL" aria-pressed="false">Lista única</button></div>
+  <button id="clr" hidden>Limpar filtros</button>
+  <span class="cnt" id="cnt"></span>
+</div></div>
+
+<style>
+.list{padding-block:8px 56px}
+.grp{margin-top:34px}
+.grp .gh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.grp .gh small{font-size:14px;color:var(--mut)}
+.it{display:grid;grid-template-columns:6.6em 92px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--rule);cursor:pointer;text-decoration:none;color:inherit}
+.it:hover{background:var(--pane)}
+.it .dt{font-size:14px;color:var(--mut);white-space:nowrap}
+.it img{width:92px;height:64px;object-fit:cover;object-position:top;border:1px solid var(--rule);background:#fff;display:block}
+.it .ti{font:500 18px/1.3 "Source Serif 4",Georgia,serif}
+.it .me{font-size:14px;color:var(--mut);margin-top:3px}
+.it .rt{text-align:right;white-space:nowrap}
+.it .ty{font-size:13px;font-weight:600;color:var(--slate)}
+.it .hr{font-size:14px;margin-top:2px}
+.it .ar2{display:none}
+.none{padding:40px 0;color:var(--mut)}
+@media(max-width:700px){.it{grid-template-columns:76px minmax(0,1fr);gap:6px 14px;align-items:start}.it img{width:76px;height:54px;grid-row:1/4}.it .dt{grid-column:2;order:-1}.it .rt{grid-column:2;text-align:left;display:flex;gap:10px}.it .hr{margin:0}}
+</style>
+<main class="wrap list" id="out"><p class="none">Carregando…</p></main>
+
+<style>
+.ft{border-top:2px solid var(--ink);padding-block:18px 36px;font-size:13px;color:var(--mut);display:grid;gap:4px}
+</style>
+<footer class="wrap ft">
+  <span>Muitos certificados trazem código de autenticidade do emissor (Even3, SIG/UNILA e outros), que pode ser conferido no documento.</span>
+  <span>Dados pessoais como CPF e matrícula foram ocultados. Em eventos de vários dias, a data indicada é a do primeiro dia. Nas iniciações científicas, a carga horária é o total do período, com 20 h semanais.</span>
+</footer>
+
+<style>
+dialog{border:0;padding:0;width:min(1080px,96vw);max-height:94vh;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(12,18,22,.78)}
+.dh{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-bottom:2px solid var(--ink)}
+.dh h3{margin:0;font:600 21px/1.25 "Source Serif 4",Georgia,serif}
+.dh p{margin:5px 0 0;font-size:14px;color:var(--mut)}
+.dh .x{margin-left:auto;display:flex;gap:6px;flex:none}
+.dh button{width:44px;height:44px;border:1px solid var(--rule);background:none;cursor:pointer;font-size:18px}
+.dv{overflow:auto;max-height:calc(94vh - 96px);background:var(--pane);padding:16px;text-align:center}
+.dv img{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+</style>
+<dialog id="dlg" aria-labelledby="dT">
+  <div class="dh"><div><h3 id="dT"></h3><p id="dM"></p></div>
+  <div class="x"><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Próximo">›</button><button id="cl" aria-label="Fechar">✕</button></div></div>
+  <div class="dv"><img id="dI" alt=""></div>
+</dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hh=h=>{if(h==null)return'';const m=Math.round(h*60),H=Math.floor(m/60),M=m%60;return M?`${H}h${String(M).padStart(2,'0')}`:`${H}h`};
+const fd=s=>{const[y,m,d]=s.split('-');return`${d}/${m}/${y}`};
+const cap=t=>t.charAt(0)+t.slice(1).toLowerCase();
+const hrs=c=>c.horas!=null?hh(c.horas):(c.horas_txt||'');
+let D=[],view='g',area='',shown=[],cur=-1;
+
+function list(){
+  const q=$('q').value.trim().toLowerCase(),tp=$('tp').value,[k,d]=$('so').value.split(':');
+  return D.filter(c=>(!area||c.esp===area)&&(!tp||c.tipo===tp)&&(!q||(c.nome+' '+c.inst+' '+c.esp).toLowerCase().includes(q)))
+   .sort((a,b)=>k==='horas'?((a.horas??-1)-(b.horas??-1))*d:String(a[k]).localeCompare(String(b[k]),'pt')*d||b.data.localeCompare(a.data));
+}
+const item=c=>{const i=D.indexOf(c);return `<a class="it" href="#" data-i="${i}">
+ <span class="dt">${fd(c.data)}</span>
+ <img src="${esc(c.th)}" alt="" loading="lazy" width="92" height="64">
+ <span><span class="ti">${esc(c.nome)}</span><div class="me">${esc(c.inst)}${view==='l'?' · '+esc(c.esp):''}</div></span>
+ <span class="rt"><div class="ty">${esc(cap(c.tipo))}</div><div class="hr">${esc(hrs(c))}</div></span></a>`};
+
+function render(){
+  const F=list();
+  $('cnt').textContent=`${F.length} de ${D.length}`;
+  $('clr').hidden=!(area||$('tp').value||$('q').value);
+  document.querySelectorAll('.ar').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===area));
+  if(!F.length){shown=[];$('out').innerHTML='<p class="none">Nenhum documento com esses filtros.</p>';return}
+  if(view==='l'){shown=F;$('out').innerHTML=`<section class="grp"><div class="gh"><h2>Todos os documentos</h2></div>${F.map(item).join('')}</section>`;return}
+  const g={};F.forEach(c=>(g[c.esp]=g[c.esp]||[]).push(c));
+  const order=Object.keys(g).sort((a,b)=>g[b].reduce((s,c)=>s+(c.horas||0),0)-g[a].reduce((s,c)=>s+(c.horas||0),0));
+  shown=order.flatMap(e=>g[e]);
+  $('out').innerHTML=order.map(e=>{const n=g[e].length,h=g[e].reduce((s,c)=>s+(c.horas||0),0);
+    return `<section class="grp"><div class="gh"><h2>${esc(e)}</h2><small>${n} ${n>1?'documentos':'documento'} · ${hh(h)}</small></div>${g[e].map(item).join('')}</section>`}).join('');
+}
+function areas(){
+  const g={};D.filter(c=>c.tipo!=='INICIAÇÃO CIENTÍFICA').forEach(c=>{const o=g[c.esp]=g[c.esp]||{n:0,h:0};o.n++;o.h+=c.horas||0});
+  const E=Object.entries(g).sort((a,b)=>b[1].h-a[1].h),mx=E[0][1].h;
+  $('areas').innerHTML=E.map(([e,o])=>`<button class="ar" data-e="${esc(e)}" aria-pressed="false"><span class="nm">${esc(e)}</span><span class="st">${o.n} · ${hh(o.h)}</span><span class="tr"><i style="width:${Math.max(1.5,o.h/mx*100).toFixed(1)}%"></i></span></button>`).join('');
+  
+}
+function openC(i){
+  const c=D[i];cur=shown.indexOf(c);
+  $('dT').textContent=c.nome;
+  $('dM').textContent=[cap(c.tipo),c.esp,fd(c.data),hrs(c),c.inst].filter(Boolean).join(' · ');
+  $('dI').src=c.img;$('dI').alt='Documento: '+c.nome;
+  if(!$('dlg').open)$('dlg').showModal();
+}
+function step(d){if(!shown.length)return;cur=(cur+d+shown.length)%shown.length;openC(D.indexOf(shown[cur]))}
+
+$('out').addEventListener('click',e=>{const a=e.target.closest('.it');if(a){e.preventDefault();openC(+a.dataset.i)}});
+$('areas').addEventListener('click',e=>{const b=e.target.closest('.ar');if(!b)return;area=area===b.dataset.e?'':b.dataset.e;render();$('out').scrollIntoView({behavior:'smooth',block:'start'})});
+['q','tp','so'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));
+$('clr').addEventListener('click',()=>{area='';$('q').value='';$('tp').value='';render()});
+const setV=v=>{view=v;$('vG').setAttribute('aria-pressed',v==='g');$('vL').setAttribute('aria-pressed',v==='l');render()};
+$('vG').addEventListener('click',()=>setV('g'));$('vL').addEventListener('click',()=>setV('l'));
+$('cl').addEventListener('click',()=>$('dlg').close());$('pv').addEventListener('click',()=>step(-1));$('nx').addEventListener('click',()=>step(1));
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+document.addEventListener('keydown',e=>{if(!$('dlg').open)return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+fetch('certs.json').then(r=>r.json()).then(d=>{
+  D=d;
+  $('kN').textContent=D.length;
+  const IC=c=>c.tipo==='INICIAÇÃO CIENTÍFICA',nf=n=>Math.round(n).toLocaleString('pt-BR');
+  $('kH').textContent=nf(D.filter(c=>!IC(c)).reduce((s,c)=>s+(c.horas||0),0));
+  $('kI').textContent=nf(D.filter(IC).reduce((s,c)=>s+(c.horas||0),0));
+  const ys=D.map(c=>+c.data.slice(0,4));$('kY').textContent=`${Math.min(...ys)}–${Math.max(...ys)}`;
+  [...new Set(D.map(c=>c.tipo))].sort((a,b)=>a.localeCompare(b,'pt')).forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=cap(t);$('tp').appendChild(o)});
+  areas();render();
+}).catch(()=>{$('out').innerHTML='<p class="none">Não foi possível carregar os documentos.</p>'});
+}
+</script>
+</body>
+</html>
