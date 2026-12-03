@@ -187,6 +187,7 @@ function openC(i){
   $('dM').textContent=[cap(c.tipo),c.esp,fd(c.data),hrs(c),c.inst].filter(Boolean).join(' · ');
   $('dI').src=c.img;$('dI').alt='Documento: '+c.nome;
   if(!$('dlg').open)$('dlg').showModal();
+  try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'certificado: '+c.nome,title:c.nome,event:true})}catch(_){}
 }
 function step(d){if(!shown.length)return;cur=(cur+d+shown.length)%shown.length;openC(D.indexOf(shown[cur]))}
 
@@ -212,5 +213,6 @@ fetch('certs.json').then(r=>r.json()).then(d=>{
 }).catch(()=>{$('out').innerHTML='<p class="none">Não foi possível carregar os documentos.</p>'});
 }
 </script>
+<script data-goatcounter="https://michael01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
