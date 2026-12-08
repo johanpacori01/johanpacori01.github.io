@@ -192,7 +192,7 @@ function openC(i){
   $('dT').textContent=c.nome;
   $('dM').textContent=[cap(c.tipo),c.esp,fd(c.data),hrs(c),c.inst].filter(Boolean).join(' · ');
   $('dI').hidden=!c.img;$('dN').hidden=!!c.img;
-  if(c.img){$('dI').src=c.img;$('dI').alt='Documento: '+c.nome}else{$('dI').removeAttribute('src');$('dN').textContent='Iniciação científica concluída, com relatório final entregue. O certificado ficará disponível aqui a partir de '+(c.aviso||'')+'.'}
+  if(c.img){$('dI').src=c.img;$('dI').alt='Documento: '+c.nome}else{$('dI').removeAttribute('src');$('dN').textContent='Iniciação científica concluída. O certificado ficará disponível aqui a partir de '+(c.aviso||'')+'.'}
   if(!$('dlg').open)$('dlg').showModal();
   try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'certificado: '+c.nome,title:c.nome,event:true})}catch(_){}
 }
