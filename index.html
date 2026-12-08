@@ -111,6 +111,8 @@ button,input,select{font:inherit;color:inherit}
 .it .ty{font-size:13px;font-weight:600;color:var(--slate)}
 .it .hr{font-size:14px;margin-top:2px}
 .it .ar2{display:none}
+.ph{width:92px;height:64px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.25;padding:4px;border:1px dashed var(--slate);color:var(--slate);background:var(--pane)}
+@media(max-width:700px){.ph{width:76px;height:54px;grid-row:1/4;font-size:10px}}
 .none{padding:40px 0;color:var(--mut)}
 @media(max-width:700px){.it{grid-template-columns:76px minmax(0,1fr);gap:6px 14px;align-items:start}.it img{width:76px;height:54px;grid-row:1/4}.it .dt{grid-column:2;order:-1}.it .rt{grid-column:2;text-align:left;display:flex;gap:10px}.it .hr{margin:0}}
 </style>
@@ -133,12 +135,13 @@ dialog::backdrop{background:rgba(12,18,22,.78)}
 .dh .x{margin-left:auto;display:flex;gap:6px;flex:none}
 .dh button{width:44px;height:44px;border:1px solid var(--rule);background:none;cursor:pointer;font-size:18px}
 .dv{overflow:auto;max-height:calc(94vh - 96px);background:var(--pane);padding:16px;text-align:center}
+.dn{max-width:52ch;margin:40px auto;padding:22px 24px;background:var(--bg);border:1px solid var(--rule);font-size:16px;text-align:left}
 .dv img{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
 </style>
 <dialog id="dlg" aria-labelledby="dT">
   <div class="dh"><div><h3 id="dT"></h3><p id="dM"></p></div>
   <div class="x"><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Próximo">›</button><button id="cl" aria-label="Fechar">✕</button></div></div>
-  <div class="dv"><img id="dI" alt=""></div>
+  <div class="dv"><img id="dI" alt=""><p id="dN" class="dn" hidden></p></div>
 </dialog>
 
 <script>
@@ -158,7 +161,7 @@ function list(){
 }
 const item=c=>{const i=D.indexOf(c);return `<a class="it" href="#" data-i="${i}">
  <span class="dt">${fd(c.data)}</span>
- <img src="${esc(c.th)}" alt="" loading="lazy" width="92" height="64">
+ ${c.th?`<img src="${esc(c.th)}" alt="" loading="lazy" width="92" height="64">`:`<span class="ph">Certificado em ${esc(c.aviso||"breve")}</span>`}
  <span><span class="ti">${esc(c.nome)}</span><div class="me">${esc(c.inst)}${view==='l'?' · '+esc(c.esp):''}</div></span>
  <span class="rt"><div class="ty">${esc(cap(c.tipo))}</div><div class="hr">${esc(hrs(c))}</div></span></a>`};
 
@@ -185,7 +188,8 @@ function openC(i){
   const c=D[i];cur=shown.indexOf(c);
   $('dT').textContent=c.nome;
   $('dM').textContent=[cap(c.tipo),c.esp,fd(c.data),hrs(c),c.inst].filter(Boolean).join(' · ');
-  $('dI').src=c.img;$('dI').alt='Documento: '+c.nome;
+  $('dI').hidden=!c.img;$('dN').hidden=!!c.img;
+  if(c.img){$('dI').src=c.img;$('dI').alt='Documento: '+c.nome}else{$('dI').removeAttribute('src');$('dN').textContent='Iniciação científica concluída, com relatório final entregue. O certificado é emitido ao fim do período oficial da bolsa e ficará disponível aqui a partir de '+(c.aviso||'')+'.'}
   if(!$('dlg').open)$('dlg').showModal();
   try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'certificado: '+c.nome,title:c.nome,event:true})}catch(_){}
 }
