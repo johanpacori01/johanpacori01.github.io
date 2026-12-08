@@ -65,6 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .ar .st{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap}
 .ar .tr{grid-column:1/-1;height:4px;background:var(--rule)}
 .ar .tr i{display:block;height:100%;background:var(--slate)}
+.ar.ic{grid-column:1/-1;border-top:2px solid var(--ink)}.ar.ic .nm{font-weight:600}.ar.ic .tr i{background:var(--red)}
 @media(max-width:760px){.ag{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="wrap areas">
@@ -123,7 +124,7 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <footer class="wrap ft">
   <span>Muitos certificados trazem código de autenticidade do emissor (Even3, SIG/UNILA e outros), que pode ser conferido no documento.</span>
-  <span>Dados pessoais como CPF e matrícula foram ocultados. Em eventos de vários dias, a data indicada é a do primeiro dia. Nas iniciações científicas, a carga horária é o total do período, com 20 h semanais.</span>
+  <span>Dados pessoais como CPF e matrícula foram ocultados. Em eventos de vários dias, a data indicada é a do primeiro dia. Nas iniciações científicas, a carga horária é o total do período.</span>
 </footer>
 
 <style>
@@ -153,10 +154,11 @@ const fd=s=>{const[y,m,d]=s.split('-');return`${d}/${m}/${y}`};
 const cap=t=>t.charAt(0)+t.slice(1).toLowerCase();
 const hrs=c=>c.horas!=null?hh(c.horas):(c.horas_txt||'');
 let D=[],view='g',area='',shown=[],cur=-1;
+const ICT='INICIAÇÃO CIENTÍFICA',ICK='__ic';
 
 function list(){
   const q=$('q').value.trim().toLowerCase(),tp=$('tp').value,[k,d]=$('so').value.split(':');
-  return D.filter(c=>(!area||c.esp===area)&&(!tp||c.tipo===tp)&&(!q||(c.nome+' '+c.inst+' '+c.esp).toLowerCase().includes(q)))
+  return D.filter(c=>(!area||(area===ICK?c.tipo===ICT:c.esp===area))&&(!tp||c.tipo===tp)&&(!q||(c.nome+' '+c.inst+' '+c.esp).toLowerCase().includes(q)))
    .sort((a,b)=>k==='horas'?((a.horas??-1)-(b.horas??-1))*d:String(a[k]).localeCompare(String(b[k]),'pt')*d||b.data.localeCompare(a.data));
 }
 const item=c=>{const i=D.indexOf(c);return `<a class="it" href="#" data-i="${i}">
@@ -172,7 +174,7 @@ function render(){
   document.querySelectorAll('.ar').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===area));
   if(!F.length){shown=[];$('out').innerHTML='<p class="none">Nenhum documento com esses filtros.</p>';return}
   if(view==='l'){shown=F;$('out').innerHTML=`<section class="grp"><div class="gh"><h2>Todos os documentos</h2></div>${F.map(item).join('')}</section>`;return}
-  const g={};F.forEach(c=>(g[c.esp]=g[c.esp]||[]).push(c));
+  const g={};F.forEach(c=>{const k=area===ICK?'Iniciação científica':c.esp;(g[k]=g[k]||[]).push(c)});
   const order=Object.keys(g).sort((a,b)=>g[b].reduce((s,c)=>s+(c.horas||0),0)-g[a].reduce((s,c)=>s+(c.horas||0),0));
   shown=order.flatMap(e=>g[e]);
   $('out').innerHTML=order.map(e=>{const n=g[e].length,h=g[e].reduce((s,c)=>s+(c.horas||0),0);
@@ -181,7 +183,8 @@ function render(){
 function areas(){
   const g={};D.filter(c=>c.tipo!=='INICIAÇÃO CIENTÍFICA').forEach(c=>{const o=g[c.esp]=g[c.esp]||{n:0,h:0};o.n++;o.h+=c.horas||0});
   const E=Object.entries(g).sort((a,b)=>b[1].h-a[1].h),mx=E[0][1].h;
-  $('areas').innerHTML=E.map(([e,o])=>`<button class="ar" data-e="${esc(e)}" aria-pressed="false"><span class="nm">${esc(e)}</span><span class="st">${o.n} · ${hh(o.h)}</span><span class="tr"><i style="width:${Math.max(1.5,o.h/mx*100).toFixed(1)}%"></i></span></button>`).join('');
+  const I=D.filter(c=>c.tipo===ICT),Ih=I.reduce((s,c)=>s+(c.horas||0),0);
+  $('areas').innerHTML=(I.length?`<button class="ar ic" data-e="${ICK}" aria-pressed="false"><span class="nm">Iniciação científica</span><span class="st">${I.length} · ${hh(Ih)}</span><span class="tr"><i style="width:100%"></i></span></button>`:'')+E.map(([e,o])=>`<button class="ar" data-e="${esc(e)}" aria-pressed="false"><span class="nm">${esc(e)}</span><span class="st">${o.n} · ${hh(o.h)}</span><span class="tr"><i style="width:${Math.max(1.5,o.h/mx*100).toFixed(1)}%"></i></span></button>`).join('');
   
 }
 function openC(i){
