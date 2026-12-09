@@ -100,7 +100,7 @@
     "status_label": "Status",
     "status": "Final stage · graduation ceremony (colação de grau) expected in late February 2027",
     "tcc_label": "Undergraduate thesis (TCC)",
-    "tcc_gloss": "Effect of water treatment plant sludge on the microstructure, mineralogy and hydraulic conductivity of a compacted soil used as a bottom liner in sanitary landfills."
+    "tcc_gloss": "Influence of water treatment plant sludge on the microstructure, mineralogy and hydraulic conductivity of a compacted soil for sealing the bottom of sanitary landfills."
   },
   "experience": {
     "title": "Experience",
@@ -384,8 +384,7 @@
     ],
     "skills": "Skills",
     "skills_list": [
-      "AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project.",
-      "Microsoft Office.",
+      "AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project and Microsoft Office.",
       "Construction planning and management with Gantt charts and line of balance.",
       "Laboratory and field soil testing under ABNT and DNIT standards:",
       "Soil testing and geotechnical knowledge.",
@@ -396,7 +395,7 @@
       "Organization, critical analysis and attention to detail.",
       "Adaptability and continuous learning."
     ],
-    "skills_tests_index": 3,
+    "skills_tests_index": 2,
     "skills_tests": "moisture content, particle size distribution, Atterberg limits, compaction test, ISC/CBR, in-place density and hydraulic conductivity (triaxial).",
     "availability": "Availability",
     "availability_value": "42 hours per week",

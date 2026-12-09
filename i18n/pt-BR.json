@@ -382,8 +382,7 @@
     ],
     "skills": "Competências",
     "skills_list": [
-      "AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project.",
-      "Pacote Office.",
+      "AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project e Pacote Office.",
       "Planejamento e gestão de obras com diagrama de Gantt e linha de balanço.",
       "Ensaios de solos em laboratório e em campo conforme normas ABNT e DNIT:",
       "Ensaios de solos e conhecimentos em geotecnia.",
@@ -394,7 +393,7 @@
       "Organização, análise crítica e atenção aos detalhes.",
       "Facilidade de adaptação e aprendizado contínuo."
     ],
-    "skills_tests_index": 3,
+    "skills_tests_index": 2,
     "skills_tests": "umidade, granulometria, limites de Atterberg, ensaio de compactação, ISC/CBR, densidade in situ e condutividade hidráulica (triaxial).",
     "availability": "Disponibilidade",
     "availability_value": "42 horas semanais",

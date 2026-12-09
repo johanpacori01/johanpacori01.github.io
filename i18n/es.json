@@ -100,7 +100,7 @@
     "status_label": "Situación",
     "status": "En fase de conclusión · graduación prevista para finales de febrero de 2027",
     "tcc_label": "Trabajo de fin de carrera (TCC)",
-    "tcc_gloss": "Influencia del lodo de plantas de tratamiento de agua en la microestructura, la mineralogía y la conductividad hidráulica de un suelo compactado para impermeabilizar el fondo de rellenos sanitarios."
+    "tcc_gloss": "Influencia del lodo de plantas de tratamiento de agua en la microestructura, mineralogía y conductividad hidráulica de un suelo compactado para impermeabilizar el fondo de rellenos sanitarios."
   },
   "experience": {
     "title": "Experiencia",
@@ -384,8 +384,7 @@
     ],
     "skills": "Competencias",
     "skills_list": [
-      "AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project.",
-      "Paquete Office.",
+      "AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project y Paquete Office.",
       "Planificación y gestión de obras con diagrama de Gantt y línea de balance.",
       "Ensayos de suelos en laboratorio y en campo según las normas ABNT y DNIT:",
       "Ensayos de suelos y conocimientos de geotecnia.",
@@ -396,7 +395,7 @@
       "Organización, análisis crítico y atención al detalle.",
       "Facilidad de adaptación y aprendizaje continuo."
     ],
-    "skills_tests_index": 3,
+    "skills_tests_index": 2,
     "skills_tests": "humedad, granulometría, límites de Atterberg, ensayo de compactación, ISC/CBR, densidad in situ y conductividad hidráulica (triaxial).",
     "availability": "Disponibilidad",
     "availability_value": "42 horas semanales",
