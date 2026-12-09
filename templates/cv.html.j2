@@ -46,13 +46,14 @@ section{margin-top:6.2mm}
 h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin:0 0 2.6mm;padding-bottom:1.5mm;background:linear-gradient(var(--accent),var(--accent)) left bottom/14mm 1.6pt no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% .6pt no-repeat;break-after:avoid}
 .entry{break-inside:avoid;margin-top:3mm}
 .entry:first-of-type{margin-top:0}
+.bar>.dash:first-child>li:first-child{margin-top:0}
 .t{font-weight:600;color:var(--ink);font-size:9.4pt}
 .m{font-size:8.5pt;color:var(--muted);margin-top:.3mm}
 .official{font-style:italic;color:var(--ink);margin-top:.8mm}
 .gloss{color:var(--muted);margin-top:.6mm}
 .desc{margin-top:.8mm}
 .dash li{position:relative;padding-left:4.2mm;margin-top:1mm;break-inside:avoid}
-.dash li::before{content:"";position:absolute;left:.3mm;top:.72em;width:2.4mm;height:.9pt;background:var(--accent)}
+.dash li::before{content:"\2013";position:absolute;left:0;top:0;color:var(--accent);font-weight:600}
 .just,.desc,.official,.gloss,.dash li,.side li,.side li small,.complement{text-align:justify;-webkit-hyphens:manual;hyphens:manual}
 .link{display:inline-block;margin-top:1mm;font-weight:600;color:var(--accent)}
 .nw{white-space:nowrap}
@@ -82,7 +83,6 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
   .m{font-size:13.5px}
   .entry{margin-top:14px}
   .dash li{padding-left:16px;margin-top:6px}
-  .dash li::before{width:9px;height:1.5px}
   .bar{border-left-width:2px;padding-left:12px}
 }
 </style>
@@ -134,7 +134,9 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
 
   <section>
     <h2>{{ t.cvdoc.activities }}</h2>
-    <ul class="dash">{% for b in t.experience["items"][0].bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+    <div class="entry bar">
+      <ul class="dash">{% for b in t.experience["items"][0].bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+    </div>
   </section>
 
   <section>
