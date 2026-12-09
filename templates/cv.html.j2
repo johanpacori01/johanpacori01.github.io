@@ -53,7 +53,7 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
 .desc{margin-top:.8mm}
 .dash li{position:relative;padding-left:4.2mm;margin-top:1mm;break-inside:avoid}
 .dash li::before{content:"";position:absolute;left:.3mm;top:.72em;width:2.4mm;height:.9pt;background:var(--accent)}
-.just{text-align:justify;hyphens:auto}
+.just,.desc,.official,.gloss,.dash li,.side li,.side li small,.complement{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 .link{display:inline-block;margin-top:1mm;font-weight:600;color:var(--accent)}
 .nw{white-space:nowrap}
 .bar{border-left:1.6pt solid var(--accent);padding-left:3mm}
@@ -85,7 +85,6 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
   .dash li{padding-left:16px;margin-top:6px}
   .dash li::before{width:9px;height:1.5px}
   .bar{border-left-width:2px;padding-left:12px}
-  .just{text-align:left;hyphens:manual}
 }
 </style>
 </head>
@@ -166,7 +165,7 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
 
   <section class="entry">
     <h2>{{ t.cvdoc.complementary }}</h2>
-    <p>{{ t.cvdoc.complementary_text }}</p>
+    <p class="complement">{{ t.cvdoc.complementary_text }}</p>
     <a class="link" href="{{ c.site_url }}{{ L.path }}#certificados" target="_top">{{ cert_link_label }}</a>
   </section>
 

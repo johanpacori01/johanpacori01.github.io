@@ -281,6 +281,9 @@ button.it{width:100%;border:0;border-bottom:1px solid var(--line);font:inherit;t
 .cv-loading{position:absolute;left:0;top:0;padding:16px 0;color:var(--muted)}
 .cvp-view.ready .cv-loading{display:none}
 
+/* Texto corrido justificado, com hifenização para evitar buracos entre as palavras */
+.hero-inst,.hero-sum,.lead-text,.grid-resumo p,.tcc .gloss,.exp .dash li,.sec-intro,.p-gloss,.p-dl dd,.page-intro,.cert-notes p,.dn{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+
 /* Janela do certificado */
 dialog{border:0;padding:0;background:#fff;color:var(--body);border-radius:var(--radius);box-shadow:0 30px 80px rgba(1,24,40,.45)}
 dialog::backdrop{background:rgba(1,26,42,.72)}
