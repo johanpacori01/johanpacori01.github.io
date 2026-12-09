@@ -1,0 +1,66 @@
+{
+  "_info": "Dados que NÃO são traduzidos: nomes, instituições, títulos oficiais, contatos e URLs. Os textos traduzidos ficam em pt-BR.json, es.json e en.json.",
+  "name": "Michael Pacori Arapa",
+  "full_name": "Michael Johan Pacori Arapa",
+  "initials": "MP",
+  "site_url": "https://johanpacori01.github.io",
+  "email": "johan.pacori.01@gmail.com",
+  "phone_e164": "+5545998299980",
+  "phone_local": "(45) 99829-9980",
+  "phone_intl": "+55 (45) 99829-9980",
+  "linkedin_url": "https://www.linkedin.com/in/michael-pacori-arapa",
+  "linkedin_label": "linkedin.com/in/michael-pacori-arapa",
+  "neighborhood": "Vila C Velha",
+  "city": "Foz do Iguaçu",
+  "region": "PR",
+  "country_code": "BR",
+  "institution": "Universidade Federal da Integração Latino-Americana",
+  "institution_short": "UNILA",
+  "course": "Engenharia Civil de Infraestrutura",
+  "course_start": "2021",
+  "course_end": "2026",
+  "graduation": "2027-02",
+  "labs": "Laboratórios da UNILA",
+  "tcc_title": "Influência do lodo de ETA na microestrutura, mineralogia e condutividade hidráulica de um solo compactado para impermeabilização de fundo de aterros sanitários",
+  "standards": ["ABNT", "DNIT", "DNIT 133/2025-ME"],
+  "software": ["AutoCAD", "Civil 3D", "Revit (BIM)", "QGIS", "SAP2000", "MATLAB", "MS Project"],
+  "projects": [
+    {
+      "id": "ic-2025",
+      "program": "ic",
+      "code": "PID4204-2025",
+      "title": "Análise da incorporação do lodo de uma estação de tratamento de água (ETA) em solo para utilização em camadas impermeabilizantes de aterro sanitário",
+      "advisor": "Profa. Dra. Adriana Zemiani Challiol",
+      "start": "2025-09",
+      "end": "2026-08",
+      "cert": null,
+      "available_from": "2027-01-01"
+    },
+    {
+      "id": "ic-2024",
+      "program": "ic",
+      "code": "PID3858-2024",
+      "title": "Avaliação do efeito da adição de resíduos de concreto em pó na permeabilidade de solos da região de Foz do Iguaçu",
+      "advisor": "Prof. Me. Julio Cesar Bizarreta Ortega",
+      "start": "2024-09",
+      "end": "2025-08",
+      "cert": "c/c20.jpg"
+    },
+    {
+      "id": "iti-2023",
+      "program": "iti",
+      "code": "PID3329-2023",
+      "title": "Desenvolvimento de rotinas computacionais para obtenção de linhas de influência a partir de dados de monitoramento para emprego em sistemas B-WIM",
+      "advisor": "Prof. Dr. Paulo Junges",
+      "start": "2023-09",
+      "end": "2024-10",
+      "cert": "c/c03.jpg"
+    }
+  ],
+  "languages": [
+    {"code": "pt-BR", "short": "PT", "name": "Português", "path": "/", "hreflang": "pt-BR", "og_locale": "pt_BR", "cv_file": "CV_Michael_Pacori_Arapa_PT.pdf", "og_image": "assets/img/og-pt.png"},
+    {"code": "es", "short": "ES", "name": "Español", "path": "/es/", "hreflang": "es", "og_locale": "es_LA", "cv_file": "CV_Michael_Pacori_Arapa_ES.pdf", "og_image": "assets/img/og-es.png"},
+    {"code": "en", "short": "EN", "name": "English", "path": "/en/", "hreflang": "en", "og_locale": "en_US", "cv_file": "CV_Michael_Pacori_Arapa_EN.pdf", "og_image": "assets/img/og-en.png"}
+  ],
+  "goatcounter": "https://michael01.goatcounter.com/count"
+}

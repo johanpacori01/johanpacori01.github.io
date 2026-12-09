@@ -1,0 +1,438 @@
+{
+  "code": "en",
+  "meta": {
+    "title": "Michael Pacori Arapa | Civil Infrastructure Engineering · Foz do Iguaçu, Brazil",
+    "description": "Final-year Civil Infrastructure Engineering student at UNILA in Foz do Iguaçu, Brazil. Soil testing, compaction control and technical reports. CV, research and certificates.",
+    "og_title": "Michael Pacori Arapa | Final-year Civil Infrastructure Engineering student",
+    "og_description": "CV, research projects and certificates grouped by area. Open to civil engineering assistant and aide positions.",
+    "og_alt": "Michael Pacori Arapa, final-year Civil Infrastructure Engineering student at UNILA"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "main_nav": "Main navigation",
+    "photo_alt": "Photo of Michael Pacori Arapa",
+    "back_top": "Back to top",
+    "new_tab": "opens in a new tab"
+  },
+  "header": {
+    "role": "Civil Infrastructure Engineering"
+  },
+  "nav": {
+    "perfil": "Profile",
+    "formacao": "Education",
+    "experiencia": "Experience",
+    "competencias": "Skills",
+    "projetos": "Projects",
+    "certificados": "Certificates",
+    "contato": "Contact"
+  },
+  "lang": {
+    "label": "Language",
+    "auto": "Automatic",
+    "auto_hint": "follows your browser language",
+    "selected": "selected"
+  },
+  "cv": {
+    "button": "CV",
+    "title": "CV in PDF",
+    "text": "Choose a language. The file is A4, ready to print.",
+    "view": "View",
+    "download": "Download",
+    "close": "Close",
+    "format": "PDF · A4"
+  },
+  "hero": {
+    "status": "Open to opportunities",
+    "place": "Foz do Iguaçu (PR), Brazil · on-site, hybrid or remote",
+    "title": "Final-year Civil Infrastructure Engineering student",
+    "inst_prefix": "at",
+    "summary": "Hands-on experience in soil testing, compaction control and technical reports under ABNT and DNIT standards. Looking for civil engineering assistant or aide positions.",
+    "areas_label": "Areas of practice",
+    "areas": [
+      "Geotechnics",
+      "Soil testing",
+      "Materials quality control",
+      "Construction planning",
+      "Technical reports"
+    ],
+    "cta_cv": "View CV",
+    "cta_contact": "Get in touch",
+    "fact_research": "undergraduate research and technology projects",
+    "fact_docs": "certificates and records",
+    "fact_grad": "expected graduation",
+    "grad_value": "Feb 2027"
+  },
+  "profile": {
+    "title": "Professional profile",
+    "summary": "Final-year Civil Infrastructure Engineering student with experience in soil testing and intermediate knowledge of geotechnics. Tests carried out under ABNT and DNIT standards, as well as other standards covered during the degree. Experience preparing technical reports and performing compaction control. Working knowledge of AutoCAD, Civil 3D, Revit and MS Project, focused on project development and on the planning and monitoring of infrastructure works. Analytical, organized and committed to quality and efficiency in engineering processes. Adapts easily to new situations, with an interest in continuous learning and in applying new knowledge.",
+    "objective_title": "Objective",
+    "objective": "To work as a civil engineering assistant or aide, contributing to the preparation and development of projects, technical detailing, technical specifications and spreadsheets, and applying technical knowledge, organization and commitment to support the engineering team and deliver quality results.",
+    "roles_title": "Roles of interest",
+    "roles": [
+      "Civil Engineering Assistant",
+      "Civil Engineering Aide",
+      "Technical Engineering Assistant",
+      "Construction Site Assistant",
+      "Construction Planning and Control Assistant",
+      "Soil Laboratory Assistant",
+      "Geotechnical Engineering Aide",
+      "Infrastructure Assistant"
+    ],
+    "availability_title": "Availability",
+    "availability": "42 hours per week · on-site, hybrid or remote · Foz do Iguaçu (PR), Brazil"
+  },
+  "education": {
+    "title": "Education",
+    "degree": "Bachelor's degree (Bacharelado)",
+    "course_note": "Civil Infrastructure Engineering",
+    "period": "2021 – 2026",
+    "status_label": "Status",
+    "status": "Final stage · graduation ceremony (colação de grau) expected in late February 2027",
+    "tcc_label": "Undergraduate thesis (TCC)",
+    "tcc_gloss": "Effect of water treatment plant sludge on the microstructure, mineralogy and hydraulic conductivity of a compacted soil used as a bottom liner in sanitary landfills."
+  },
+  "experience": {
+    "title": "Experience",
+    "items": [
+      {
+        "role": "Technical activities",
+        "org": "",
+        "context": "Construction site and soil laboratory",
+        "period": "",
+        "bullets": [
+          "Prepared daily construction reports (RDO).",
+          "Consolidated summaries of hauled load volumes.",
+          "Worked as a soil laboratory technician, running compaction (Proctor) and in-place density tests with the sand cone method to check the degree of compaction of fills.",
+          "Took part in compaction and ISC/CBR tests.",
+          "Organized the calculation routine for Benkelman beam deflections (DNIT 133/2025-ME)."
+        ]
+      },
+      {
+        "role": "Intern",
+        "org": "Laboratórios da UNILA",
+        "context": "Foz do Iguaçu (PR), Brazil",
+        "period": "2025",
+        "bullets": [
+          "Administrative support to the laboratories, covering equipment loans, inventory and stock control.",
+          "Monitored equipment maintenance.",
+          "Organized data and helped communicate the laboratory's research."
+        ]
+      }
+    ],
+    "note": "Undergraduate research and technology projects are listed under Projects and research."
+  },
+  "skills": {
+    "title": "Technical skills",
+    "groups": [
+      {
+        "icon": "soil",
+        "title": "Geotechnics and soil testing",
+        "items": [
+          "Laboratory and field soil testing under ABNT and DNIT standards",
+          "Moisture content, particle size distribution and Atterberg limits",
+          "Compaction (Proctor) and ISC/CBR tests",
+          "In-place density with the sand cone method",
+          "Hydraulic conductivity (triaxial)",
+          "Geotechnical knowledge"
+        ]
+      },
+      {
+        "icon": "gauge",
+        "title": "Materials quality control",
+        "items": [
+          "Quality control and soil compaction",
+          "Checking the degree of compaction of fills",
+          "Benkelman beam deflection calculations (DNIT 133/2025-ME)"
+        ]
+      },
+      {
+        "icon": "plan",
+        "title": "Construction planning and documentation",
+        "items": [
+          "Planning and monitoring of construction works",
+          "Gantt charts and line of balance",
+          "Daily construction reports (RDO)",
+          "Technical reports and specifications",
+          "ABNT and DNIT technical standards"
+        ]
+      },
+      {
+        "icon": "cad",
+        "title": "Software and tools",
+        "items": [
+          "AutoCAD",
+          "Civil 3D",
+          "Revit (BIM)",
+          "QGIS",
+          "SAP2000",
+          "MATLAB",
+          "MS Project",
+          "Microsoft Office"
+        ]
+      },
+      {
+        "icon": "person",
+        "title": "Soft skills",
+        "items": [
+          "Organization",
+          "Critical analysis",
+          "Attention to detail",
+          "Adaptability",
+          "Continuous learning"
+        ]
+      }
+    ]
+  },
+  "languages": {
+    "title": "Languages",
+    "items": [
+      {
+        "name": "Portuguese",
+        "level": ""
+      },
+      {
+        "name": "Spanish",
+        "level": ""
+      },
+      {
+        "name": "English",
+        "level": "basic"
+      }
+    ]
+  },
+  "projects": {
+    "title": "Projects and research",
+    "intro": "Projects carried out at UNILA as an undergraduate research and technology fellow, plus the undergraduate thesis. Official titles are kept in Portuguese.",
+    "label_program": "Program",
+    "label_period": "Period",
+    "label_advisor": "Advisor",
+    "label_code": "Project",
+    "label_objective": "Objective",
+    "label_activities": "Activities",
+    "label_official": "Official title",
+    "status_done": "Completed",
+    "view_doc": "View document",
+    "cert_pending": "Certificate available from {date}",
+    "programs": {
+      "ic": "Undergraduate Research (Iniciação Científica, IC)",
+      "iti": "Undergraduate Technology and Innovation (ITI)",
+      "tcc": "Undergraduate thesis (TCC)"
+    },
+    "tcc": {
+      "objective": "Assess how water treatment plant sludge changes the microstructure, mineralogy and hydraulic conductivity of a compacted soil used as a landfill bottom liner.",
+      "activities": "Microstructure and mineralogy analyses and hydraulic conductivity tests on compacted soil with added water treatment sludge.",
+      "status": ""
+    },
+    "items": {
+      "ic-2025": {
+        "gloss": "Use of water treatment plant (ETA) sludge mixed with soil in sanitary landfill liner layers.",
+        "objective": "Analyze the incorporation of water treatment plant (ETA) sludge into soil for use in sanitary landfill liner layers.",
+        "activities": "Laboratory experiments, research and scientific analysis."
+      },
+      "ic-2024": {
+        "gloss": "Effect of adding powdered concrete waste on the permeability of soils from the Foz do Iguaçu region.",
+        "objective": "Evaluate the effect of adding powdered concrete waste on the permeability of soils from the Foz do Iguaçu region.",
+        "activities": "Laboratory experiments and scientific research."
+      },
+      "iti-2023": {
+        "gloss": "Computational routines to obtain influence lines from monitoring data for B-WIM systems.",
+        "objective": "Develop computational routines to obtain influence lines from monitoring data, for use in bridge weigh-in-motion (B-WIM) systems.",
+        "activities": "Implemented algorithms for a computational routine in MATLAB."
+      }
+    }
+  },
+  "certs": {
+    "title": "Certificates and continuing education",
+    "intro": "Courses, lectures, events and undergraduate research records, grouped by area. Select an item to view the document. Titles are kept exactly as they appear on each certificate, in Portuguese.",
+    "kpi_docs": "documents",
+    "kpi_hours": "hours of courses, lectures and events",
+    "kpi_ic": "hours of undergraduate research",
+    "kpi_period": "period",
+    "areas_title": "Areas",
+    "areas_hint": "Hours of courses, lectures and events by area. Select an area to filter.",
+    "notes": [
+      "Many certificates carry an issuer authentication code (Even3, SIG/UNILA and others) that can be checked on the document.",
+      "Personal data such as the CPF (Brazilian taxpayer number) and student ID have been hidden. For multi-day events, the date shown is the first day. For undergraduate research, the hours are the total for the period."
+    ],
+    "noscript": "Turn on JavaScript to filter and view the certificates."
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "For recruitment processes and interviews, you can reach me by email, phone or LinkedIn.",
+    "email_label": "Email",
+    "phone_label": "Phone",
+    "linkedin_label": "LinkedIn",
+    "location_label": "Location",
+    "location": "Foz do Iguaçu (PR), Brazil",
+    "send": "Send email",
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "email_subject": "Job opportunity",
+    "phone_display": "+55 (45) 99829-9980",
+    "cv_title": "CV in PDF",
+    "cv_text": "Available in Portuguese, Spanish and English."
+  },
+  "footer": {
+    "updated": "Updated December 2026",
+    "privacy": "This site uses an anonymous, cookie-free visit counter."
+  },
+  "ui": {
+    "locale": "en-GB",
+    "search_label": "Search certificates",
+    "search_ph": "Search by topic or institution",
+    "type_label": "Activity type",
+    "type_all": "All types",
+    "sort_label": "Sort",
+    "sort_recent": "Newest first",
+    "sort_old": "Oldest first",
+    "sort_hours": "Most hours",
+    "sort_name": "Name (A to Z)",
+    "sort_type": "Type",
+    "group_label": "Group",
+    "group_area": "By area",
+    "group_flat": "Single list",
+    "clear": "Clear filters",
+    "count": "{n} of {total}",
+    "none": "No documents match these filters.",
+    "all_docs": "All documents",
+    "doc_one": "document",
+    "doc_many": "documents",
+    "loading": "Loading…",
+    "error": "The documents could not be loaded.",
+    "ic_area": "Undergraduate research",
+    "placeholder": "Certificate on {date}",
+    "ic_notice": "Undergraduate research completed. The certificate will be available here from {date}.",
+    "prev": "Previous",
+    "next": "Next",
+    "close": "Close",
+    "doc_alt": "Document: {name}",
+    "advisor": "Advisor",
+    "period": "{start} – {end}",
+    "issuer_na": "Issuer not stated on the certificate",
+    "copied": "Email copied",
+    "copy_fail": "Could not copy. Please select the email address manually.",
+    "types": {
+      "PALESTRA": "Lecture",
+      "CURSO": "Course",
+      "MINICURSO": "Short course",
+      "EVENTO": "Event",
+      "WORKSHOP": "Workshop",
+      "OFICINA": "Hands-on workshop",
+      "SEMINÁRIO": "Seminar",
+      "SIMPÓSIO": "Symposium",
+      "WEBINAR": "Webinar",
+      "TREINAMENTO": "Training",
+      "VISITA TÉCNICA": "Technical visit",
+      "APRESENTAÇÃO DE TRABALHO": "Paper presentation",
+      "INICIAÇÃO CIENTÍFICA": "Undergraduate research"
+    },
+    "areas": {
+      "Geotecnia": "Geotechnics",
+      "Saneamento e Meio Ambiente": "Sanitation and Environment",
+      "Formação Geral e Profissional": "General and Professional Development",
+      "Estruturas": "Structures",
+      "Mineração e Geologia": "Mining and Geology",
+      "Construção e Materiais": "Construction and Materials",
+      "Inovação e Tecnologia": "Innovation and Technology",
+      "Barragens e Recursos Hídricos": "Dams and Water Resources",
+      "Gestão, Planejamento e Urbanismo": "Management, Planning and Urban Development",
+      "Energia e Petróleo": "Energy, Oil and Gas",
+      "Perícia de Engenharia": "Forensic Engineering",
+      "Transportes e Infraestrutura Viária": "Transportation and Road Infrastructure",
+      "Geoprocessamento": "Geoprocessing (GIS)"
+    },
+    "inst_map": {
+      "Palestras on-line - Niterói/RJ (Even3)": "Online lectures - Niterói/RJ (Even3)"
+    },
+    "ic_meta": "{inst} · Advisor: {advisor} ({period})",
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "month_year": "{m} {y}",
+    "date": "d_mon_y"
+  },
+  "cvdoc": {
+    "file_title": "CV – Michael Pacori Arapa",
+    "subtitle": "Final-year Civil Infrastructure Engineering student",
+    "personal": "Personal details",
+    "address": "Address",
+    "address_value": "Vila C Velha, Foz do Iguaçu (PR), Brazil",
+    "phone": "Phone",
+    "phone_value": "+55 (45) 99829-9980",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "languages": "Languages",
+    "languages_list": [
+      "Portuguese",
+      "Spanish",
+      "English (basic)"
+    ],
+    "skills": "Skills",
+    "skills_list": [
+      "AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project.",
+      "Microsoft Office.",
+      "Construction planning and management with Gantt charts and line of balance.",
+      "Laboratory and field soil testing under ABNT and DNIT standards:",
+      "Soil testing and geotechnical knowledge.",
+      "Materials quality control and soil compaction.",
+      "Technical reports and specifications.",
+      "Knowledge of ABNT and DNIT technical standards.",
+      "Planning and monitoring of construction works.",
+      "Organization, critical analysis and attention to detail.",
+      "Adaptability and continuous learning."
+    ],
+    "skills_tests_index": 3,
+    "skills_tests": "moisture content, particle size distribution, Atterberg limits, compaction test, ISC/CBR, in-place density and hydraulic conductivity (triaxial).",
+    "availability": "Availability",
+    "availability_value": "42 hours per week",
+    "objective": "Career objective",
+    "education": "Education",
+    "degree_line": "Engenharia Civil de Infraestrutura | UNILA",
+    "degree_translation": "Bachelor's degree (Bacharelado) in Civil Infrastructure Engineering",
+    "graduation": "Graduation ceremony (colação de grau) expected in late February 2027.",
+    "tcc": "Undergraduate thesis (TCC)",
+    "activities": "Technical activities",
+    "work": "Work experience",
+    "intern_role": "Intern | Laboratórios da UNILA",
+    "intern_place": "Foz do Iguaçu (PR), Brazil · 2025",
+    "research": "Undergraduate research",
+    "research_items": [
+      {
+        "id": "ic-2025",
+        "role": "Undergraduate Research Fellow (IC)",
+        "period": "Sep 2025 – Aug 2026 · 20 hours/week",
+        "text": "Use of water treatment plant (ETA) sludge mixed with soil in sanitary landfill liner layers."
+      },
+      {
+        "id": "ic-2024",
+        "role": "Undergraduate Research Fellow (IC)",
+        "period": "Sep 2024 – Aug 2025 · 20 hours/week",
+        "text": "Effect of adding powdered concrete waste on the permeability of soils from the Foz do Iguaçu region."
+      },
+      {
+        "id": "iti-2023",
+        "role": "Undergraduate Technology Fellow (ITI)",
+        "period": "Sep 2023 – Oct 2024 · 20 hours/week",
+        "text": "Computational routines to obtain influence lines from monitoring data, for use in bridge weigh-in-motion (B-WIM) systems."
+      }
+    ],
+    "research_official": "Official title",
+    "complementary": "Continuing education (certificates)",
+    "complementary_text": "Certificates of courses, lectures and events, grouped by area, with the original documents:",
+    "summary": "Professional summary",
+    "page": "Page"
+  }
+}

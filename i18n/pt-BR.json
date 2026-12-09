@@ -1,0 +1,436 @@
+{
+  "code": "pt-BR",
+  "meta": {
+    "title": "Michael Pacori Arapa | Engenharia Civil de Infraestrutura · Foz do Iguaçu",
+    "description": "Formando em Engenharia Civil de Infraestrutura (UNILA), em Foz do Iguaçu (PR). Ensaios de solos, controle de compactação e relatórios técnicos. Currículo, projetos e certificados.",
+    "og_title": "Michael Pacori Arapa | Formando em Engenharia Civil de Infraestrutura",
+    "og_description": "Currículo, projetos de pesquisa e certificados organizados por área. Disponível para vagas de assistente ou auxiliar de engenharia civil em Foz do Iguaçu (PR).",
+    "og_alt": "Michael Pacori Arapa, formando em Engenharia Civil de Infraestrutura pela UNILA"
+  },
+  "a11y": {
+    "skip": "Pular para o conteúdo",
+    "menu_open": "Abrir menu",
+    "menu_close": "Fechar menu",
+    "main_nav": "Navegação principal",
+    "photo_alt": "Foto de Michael Pacori Arapa",
+    "back_top": "Voltar ao topo",
+    "new_tab": "abre em nova aba"
+  },
+  "header": {
+    "role": "Engenharia Civil de Infraestrutura"
+  },
+  "nav": {
+    "perfil": "Perfil",
+    "formacao": "Formação",
+    "experiencia": "Experiência",
+    "competencias": "Competências",
+    "projetos": "Projetos",
+    "certificados": "Certificados",
+    "contato": "Contato"
+  },
+  "lang": {
+    "label": "Idioma",
+    "auto": "Automático",
+    "auto_hint": "segue o idioma do navegador",
+    "selected": "selecionado"
+  },
+  "cv": {
+    "button": "Currículo",
+    "title": "Currículo em PDF",
+    "text": "Escolha o idioma. O arquivo está em formato A4, pronto para imprimir.",
+    "view": "Visualizar",
+    "download": "Baixar",
+    "close": "Fechar",
+    "format": "PDF · A4"
+  },
+  "hero": {
+    "status": "Disponível para oportunidades",
+    "place": "Foz do Iguaçu (PR) · presencial, híbrido ou remoto",
+    "title": "Formando em Engenharia Civil de Infraestrutura",
+    "inst_prefix": "pela",
+    "summary": "Experiência em ensaios de solos, controle de compactação e relatórios técnicos, seguindo as normas ABNT e DNIT. Busco oportunidades como assistente ou auxiliar de engenharia civil.",
+    "areas_label": "Áreas de atuação",
+    "areas": [
+      "Geotecnia",
+      "Ensaios de solos",
+      "Controle tecnológico",
+      "Planejamento de obras",
+      "Relatórios técnicos"
+    ],
+    "cta_cv": "Ver currículo",
+    "cta_contact": "Entrar em contato",
+    "fact_research": "projetos de iniciação científica e tecnológica",
+    "fact_docs": "certificados e declarações",
+    "fact_grad": "colação de grau prevista",
+    "grad_value": "fev. 2027"
+  },
+  "profile": {
+    "title": "Perfil profissional",
+    "summary": "Formando em Engenharia Civil de Infraestrutura, com experiência em ensaios de solos e conhecimento intermediário na área geotécnica. Ensaios realizados conforme as normas ABNT e DNIT, além das demais normas estudadas na graduação. Vivência na elaboração de relatórios técnicos e controle de compactação. Conhecimento em AutoCAD, Civil 3D, Revit e MS Project, com foco no desenvolvimento de projetos, planejamento e acompanhamento de obras de infraestrutura. Profissional com perfil analítico, organizado e comprometido com a qualidade e a eficiência dos processos de engenharia. Facilidade na adaptação dinâmica, com interesse em aprendizado contínuo e aplicação de novos conhecimentos.",
+    "objective_title": "Objetivo",
+    "objective": "Atuar como assistente ou auxiliar de engenharia, contribuindo na elaboração e desenvolvimento de projetos, detalhamentos técnicos, memoriais descritivos e planilhas, aplicando conhecimentos técnicos, organização e comprometimento para apoiar a equipe de engenharia e alcançar resultados de qualidade.",
+    "roles_title": "Oportunidades de interesse",
+    "roles": [
+      "Assistente de Engenharia Civil",
+      "Auxiliar de Engenharia Civil",
+      "Assistente Técnico de Engenharia",
+      "Auxiliar de Obras",
+      "Assistente de Planejamento e Controle de Obras",
+      "Assistente de Laboratório de Solos",
+      "Auxiliar de Engenharia Geotécnica",
+      "Assistente de Infraestrutura"
+    ],
+    "availability_title": "Disponibilidade",
+    "availability": "42 horas semanais · presencial, híbrido ou remoto · Foz do Iguaçu (PR)"
+  },
+  "education": {
+    "title": "Formação acadêmica",
+    "degree": "Bacharelado",
+    "course_note": "",
+    "period": "2021 a 2026",
+    "status_label": "Situação",
+    "status": "Em fase de conclusão · colação de grau prevista para o final de fevereiro de 2027",
+    "tcc_label": "Trabalho de Conclusão de Curso (TCC)",
+    "tcc_gloss": ""
+  },
+  "experience": {
+    "title": "Experiência",
+    "items": [
+      {
+        "role": "Atividades técnicas desenvolvidas",
+        "org": "",
+        "context": "Obra e laboratório de solos",
+        "period": "",
+        "bullets": [
+          "Elaboração dos relatórios diários de obra (RDO).",
+          "Consolidação dos resumos de volume das cargas.",
+          "Atuação como laboratorista de solos, com ensaios de compactação (Proctor) e de densidade in situ pelo método do frasco de areia para verificar o grau de compactação de aterros.",
+          "Participação em ensaios de compactação e ISC/CBR.",
+          "Organização da rotina de cálculo de deflexões com Viga Benkelman (DNIT 133/2025-ME)."
+        ]
+      },
+      {
+        "role": "Estagiário",
+        "org": "Laboratórios da UNILA",
+        "context": "Foz do Iguaçu (PR)",
+        "period": "2025",
+        "bullets": [
+          "Suporte administrativo aos laboratórios, com controle de empréstimos, inventário e estoque.",
+          "Acompanhamento da manutenção de equipamentos.",
+          "Organização de dados e apoio à divulgação de pesquisas do laboratório."
+        ]
+      }
+    ],
+    "note": "Os projetos de iniciação científica e tecnológica estão na seção Projetos e pesquisa."
+  },
+  "skills": {
+    "title": "Competências técnicas",
+    "groups": [
+      {
+        "icon": "soil",
+        "title": "Geotecnia e ensaios de solos",
+        "items": [
+          "Ensaios de solos em laboratório e em campo conforme normas ABNT e DNIT",
+          "Umidade, granulometria e limites de Atterberg",
+          "Ensaio de compactação (Proctor) e ISC/CBR",
+          "Densidade in situ pelo método do frasco de areia",
+          "Condutividade hidráulica (triaxial)",
+          "Conhecimentos em geotecnia"
+        ]
+      },
+      {
+        "icon": "gauge",
+        "title": "Controle tecnológico",
+        "items": [
+          "Controle tecnológico e compactação de solos",
+          "Verificação do grau de compactação de aterros",
+          "Cálculo de deflexões com Viga Benkelman (DNIT 133/2025-ME)"
+        ]
+      },
+      {
+        "icon": "plan",
+        "title": "Planejamento e documentação de obras",
+        "items": [
+          "Planejamento e acompanhamento de obras",
+          "Diagrama de Gantt e linha de balanço",
+          "Relatório diário de obra (RDO)",
+          "Relatórios técnicos e memoriais descritivos",
+          "Normas técnicas ABNT e DNIT"
+        ]
+      },
+      {
+        "icon": "cad",
+        "title": "Softwares e ferramentas",
+        "items": [
+          "AutoCAD",
+          "Civil 3D",
+          "Revit (BIM)",
+          "QGIS",
+          "SAP2000",
+          "MATLAB",
+          "MS Project",
+          "Pacote Office"
+        ]
+      },
+      {
+        "icon": "person",
+        "title": "Competências comportamentais",
+        "items": [
+          "Organização",
+          "Análise crítica",
+          "Atenção aos detalhes",
+          "Facilidade de adaptação",
+          "Aprendizado contínuo"
+        ]
+      }
+    ]
+  },
+  "languages": {
+    "title": "Idiomas",
+    "items": [
+      {
+        "name": "Português",
+        "level": ""
+      },
+      {
+        "name": "Espanhol",
+        "level": ""
+      },
+      {
+        "name": "Inglês",
+        "level": "básico"
+      }
+    ]
+  },
+  "projects": {
+    "title": "Projetos e pesquisa",
+    "intro": "Projetos desenvolvidos na UNILA como bolsista de iniciação científica e tecnológica, além do trabalho de conclusão de curso.",
+    "label_program": "Programa",
+    "label_period": "Período",
+    "label_advisor": "Orientação",
+    "label_code": "Projeto",
+    "label_objective": "Objetivo",
+    "label_activities": "Atividades",
+    "label_official": "",
+    "status_done": "Concluído",
+    "view_doc": "Ver declaração",
+    "cert_pending": "Certificado disponível a partir de {date}",
+    "programs": {
+      "ic": "Iniciação Científica (IC)",
+      "iti": "Iniciação Tecnológica e Inovação (ITI)",
+      "tcc": "Trabalho de Conclusão de Curso (TCC)"
+    },
+    "tcc": {
+      "objective": "Avaliar como o lodo de ETA altera a microestrutura, a mineralogia e a condutividade hidráulica de um solo compactado usado na impermeabilização de fundo de aterros sanitários.",
+      "activities": "Análises de microestrutura e mineralogia e ensaios de condutividade hidráulica em solo compactado com adição de lodo de ETA.",
+      "status": ""
+    },
+    "items": {
+      "ic-2025": {
+        "gloss": "",
+        "objective": "Analisar a incorporação do lodo de uma estação de tratamento de água (ETA) em solo para uso em camadas impermeabilizantes de aterro sanitário.",
+        "activities": "Realização de ensaios experimentais em laboratório, pesquisa e análise de caráter científico."
+      },
+      "ic-2024": {
+        "gloss": "",
+        "objective": "Avaliar o efeito da adição de resíduos de concreto em pó na permeabilidade de solos da região de Foz do Iguaçu.",
+        "activities": "Realização de ensaios experimentais em laboratório e pesquisas de caráter científico."
+      },
+      "iti-2023": {
+        "gloss": "",
+        "objective": "Desenvolver rotinas computacionais para obter linhas de influência a partir de dados de monitoramento, para uso em sistemas B-WIM de pesagem em movimento em pontes.",
+        "activities": "Implementação de algoritmos para uma rotina computacional no software MATLAB."
+      }
+    }
+  },
+  "certs": {
+    "title": "Certificados e formação complementar",
+    "intro": "Cursos, palestras, eventos e declarações de iniciação científica, organizados por área. Selecione um item para ver o documento.",
+    "kpi_docs": "documentos",
+    "kpi_hours": "horas em cursos, palestras e eventos",
+    "kpi_ic": "horas em iniciação científica",
+    "kpi_period": "período",
+    "areas_title": "Áreas",
+    "areas_hint": "Horas de cursos, palestras e eventos por área. Selecione uma área para filtrar.",
+    "notes": [
+      "Muitos certificados trazem código de autenticidade do emissor (Even3, SIG/UNILA e outros), que pode ser conferido no documento.",
+      "Dados pessoais como CPF e matrícula foram ocultados. Em eventos de vários dias, a data indicada é a do primeiro dia. Nas iniciações científicas, a carga horária é o total do período."
+    ],
+    "noscript": "Ative o JavaScript para filtrar e visualizar os certificados."
+  },
+  "contact": {
+    "title": "Contato",
+    "intro": "Para processos seletivos e entrevistas, fale comigo por e-mail, telefone ou LinkedIn.",
+    "email_label": "E-mail",
+    "phone_label": "Telefone",
+    "linkedin_label": "LinkedIn",
+    "location_label": "Localização",
+    "location": "Foz do Iguaçu (PR), Brasil",
+    "send": "Enviar e-mail",
+    "copy": "Copiar e-mail",
+    "copied": "E-mail copiado",
+    "email_subject": "Oportunidade de trabalho",
+    "phone_display": "(45) 99829-9980",
+    "cv_title": "Currículo em PDF",
+    "cv_text": "Disponível em português, espanhol e inglês."
+  },
+  "footer": {
+    "updated": "Atualizado em dezembro de 2026",
+    "privacy": "Este site usa um contador de visitas anônimo, sem cookies."
+  },
+  "ui": {
+    "locale": "pt-BR",
+    "search_label": "Buscar certificados",
+    "search_ph": "Buscar por tema ou instituição",
+    "type_label": "Tipo de atividade",
+    "type_all": "Todos os tipos",
+    "sort_label": "Ordenar",
+    "sort_recent": "Mais recentes",
+    "sort_old": "Mais antigos",
+    "sort_hours": "Maior carga horária",
+    "sort_name": "Nome (A a Z)",
+    "sort_type": "Tipo",
+    "group_label": "Agrupar",
+    "group_area": "Por área",
+    "group_flat": "Lista única",
+    "clear": "Limpar filtros",
+    "count": "{n} de {total}",
+    "none": "Nenhum documento com esses filtros.",
+    "all_docs": "Todos os documentos",
+    "doc_one": "documento",
+    "doc_many": "documentos",
+    "loading": "Carregando…",
+    "error": "Não foi possível carregar os documentos.",
+    "ic_area": "Iniciação científica",
+    "placeholder": "Certificado em {date}",
+    "ic_notice": "Iniciação científica concluída. O certificado ficará disponível aqui a partir de {date}.",
+    "prev": "Anterior",
+    "next": "Próximo",
+    "close": "Fechar",
+    "doc_alt": "Documento: {name}",
+    "advisor": "Orientação",
+    "period": "{start} a {end}",
+    "issuer_na": "Emissor não informado no certificado",
+    "copied": "E-mail copiado",
+    "copy_fail": "Não foi possível copiar. Selecione o e-mail manualmente.",
+    "types": {
+      "PALESTRA": "Palestra",
+      "CURSO": "Curso",
+      "MINICURSO": "Minicurso",
+      "EVENTO": "Evento",
+      "WORKSHOP": "Workshop",
+      "OFICINA": "Oficina",
+      "SEMINÁRIO": "Seminário",
+      "SIMPÓSIO": "Simpósio",
+      "WEBINAR": "Webinar",
+      "TREINAMENTO": "Treinamento",
+      "VISITA TÉCNICA": "Visita técnica",
+      "APRESENTAÇÃO DE TRABALHO": "Apresentação de trabalho",
+      "INICIAÇÃO CIENTÍFICA": "Iniciação científica"
+    },
+    "areas": {
+      "Geotecnia": "Geotecnia",
+      "Saneamento e Meio Ambiente": "Saneamento e Meio Ambiente",
+      "Formação Geral e Profissional": "Formação Geral e Profissional",
+      "Estruturas": "Estruturas",
+      "Mineração e Geologia": "Mineração e Geologia",
+      "Construção e Materiais": "Construção e Materiais",
+      "Inovação e Tecnologia": "Inovação e Tecnologia",
+      "Barragens e Recursos Hídricos": "Barragens e Recursos Hídricos",
+      "Gestão, Planejamento e Urbanismo": "Gestão, Planejamento e Urbanismo",
+      "Energia e Petróleo": "Energia e Petróleo",
+      "Perícia de Engenharia": "Perícia de Engenharia",
+      "Transportes e Infraestrutura Viária": "Transportes e Infraestrutura Viária",
+      "Geoprocessamento": "Geoprocessamento"
+    },
+    "inst_map": {},
+    "ic_meta": "{inst} · Orient. {advisor} ({period})",
+    "months": [
+      "jan",
+      "fev",
+      "mar",
+      "abr",
+      "mai",
+      "jun",
+      "jul",
+      "ago",
+      "set",
+      "out",
+      "nov",
+      "dez"
+    ],
+    "month_year": "{m}/{y}",
+    "date": "dmy"
+  },
+  "cvdoc": {
+    "file_title": "Currículo – Michael Pacori Arapa",
+    "subtitle": "Formando em Engenharia Civil de Infraestrutura",
+    "personal": "Dados pessoais",
+    "address": "Endereço",
+    "address_value": "Vila C Velha, Foz do Iguaçu (PR)",
+    "phone": "Telefone",
+    "phone_value": "(45) 99829-9980",
+    "email": "E-mail",
+    "linkedin": "LinkedIn",
+    "languages": "Idiomas",
+    "languages_list": [
+      "Português",
+      "Espanhol",
+      "Inglês básico"
+    ],
+    "skills": "Competências",
+    "skills_list": [
+      "AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project.",
+      "Pacote Office.",
+      "Planejamento e gestão de obras com diagrama de Gantt e linha de balanço.",
+      "Ensaios de solos em laboratório e em campo conforme normas ABNT e DNIT:",
+      "Ensaios de solos e conhecimentos em geotecnia.",
+      "Controle tecnológico e compactação de solos.",
+      "Elaboração de relatórios técnicos e memoriais descritivos.",
+      "Conhecimento em normas técnicas ABNT e DNIT.",
+      "Planejamento e acompanhamento de obras.",
+      "Organização, análise crítica e atenção aos detalhes.",
+      "Facilidade de adaptação e aprendizado contínuo."
+    ],
+    "skills_tests_index": 3,
+    "skills_tests": "umidade, granulometria, limites de Atterberg, ensaio de compactação, ISC/CBR, densidade in situ e condutividade hidráulica (triaxial).",
+    "availability": "Disponibilidade",
+    "availability_value": "42 horas semanais",
+    "objective": "Objetivo profissional",
+    "education": "Formação acadêmica",
+    "degree_line": "Bacharelado em Engenharia Civil de Infraestrutura | UNILA",
+    "degree_translation": "",
+    "graduation": "Colação de grau prevista para o final de fevereiro de 2027.",
+    "tcc": "TCC",
+    "activities": "Atividades desenvolvidas",
+    "work": "Experiência profissional",
+    "intern_role": "Estagiário | Laboratórios da UNILA",
+    "intern_place": "Foz do Iguaçu (PR) · 2025",
+    "research": "Iniciação científica",
+    "research_items": [
+      {
+        "id": "ic-2025",
+        "role": "Bolsista de Iniciação Científica (IC)",
+        "period": "Set/2025 a Ago/2026 · 20 horas semanais",
+        "text": "Análise da incorporação do lodo de uma estação de tratamento de água (ETA) em solo para utilização em camadas impermeabilizantes de aterro sanitário."
+      },
+      {
+        "id": "ic-2024",
+        "role": "Bolsista de Iniciação Científica (IC)",
+        "period": "Set/2024 a Ago/2025 · 20 horas semanais",
+        "text": "Avaliação do efeito da adição de resíduos de concreto em pó na permeabilidade de solos da região de Foz do Iguaçu."
+      },
+      {
+        "id": "iti-2023",
+        "role": "Bolsista de Iniciação Tecnológica (ITI)",
+        "period": "Set/2023 a Out/2024 · 20 horas semanais",
+        "text": "Desenvolvimento de rotinas computacionais para obtenção de linhas de influência a partir de dados de monitoramento, para uso em sistemas B-WIM de pesagem em movimento em pontes."
+      }
+    ],
+    "research_official": "",
+    "complementary": "Formação complementar (certificados)",
+    "complementary_text": "Certificados de cursos, palestras e eventos, organizados por área, com o documento original:",
+    "summary": "Resumo profissional",
+    "page": "Página"
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="{{ L.code }}">
+<head>
+<meta charset="utf-8">
+<title>{{ t.cvdoc.file_title }}</title>
+<meta name="author" content="{{ c.full_name }}">
+<meta name="description" content="{{ t.cvdoc.subtitle }} · {{ c.institution_short }}">
+<style>
+@font-face{font-family:"Plex Sans";font-weight:400;font-style:normal;src:url(/assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:400;font-style:italic;src:url(/assets/fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:500;font-style:normal;src:url(/assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:600;font-style:normal;src:url(/assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Serif";font-weight:600;font-style:normal;src:url(/assets/fonts/ibm-plex-serif-latin-600-normal.woff2) format("woff2")}
+@page{size:A4;margin:0}
+:root{--navy:#023047;--accent:#2a6d9e;--ink:#14212c;--body:#27343f;--muted:#5a6876;--line:#d5dee6;--side:70mm}
+*{box-sizing:border-box}
+html{background:linear-gradient(to right,var(--navy) 0,var(--navy) var(--side),#fff var(--side));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:9.3pt/1.45 "Plex Sans",Arial,sans-serif;color:var(--body);font-kerning:normal}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.sheet{display:grid;grid-template-columns:var(--side) 1fr;align-items:start}
+
+/* Coluna lateral */
+aside{color:#fff;padding:0 0 6.5mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.photo{display:block;width:var(--side);height:auto}
+.side{padding:1.5mm 7mm 0}
+.side h2{font:600 9.4pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fff;margin:4.6mm 0 2mm;padding-bottom:1.3mm;border-bottom:.6pt solid rgba(255,255,255,.32)}
+.side h2:first-child{margin-top:1.5mm}
+.side dl{margin:0}
+.side dt{font-weight:600;font-size:7.8pt;color:#d6e4ef;margin-top:1.5mm}
+.side dt:first-child{margin-top:0}
+.side dd{margin:0;font-size:8.4pt;color:#fff;overflow-wrap:anywhere}
+.side li{font-size:8.5pt;line-height:1.32;margin-bottom:1.15mm;color:#eef4f9;break-inside:avoid}
+.side li small{display:block;font-size:7.5pt;line-height:1.32;color:#c4d6e4;margin-top:.6mm}
+.side .plain li{margin-bottom:.8mm}
+
+/* Coluna principal */
+main{padding:12mm 13mm 12mm 11mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.name{font:600 24pt/1.05 "Plex Serif",Georgia,serif;color:var(--navy);letter-spacing:-.005em;margin:0}
+.sub{margin-top:2.2mm;font-size:10.6pt;font-weight:500;color:var(--ink)}
+.sub2{margin-top:.6mm;font-size:9pt;color:var(--muted)}
+section{margin-top:6.2mm}
+h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin:0 0 2.6mm;padding-bottom:1.5mm;background:linear-gradient(var(--accent),var(--accent)) left bottom/14mm 1.6pt no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% .6pt no-repeat;break-after:avoid}
+.entry{break-inside:avoid;margin-top:3mm}
+.entry:first-of-type{margin-top:0}
+.t{font-weight:600;color:var(--ink);font-size:9.4pt}
+.m{font-size:8.5pt;color:var(--muted);margin-top:.3mm}
+.official{font-style:italic;color:var(--ink);margin-top:.8mm}
+.gloss{color:var(--muted);font-size:8.7pt;margin-top:.6mm}
+.desc{margin-top:.8mm}
+.dash li{position:relative;padding-left:4.2mm;margin-top:1mm;break-inside:avoid}
+.dash li::before{content:"";position:absolute;left:.3mm;top:.72em;width:2.4mm;height:.9pt;background:var(--accent)}
+.just{text-align:justify;hyphens:auto}
+.link{display:inline-block;margin-top:1mm;font-weight:600;color:var(--accent)}
+.nw{white-space:nowrap}
+.bar{border-left:1.6pt solid var(--accent);padding-left:3mm}
+</style>
+</head>
+<body>
+<div class="sheet">
+<aside>
+  <img class="photo" src="/assets/img/michael-pacori-arapa-cv.jpg" width="480" height="552" alt="{{ t.a11y.photo_alt }}">
+  <div class="side">
+    <h2>{{ t.cvdoc.personal }}</h2>
+    <dl>
+      <dt>{{ t.cvdoc.address }}</dt><dd>{{ t.cvdoc.address_value }}</dd>
+      <dt>{{ t.cvdoc.phone }}</dt><dd><a href="tel:{{ c.phone_e164 }}">{{ t.cvdoc.phone_value }}</a></dd>
+      <dt>{{ t.cvdoc.email }}</dt><dd><a href="mailto:{{ c.email }}">{{ c.email }}</a></dd>
+      <dt>{{ t.cvdoc.linkedin }}</dt><dd><a href="{{ c.linkedin_url }}">{{ c.linkedin_label }}</a></dd>
+    </dl>
+    <h2>{{ t.cvdoc.languages }}</h2>
+    <ul class="plain">{% for l in t.cvdoc.languages_list %}<li>{{ l }}</li>{% endfor %}</ul>
+    <h2>{{ t.cvdoc.skills }}</h2>
+    <ul>
+      {%- for s in t.cvdoc.skills_list %}
+      <li>{{ s }}{% if loop.index0 == t.cvdoc.skills_tests_index %}<small>{{ t.cvdoc.skills_tests }}</small>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    <h2>{{ t.cvdoc.availability }}</h2>
+    <ul class="plain"><li>{{ t.cvdoc.availability_value }}</li></ul>
+  </div>
+</aside>
+<main>
+  <h1 class="name">{{ c.name }}</h1>
+  <p class="sub">{{ t.cvdoc.subtitle }}</p>
+  <p class="sub2"><span lang="pt-BR">{{ c.institution }}</span> ({{ c.institution_short }})<br>{{ c.city }} ({{ c.region }})</p>
+
+  <section>
+    <h2>{{ t.cvdoc.objective }}</h2>
+    <p class="just">{{ t.profile.objective }}</p>
+  </section>
+
+  <section>
+    <h2>{{ t.cvdoc.education }}</h2>
+    <div class="entry bar">
+      <p class="t"><span lang="pt-BR">{{ t.cvdoc.degree_line }}</span></p>
+      {%- if t.cvdoc.degree_translation %}<p class="m">{{ t.cvdoc.degree_translation }}</p>{% endif %}
+      <p class="m">{{ t.cvdoc.graduation }}</p>
+      <p class="desc"><b>{{ t.cvdoc.tcc }}:</b> <span lang="pt-BR"{% if t.education.tcc_gloss %} class="official"{% endif %}>{{ c.tcc_title }}</span></p>
+      {%- if t.education.tcc_gloss %}<p class="gloss">{{ t.education.tcc_gloss }}</p>{% endif %}
+    </div>
+  </section>
+
+  <section>
+    <h2>{{ t.cvdoc.activities }}</h2>
+    <ul class="dash">{% for b in t.experience["items"][0].bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+  </section>
+
+  <section>
+    <h2>{{ t.cvdoc.work }}</h2>
+    <div class="entry bar">
+      <p class="t"><span>{{ t.cvdoc.intern_role }}</span></p>
+      <p class="m">{{ t.cvdoc.intern_place }}</p>
+      <ul class="dash">{% for b in t.experience["items"][1].bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>{{ t.cvdoc.research }}</h2>
+    {%- for r in research %}
+    <div class="entry bar">
+      <p class="t">{{ r.role }}</p>
+      <p class="m">{{ r.period }}</p>
+      {%- if r.translated %}
+      <p class="official" lang="pt-BR">{{ r.official }}</p>
+      <p class="gloss">{{ r.text }}</p>
+      {%- else %}
+      <p class="desc">{{ r.text }}</p>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section class="entry">
+    <h2>{{ t.cvdoc.complementary }}</h2>
+    <p>{{ t.cvdoc.complementary_text }}</p>
+    <a class="link" href="{{ c.site_url }}{{ L.path }}#certificados">{{ cert_link_label }}</a>
+  </section>
+
+  <section>
+    <h2>{{ t.cvdoc.summary }}</h2>
+    <p class="just">{{ t.profile.summary }}</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

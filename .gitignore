@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+cv/_*.pdf
+node_modules/

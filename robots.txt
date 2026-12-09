@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://johanpacori01.github.io/sitemap.xml

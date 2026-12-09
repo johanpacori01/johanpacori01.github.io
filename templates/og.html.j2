@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ L.code }}">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+html,body{margin:0;width:1200px;height:627px;overflow:hidden;background:#023047}
+.og{position:relative;width:1200px;height:627px;color:#fff;isolation:isolate;overflow:hidden}
+.og::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(110deg,transparent 30%,#000 80%);-webkit-mask-image:linear-gradient(110deg,transparent 30%,#000 80%)}
+.in{position:absolute;left:72px;top:64px;width:640px}
+.status{font-size:20px;padding:8px 18px 8px 14px}
+.dot{width:11px;height:11px}
+h1{font:600 62px/1.04 var(--serif);color:#fff;margin:30px 0 0;letter-spacing:-.01em}
+.t{margin-top:20px;font-size:28px;font-weight:500;line-height:1.25}
+.i{margin-top:10px;font-size:22px;color:#cfdeea}
+.chips{margin-top:30px;gap:10px}
+.chip{font-size:19px;min-height:40px;padding:4px 16px;border-color:rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.05)}
+.ogph{position:absolute;right:70px;top:104px;width:370px;padding:20px}
+.ogph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.ogph i{position:absolute;width:30px;height:30px;border:0 solid #8fb6d6}
+.ogph i:nth-of-type(1){top:0;left:0;border-top-width:3px;border-left-width:3px}
+.ogph i:nth-of-type(2){top:0;right:0;border-top-width:3px;border-right-width:3px}
+.ogph i:nth-of-type(3){bottom:0;left:0;border-bottom-width:3px;border-left-width:3px}
+.ogph i:nth-of-type(4){bottom:0;right:0;border-bottom-width:3px;border-right-width:3px}
+.url{position:absolute;left:72px;bottom:46px;font-size:19px;color:#9fb8cb;letter-spacing:.01em}
+.gr{position:absolute;left:0;right:0;bottom:0;height:22px;background:#fff}
+.gr::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#01243a}
+.gr::after{content:"";position:absolute;left:0;right:0;top:3px;height:14px;background:repeating-linear-gradient(-45deg,#9fb2c2 0 1.5px,transparent 1.5px 11px);opacity:.6}
+</style>
+</head>
+<body>
+<div class="og">
+  <div class="in">
+    <p class="status"><span class="dot"></span>{{ t.hero.status }}</p>
+    <h1>{{ c.full_name }}</h1>
+    <p class="t">{{ t.hero.title }}</p>
+    <p class="i">{{ c.institution_short }} · {{ c.city }} ({{ c.region }})</p>
+    <ul class="chips">{% for a in t.hero.areas[:4] %}<li class="chip">{{ a }}</li>{% endfor %}</ul>
+  </div>
+  <div class="ogph"><img src="/assets/img/michael-pacori-arapa.jpg" alt=""><i></i><i></i><i></i><i></i></div>
+  <p class="url">{{ c.site_url|replace('https://','') }}{{ L.path if L.path != '/' else '' }}</p>
+  <div class="gr"></div>
+</div>
+</body>
+</html>

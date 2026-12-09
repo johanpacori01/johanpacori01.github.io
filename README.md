@@ -1,0 +1,63 @@
+# Portfólio de Michael Pacori Arapa
+
+Site pessoal com currículo, projetos de pesquisa e certificados, em português, espanhol e inglês.
+Publicado em https://johanpacori01.github.io pelo GitHub Pages.
+
+## Endereços
+
+| Página | Endereço |
+|---|---|
+| Português | https://johanpacori01.github.io/ |
+| Español | https://johanpacori01.github.io/es/ |
+| English | https://johanpacori01.github.io/en/ |
+| Currículo em PDF | `/cv/CV_Michael_Pacori_Arapa_PT.pdf`, `_ES.pdf`, `_EN.pdf` |
+
+Na primeira visita, a página principal abre no idioma do navegador (português, espanhol ou inglês;
+qualquer outro idioma abre em português). Quem escolhe um idioma no seletor fica com essa escolha
+nas próximas visitas, e a opção "Automático" volta a seguir o navegador. Robôs de busca e de
+pré-visualização (Google, LinkedIn) não são redirecionados, para que cada idioma seja indexado.
+
+## Onde ficam os textos
+
+- `i18n/common.json`: dados que não se traduzem (nome, contatos, instituição, títulos oficiais dos
+  projetos e do TCC, orientadores, arquivos de cada idioma).
+- `i18n/pt-BR.json`, `i18n/es.json`, `i18n/en.json`: todos os textos traduzidos do site e do currículo
+  em PDF (seção `cvdoc`). Os três arquivos têm as mesmas chaves.
+- `certs.json`: lista de certificados. Os títulos ficam como estão no documento original.
+  As imagens estão em `c/` (documento) e `t/` (miniatura), com CPF e matrícula ocultados.
+
+## Como atualizar
+
+Depois de mudar um texto ou um certificado, gere as páginas de novo:
+
+```
+pip install jinja2 playwright pymupdf
+python -m playwright install chromium
+
+python tools/build.py          # páginas HTML, sitemap.xml, robots.txt e 404.html
+python tools/build.py --all    # também os três currículos em PDF e as imagens de compartilhamento
+python tools/test_site.py      # testes automáticos
+```
+
+O teste de acessibilidade usa o axe-core (`npm i axe-core`) e roda com
+`python tools/test_site.py --axe node_modules/axe-core/axe.min.js`.
+
+## Estrutura
+
+```
+index.html, es/, en/        páginas geradas (não editar à mão)
+templates/                  modelos: página, currículo em PDF, imagem de compartilhamento e 404
+assets/css/site.css         estilos
+assets/js/site.js           menu, seletor de idioma, janela do currículo, copiar e-mail
+assets/js/certificados.js   filtros, busca e visualização dos certificados
+assets/fonts/               IBM Plex Sans e IBM Plex Serif (licença OFL, arquivo incluído)
+assets/img/                 foto, imagens de compartilhamento e ícone
+cv/                         currículos em PDF (A4)
+tools/                      geração do site e testes
+```
+
+## Visitas
+
+O contador é o GoatCounter (https://michael01.goatcounter.com), sem cookies. Além das visitas,
+ele registra a abertura de cada certificado, a troca de idioma e quando alguém visualiza ou baixa o
+currículo em PDF.
