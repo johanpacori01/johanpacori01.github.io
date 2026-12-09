@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CV – Michael Pacori Arapa</title>
+<meta name="author" content="Michael Johan Pacori Arapa">
+<meta name="description" content="Final-year Civil Infrastructure Engineering student · UNILA">
+<style>
+@font-face{font-family:"Plex Sans";font-weight:400;font-style:normal;src:url(/assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:400;font-style:italic;src:url(/assets/fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:500;font-style:normal;src:url(/assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:600;font-style:normal;src:url(/assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Serif";font-weight:600;font-style:normal;src:url(/assets/fonts/ibm-plex-serif-latin-600-normal.woff2) format("woff2")}
+@page{size:A4;margin:0}
+:root{--navy:#023047;--accent:#2a6d9e;--ink:#14212c;--body:#27343f;--muted:#5a6876;--line:#d5dee6;--side:70mm}
+*{box-sizing:border-box}
+html{background:linear-gradient(to right,var(--navy) 0,var(--navy) var(--side),#fff var(--side));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:9.3pt/1.45 "Plex Sans",Arial,sans-serif;color:var(--body);font-kerning:normal}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.sheet{display:grid;grid-template-columns:var(--side) 1fr;align-items:start}
+
+/* Coluna lateral */
+aside{color:#fff;padding:0 0 6.5mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.photo{display:block;width:var(--side);height:auto}
+.side{padding:1.5mm 7mm 0}
+.side h2{font:600 9.4pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fff;margin:4.6mm 0 2mm;padding-bottom:1.3mm;border-bottom:.6pt solid rgba(255,255,255,.32)}
+.side h2:first-child{margin-top:1.5mm}
+.side dl{margin:0}
+.side dt{font-weight:600;font-size:7.8pt;color:#d6e4ef;margin-top:1.5mm}
+.side dt:first-child{margin-top:0}
+.side dd{margin:0;font-size:8.4pt;color:#fff;overflow-wrap:anywhere}
+.side li{font-size:8.5pt;line-height:1.32;margin-bottom:1.15mm;color:#eef4f9;break-inside:avoid}
+.side li small{display:block;font-size:7.5pt;line-height:1.32;color:#c4d6e4;margin-top:.6mm}
+.side .plain li{margin-bottom:.8mm}
+
+/* Coluna principal */
+main{padding:12mm 13mm 12mm 11mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.name{font:600 24pt/1.05 "Plex Serif",Georgia,serif;color:var(--navy);letter-spacing:-.005em;margin:0}
+.sub{margin-top:2.2mm;font-size:10.6pt;font-weight:500;color:var(--ink)}
+.sub2{margin-top:.6mm;font-size:9pt;color:var(--muted)}
+section{margin-top:6.2mm}
+h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin:0 0 2.6mm;padding-bottom:1.5mm;background:linear-gradient(var(--accent),var(--accent)) left bottom/14mm 1.6pt no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% .6pt no-repeat;break-after:avoid}
+.entry{break-inside:avoid;margin-top:3mm}
+.entry:first-of-type{margin-top:0}
+.t{font-weight:600;color:var(--ink);font-size:9.4pt}
+.m{font-size:8.5pt;color:var(--muted);margin-top:.3mm}
+.official{font-style:italic;color:var(--ink);margin-top:.8mm}
+.gloss{color:var(--muted);font-size:8.7pt;margin-top:.6mm}
+.desc{margin-top:.8mm}
+.dash li{position:relative;padding-left:4.2mm;margin-top:1mm;break-inside:avoid}
+.dash li::before{content:"";position:absolute;left:.3mm;top:.72em;width:2.4mm;height:.9pt;background:var(--accent)}
+.just{text-align:justify;hyphens:auto}
+.link{display:inline-block;margin-top:1mm;font-weight:600;color:var(--accent)}
+.nw{white-space:nowrap}
+.bar{border-left:1.6pt solid var(--accent);padding-left:3mm}
+
+/* Na tela estreita (celular), o currículo vira uma coluna só */
+@media screen and (max-width:720px){
+  html{background:#fff}
+  body{font-size:14.5px;line-height:1.5}
+  .sheet{display:block}
+  aside{background:var(--navy);padding:0 0 18px}
+  .photo{width:min(200px,56vw);margin:0 auto}
+  .side{padding:2px 20px 0}
+  .side h2{font-size:12.5px;margin:18px 0 8px;padding-bottom:6px}
+  .side h2:first-child{margin-top:10px}
+  .side dt{font-size:12.5px;margin-top:8px}
+  .side dd{font-size:14px}
+  .side li{font-size:14px;line-height:1.42;margin-bottom:7px}
+  .side li small{font-size:12.5px}
+  .side .plain li{margin-bottom:4px}
+  main{padding:22px 20px 28px}
+  .name{font-size:28px}
+  .sub{font-size:16px;margin-top:8px}
+  .sub2{font-size:13.5px;margin-top:2px}
+  section{margin-top:24px}
+  h2{font-size:13px;margin-bottom:10px;padding-bottom:6px;background-size:44px 2px,100% 1px}
+  .t{font-size:15px}
+  .m,.gloss{font-size:13.5px}
+  .entry{margin-top:14px}
+  .dash li{padding-left:16px;margin-top:6px}
+  .dash li::before{width:9px;height:1.5px}
+  .bar{border-left-width:2px;padding-left:12px}
+  .just{text-align:left;hyphens:manual}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<aside>
+  <img class="photo" src="/assets/img/michael-pacori-arapa-cv.jpg" width="480" height="552" alt="Photo of Michael Pacori Arapa">
+  <div class="side">
+    <h2>Personal details</h2>
+    <dl>
+      <dt>Address</dt><dd>Vila C Velha, Foz do Iguaçu (PR), Brazil</dd>
+      <dt>Phone</dt><dd><a href="tel:+5545998299980">+55 (45) 99829-9980</a></dd>
+      <dt>Email</dt><dd><a href="mailto:johan.pacori.01@gmail.com">johan.pacori.01@gmail.com</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/michael-pacori-arapa" target="_blank" rel="noopener">linkedin.com/in/michael-pacori-arapa</a></dd>
+    </dl>
+    <h2>Languages</h2>
+    <ul class="plain"><li>Portuguese</li><li>Spanish</li><li>English (basic)</li></ul>
+    <h2>Skills</h2>
+    <ul>
+      <li>AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project.</li>
+      <li>Microsoft Office.</li>
+      <li>Construction planning and management with Gantt charts and line of balance.</li>
+      <li>Laboratory and field soil testing under ABNT and DNIT standards:<small>moisture content, particle size distribution, Atterberg limits, compaction test, ISC/CBR, in-place density and hydraulic conductivity (triaxial).</small></li>
+      <li>Soil testing and geotechnical knowledge.</li>
+      <li>Materials quality control and soil compaction.</li>
+      <li>Technical reports and specifications.</li>
+      <li>Knowledge of ABNT and DNIT technical standards.</li>
+      <li>Planning and monitoring of construction works.</li>
+      <li>Organization, critical analysis and attention to detail.</li>
+      <li>Adaptability and continuous learning.</li>
+    </ul>
+    <h2>Availability</h2>
+    <ul class="plain"><li>42 hours per week</li></ul>
+  </div>
+</aside>
+<main>
+  <h1 class="name">Michael Pacori Arapa</h1>
+  <p class="sub">Final-year Civil Infrastructure Engineering student</p>
+  <p class="sub2"><span lang="pt-BR">Universidade Federal da Integração Latino-Americana</span> (UNILA)<br>Foz do Iguaçu (PR)</p>
+
+  <section>
+    <h2>Career objective</h2>
+    <p class="just">To work as a civil engineering assistant or aide, contributing to the preparation and development of projects, technical detailing, technical specifications and spreadsheets, and applying technical knowledge, organization and commitment to support the engineering team and deliver quality results.</p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="entry bar">
+      <p class="t"><span lang="pt-BR">Engenharia Civil de Infraestrutura | UNILA</span></p><p class="m">Bachelor&#39;s degree (Bacharelado) in Civil Infrastructure Engineering</p>
+      <p class="m">Graduation ceremony (colação de grau) expected in late February 2027.</p>
+      <p class="desc"><b>Undergraduate thesis (TCC):</b> <span lang="pt-BR" class="official">Influência do lodo de ETA na microestrutura, mineralogia e condutividade hidráulica de um solo compactado para impermeabilização de fundo de aterros sanitários</span></p><p class="gloss">Effect of water treatment plant sludge on the microstructure, mineralogy and hydraulic conductivity of a compacted soil used as a bottom liner in sanitary landfills.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical activities</h2>
+    <ul class="dash"><li>Prepared daily construction reports (RDO).</li><li>Consolidated summaries of hauled load volumes.</li><li>Worked as a soil laboratory technician, running compaction (Proctor) and in-place density tests with the sand cone method to check the degree of compaction of fills.</li><li>Took part in compaction and ISC/CBR tests.</li><li>Organized the calculation routine for Benkelman beam deflections (DNIT 133/2025-ME).</li></ul>
+  </section>
+
+  <section>
+    <h2>Work experience</h2>
+    <div class="entry bar">
+      <p class="t"><span>Intern | Laboratórios da UNILA</span></p>
+      <p class="m">Foz do Iguaçu (PR), Brazil · 2025</p>
+      <ul class="dash"><li>Administrative support to the laboratories, covering equipment loans, inventory and stock control.</li><li>Monitored equipment maintenance.</li><li>Organized data and helped communicate the laboratory&#39;s research.</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Undergraduate research</h2>
+    <div class="entry bar">
+      <p class="t">Undergraduate Research Fellow (IC)</p>
+      <p class="m">Sep 2025 – Aug 2026 · 20 hours/week</p>
+      <p class="official" lang="pt-BR">Análise da incorporação do lodo de uma estação de tratamento de água (ETA) em solo para utilização em camadas impermeabilizantes de aterro sanitário</p>
+      <p class="gloss">Use of water treatment plant (ETA) sludge mixed with soil in sanitary landfill liner layers.</p>
+    </div>
+    <div class="entry bar">
+      <p class="t">Undergraduate Research Fellow (IC)</p>
+      <p class="m">Sep 2024 – Aug 2025 · 20 hours/week</p>
+      <p class="official" lang="pt-BR">Avaliação do efeito da adição de resíduos de concreto em pó na permeabilidade de solos da região de Foz do Iguaçu</p>
+      <p class="gloss">Effect of adding powdered concrete waste on the permeability of soils from the Foz do Iguaçu region.</p>
+    </div>
+    <div class="entry bar">
+      <p class="t">Undergraduate Technology Fellow (ITI)</p>
+      <p class="m">Sep 2023 – Oct 2024 · 20 hours/week</p>
+      <p class="official" lang="pt-BR">Desenvolvimento de rotinas computacionais para obtenção de linhas de influência a partir de dados de monitoramento para emprego em sistemas B-WIM</p>
+      <p class="gloss">Computational routines to obtain influence lines from monitoring data, for use in bridge weigh-in-motion (B-WIM) systems.</p>
+    </div>
+  </section>
+
+  <section class="entry">
+    <h2>Continuing education (certificates)</h2>
+    <p>Certificates of courses, lectures and events, grouped by area, with the original documents:</p>
+    <a class="link" href="https://johanpacori01.github.io/en/#certificados" target="_top">johanpacori01.github.io/en/</a>
+  </section>
+
+  <section>
+    <h2>Professional summary</h2>
+    <p class="just">Final-year Civil Infrastructure Engineering student with experience in soil testing and intermediate knowledge of geotechnics. Tests carried out under ABNT and DNIT standards, as well as other standards covered during the degree. Experience preparing technical reports and performing compaction control. Working knowledge of AutoCAD, Civil 3D, Revit and MS Project, focused on project development and on the planning and monitoring of infrastructure works. Analytical, organized and committed to quality and efficiency in engineering processes. Adapts easily to new situations, with an interest in continuous learning and in applying new knowledge.</p>
+  </section>
+</main>
+</div>
+<script>
+/* Dentro do site, avisa a página principal da altura do currículo */
+(function(){if(window.parent===window)return;var last=0,sheet=document.querySelector('.sheet');
+function send(){var h=Math.ceil(sheet.getBoundingClientRect().height);if(h&&h!==last){last=h;parent.postMessage({cvHeight:h},location.origin)}}
+window.addEventListener('load',send);window.addEventListener('resize',send);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(send);
+if('ResizeObserver'in window)new ResizeObserver(send).observe(sheet);send()})();
+</script>
+</body>
+</html>

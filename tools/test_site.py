@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Testes automáticos do site: idiomas, troca manual e automática, conteúdo que não pode
-ser traduzido, certificados, currículos em PDF, links, responsividade, erros de console,
-SEO e acessibilidade.
+"""Testes automáticos do site: idiomas (automático e manual), abas, submenu do Perfil,
+conteúdo que não pode ser traduzido, certificados, currículo na página e em PDF, links,
+responsividade, erros de console, SEO e acessibilidade.
 
 Uso (na pasta do projeto, depois de rodar tools/build.py --all):
   python tools/test_site.py
@@ -31,6 +31,21 @@ BOT_UAS = {
     'LinkedInBot': 'LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)',
 }
 PROFS = ['Prof. Dr. Paulo Junges', 'Prof. Me. Julio Cesar Bizarreta Ortega', 'Profa. Dra. Adriana Zemiani Challiol']
+TABS = ['perfil', 'certificados', 'curriculo']
+HEADER_JS = '''() => {
+  const vw = innerWidth, bad = [];
+  const els = [...document.querySelectorAll('.brand, .tabs a, .lang-btn')].filter(e => e.offsetParent !== null);
+  const R = els.map(e => e.getBoundingClientRect());
+  const name = e => (e.textContent || '').trim().slice(0, 20) || e.className;
+  R.forEach((r, i) => { if (r.left < -0.5 || r.right > vw + 0.5) bad.push('fora da tela: ' + name(els[i])); });
+  for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
+    const a = R[i], b = R[j];
+    if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5)
+      bad.push('sobreposição: ' + name(els[i]) + ' / ' + name(els[j]));
+  }
+  els.forEach(e => { if (e.scrollWidth > e.clientWidth + 1) bad.push('texto cortado: ' + name(e)); });
+  return {sw: document.documentElement.scrollWidth, iw: vw, bad};
+}'''
 
 
 def check(name, ok, detail=''):
@@ -99,6 +114,12 @@ def main():
                 pg.wait_for_function("document.querySelectorAll('#out .it').length>0", timeout=10000)
             return pg
 
+        def visible_panel(pg):
+            return pg.evaluate("[...document.querySelectorAll('[data-panel]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.dataset.panel)")
+
+        def stuck(pg):
+            return pg.evaluate("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stick'))")
+
         # 1. Idioma automático
         section('1. Idioma automático (primeira visita, sem escolha guardada)')
         cases = [('pt-BR', '/', '/'), ('pt-PT', '/', '/'), ('es-ES', '/', '/es/'), ('es-MX', '/', '/es/'),
@@ -148,28 +169,71 @@ def main():
         check('em modo automático a página principal fica em português', path_of(pg.url, base) == '/')
         pg.goto(base + '/en/', wait_until='load'); time.sleep(0.3)
         check('em modo automático um link direto para /en/ é respeitado', path_of(pg.url, base) == '/en/')
-        pg.goto(base + '/es/#projetos', wait_until='load'); time.sleep(0.2)
-        pg.click('#lang-btn'); pg.click('#lang-menu [data-set-lang="pt-BR"]'); pg.wait_for_url(re.compile(r'.*/#projetos$'))
-        check('a troca de idioma mantém a seção atual (#projetos)', pg.url.endswith('/#projetos'), pg.url.replace(base, ''))
+        pg.goto(base + '/es/#certificados', wait_until='load'); time.sleep(0.3)
+        pg.click('#lang-btn'); pg.click('#lang-menu [data-set-lang="pt-BR"]'); pg.wait_for_url(re.compile(r'.*/#certificados$')); time.sleep(0.3)
+        check('a troca de idioma mantém a aba aberta (Certificados)', pg.url.endswith('/#certificados') and visible_panel(pg) == ['certificados'], pg.url.replace(base, ''))
         pg.click('#lang-btn')
         pg.keyboard.press('ArrowDown')
-        focused = pg.evaluate('document.activeElement.textContent.trim()')
         pg.keyboard.press('Escape')
-        check('menu de idiomas funciona pelo teclado (setas e Esc)', pg.is_hidden('#lang-menu') and pg.evaluate("document.activeElement.id") == 'lang-btn', focused)
+        check('menu de idiomas funciona pelo teclado (setas e Esc)', pg.is_hidden('#lang-menu') and pg.evaluate("document.activeElement.id") == 'lang-btn')
         ctx.close()
 
-        # 3. Conteúdo: o que é traduzido e o que não pode ser
-        section('3. Conteúdo traduzido e nomes que não se traduzem')
+        # 3. Abas e submenu do Perfil
+        section('3. Abas (Perfil, Certificados, Currículo) e submenu do Perfil')
+        for code, lang in langs.items():
+            nav = texts[code]['nav']
+            ctx = new_ctx(locale=code)
+            pg = open_page(ctx, lang['path'], f'abas {code}')
+            tabs = pg.eval_on_selector_all('.tabs a', 'els=>els.map(e=>e.textContent.trim())')
+            check(f'{code}: três abas no cabeçalho ({", ".join(tabs)})', tabs == [nav['perfil'], nav['certificados'], nav['curriculo']])
+            check(f'{code}: abre no Perfil, com o submenu aberto', visible_panel(pg) == ['perfil'] and pg.get_attribute('.tabs a[data-tab-link="perfil"]', 'aria-current') == 'page' and pg.evaluate("document.querySelector('.subnav').offsetHeight") > 40)
+            subs = pg.eval_on_selector_all('.subnav-in a', 'els=>els.map(e=>e.textContent.trim())')
+            check(f'{code}: submenu com {", ".join(subs)}', subs == [nav['formacao'], nav['experiencia'], nav['competencias'], nav['projetos']])
+            pos = pg.evaluate("(()=>{const h=document.querySelector('.hdr'),cs=getComputedStyle(h),r=h.getBoundingClientRect();return {lang:document.querySelector('.lang').getBoundingClientRect(),tabs:document.querySelector('.tabs').getBoundingClientRect().right,edge:r.right-parseFloat(cs.paddingRight)}})()")
+            check(f'{code}: seletor de idioma à direita, depois das abas', pos['lang']['left'] > pos['tabs'] and abs(pos['lang']['right'] - pos['edge']) <= 2, f"{pos['lang']['right']:.0f} / {pos['edge']:.0f}")
+            check(f'{code}: sem foto na apresentação', pg.locator('.hero img').count() == 0)
+            check(f'{code}: menção sutil a outras áreas', pg.text_content('.chip-more') == texts[code]['hero']['areas_more'])
+            pg.click('.tabs a[data-tab-link="certificados"]'); time.sleep(0.4)
+            check(f'{code}: aba Certificados mostra só os certificados e fecha o submenu',
+                  visible_panel(pg) == ['certificados'] and pg.url.endswith('#certificados') and pg.evaluate("document.querySelector('.subnav').offsetHeight") < 2)
+            check(f'{code}: título da janela muda com a aba', pg.title() == texts[code]['meta']['tab_titles']['certificados'], pg.title())
+            check(f'{code}: foco vai para o título da aba', pg.evaluate("document.activeElement.tagName") == 'H1')
+            pg.go_back(); time.sleep(0.4)
+            check(f'{code}: botão Voltar do navegador volta ao Perfil', visible_panel(pg) == ['perfil'])
+            pg.click('.tabs a[data-tab-link="curriculo"]'); time.sleep(0.4)
+            pg.click('.tabs a[data-tab-link="perfil"]'); time.sleep(0.5)
+            check(f'{code}: clicar em Perfil abre o perfil e o submenu', visible_panel(pg) == ['perfil'] and pg.evaluate("document.querySelector('.subnav').offsetHeight") > 40)
+            for sid in ['formacao', 'experiencia', 'competencias', 'projetos']:
+                pg.click(f'.subnav-in a[href="#{sid}"]'); time.sleep(0.35)
+                top = pg.evaluate(f"document.getElementById('{sid}').getBoundingClientRect().top")
+                st = stuck(pg)
+                cur_ = pg.get_attribute(f'.subnav-in a[href="#{sid}"]', 'aria-current')
+                atbottom = pg.evaluate('innerHeight+scrollY>=document.documentElement.scrollHeight-4')
+                check(f'{code}: submenu leva a {sid} logo abaixo do cabeçalho', (abs(top - st - 10) <= 4 or atbottom) and cur_ == 'location', f'topo {top:.0f}, cabeçalho {st:.0f}')
+            pg.click('.hero .cta a[href="#curriculo"]'); time.sleep(0.4)
+            check(f'{code}: botão “{texts[code]["hero"]["cta_cv"]}” abre a aba do currículo', visible_panel(pg) == ['curriculo'])
+            ctx.close()
+            ctx = new_ctx(locale=code)
+            pg = open_page(ctx, lang['path'] + '#experiencia', f'link {code}')
+            time.sleep(0.3)
+            top = pg.evaluate("document.getElementById('experiencia').getBoundingClientRect().top")
+            check(f'{code}: link direto para #experiencia abre o Perfil na seção certa', visible_panel(pg) == ['perfil'] and 0 <= top - stuck(pg) <= 20, f'{top:.0f}')
+            pg.goto(base + lang['path'] + '#curriculo', wait_until='domcontentloaded')
+            check(f'{code}: link direto para #curriculo abre a aba Currículo desde o início', pg.evaluate("document.documentElement.dataset.tab") == 'curriculo')
+            ctx.close()
+
+        # 4. Conteúdo: o que é traduzido e o que não pode ser
+        section('4. Conteúdo traduzido e nomes que não se traduzem')
         keep = [common['institution'], 'UNILA', 'Laboratórios da UNILA', 'ABNT', 'DNIT 133/2025-ME', 'B-WIM',
-                common['tcc_title'], common['email'], common['linkedin_label'], 'PID4204-2025', 'PID3858-2024', 'PID3329-2023',
+                common['tcc_title'], common['email'], 'PID4204-2025', 'PID3858-2024', 'PID3329-2023',
                 'Foz do Iguaçu', 'Engenharia Civil de Infraestrutura'] + PROFS + [pr['title'] for pr in common['projects']]
         expect = {
-            'pt-BR': ['Perfil profissional', 'Formação acadêmica', 'Competências técnicas', 'Projetos e pesquisa', 'Certificados e formação complementar', 'Contato', 'Disponível para oportunidades', 'Atividades técnicas desenvolvidas'],
-            'es': ['Perfil profesional', 'Formación académica', 'Competencias técnicas', 'Proyectos e investigación', 'Certificados y formación complementaria', 'Contacto', 'Ingeniería Civil de Infraestructura', 'Actividades técnicas desarrolladas'],
-            'en': ['Professional profile', 'Education', 'Technical skills', 'Projects and research', 'Certificates and continuing education', 'Contact', 'Civil Infrastructure Engineering', 'Technical activities'],
+            'pt-BR': ['Resumo profissional', 'Formação acadêmica', 'Competências técnicas', 'Projetos e pesquisa', 'Certificados e formação complementar', 'Currículo', 'Disponível para oportunidades', 'Atividades técnicas desenvolvidas', 'e outras áreas da engenharia civil'],
+            'es': ['Perfil profesional', 'Formación académica', 'Competencias técnicas', 'Proyectos e investigación', 'Certificados y formación complementaria', 'Currículum', 'Ingeniería Civil de Infraestructura', 'Actividades técnicas desarrolladas', 'y otras áreas de la ingeniería civil'],
+            'en': ['Professional summary', 'Education', 'Technical skills', 'Projects and research', 'Certificates and continuing education', 'CV', 'Civil Infrastructure Engineering', 'Technical activities', 'and other areas of civil engineering'],
         }
         forbidden_site = ['JRO', 'esporádic', 'esporadic', '20 horas semanais', '20 h semanais', '20 horas semanales', '20 hours/week',
-                          'Relatório final entregue', 'CREA-PR', 'registro no CREA', 'engenheiro registrado']
+                          'Relatório final entregue', 'CREA-PR', 'registro no CREA', 'engenheiro registrado', 'download', '.pdf"']
         for code, lang in langs.items():
             st, ct, body = get(base + lang['path'])
             html = body.decode('utf-8')
@@ -181,7 +245,7 @@ def main():
             miss = [k for k in expect[code] if k not in text]
             check(f'{code}: textos da interface no idioma certo', not miss, ', '.join(miss))
             bad = [k for k in forbidden_site if k.lower() in html.lower()]
-            check(f'{code}: sem nome da empresa do estágio, sem “20 h semanais” e sem registro profissional', not bad, ', '.join(bad))
+            check(f'{code}: sem empresa do estágio, sem “20 h semanais”, sem registro profissional e sem link para baixar', not bad, ', '.join(bad))
             title = re.search(r'<title>(.*?)</title>', html, re.S).group(1)
             desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
             check(f'{code}: título ({len(title)} car.) e descrição ({len(desc)} car.) com tamanho adequado', 30 <= len(title) <= 90 and 110 <= len(desc) <= 200)
@@ -195,17 +259,18 @@ def main():
             check(f'{code}: Open Graph completo e imagem existe', all(k in og for k in ['og:title', 'og:description', 'og:url', 'og:image', 'og:locale']) and st_img == 200, og.get('og:locale'))
             ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
             check(f'{code}: dados estruturados (ProfilePage + Person)', ld.get('@type') == 'ProfilePage' and ld['mainEntity']['@type'] == 'Person' and ld['inLanguage'] == code)
-            check(f'{code}: um único h1', len(re.findall(r'<h1\b', html)) == 1)
+            panels = re.split(r'<div class="panel" ', html)[1:]
+            check(f'{code}: um título h1 em cada aba', len(panels) == 3 and all(len(re.findall(r'<h1\b', pn)) == 1 for pn in panels))
 
-        # 4. Certificados (lista dinâmica)
-        section('4. Certificados: filtros, busca, ordenação e visualização')
+        # 5. Certificados (lista dinâmica)
+        section('5. Certificados: filtros, busca, ordenação e visualização')
         n = len(certs)
         n_ic = sum(1 for c in certs if c['tipo'] == build.IC_TYPE)
         n_areas = len({c['esp'] for c in certs if c['tipo'] != build.IC_TYPE})
         for code, lang in langs.items():
             ui = texts[code]['ui']
-            ctx = new_ctx(locale=code if code != 'pt-BR' else 'pt-BR')
-            pg = open_page(ctx, lang['path'], f'certs {code}', wait_certs=True)
+            ctx = new_ctx(locale=code)
+            pg = open_page(ctx, lang['path'] + '#certificados', f'certs {code}', wait_certs=True)
             check(f'{code}: lista mostra todos os {n} documentos', pg.locator('#out .it').count() == n and pg.text_content('#cnt') == build.fill(ui['count'], n=n, total=n), pg.text_content('#cnt'))
             check(f'{code}: {n_areas} áreas + iniciação científica', pg.locator('#areas .ar').count() == n_areas + 1)
             pg.click('#areas .ar.ic')
@@ -217,7 +282,7 @@ def main():
             pg.click('#clr')
             pg.fill('#q', 'qgis')
             check(f'{code}: busca sem distinguir maiúsculas encontra “Noções Básicas de QGIS”', pg.locator('#out .it').count() == 1 and 'Noções Básicas de QGIS' in pg.text_content('#out'))
-            pg.fill('#q', 'geotecnia' if code == 'pt-BR' else ('geotecnia' if code == 'es' else 'geotechnics'))
+            pg.fill('#q', 'geotechnics' if code == 'en' else 'geotecnia')
             check(f'{code}: busca encontra pela área traduzida', pg.locator('#out .it').count() >= 11)
             pg.fill('#q', '')
             pg.select_option('#tp', 'PALESTRA')
@@ -249,34 +314,57 @@ def main():
             date = '1 Jan 2027' if code == 'en' else '01/01/2027'
             check(f'{code}: iniciação sem certificado mostra aviso com a data ({date})', pg.is_visible('#dN') and date in note and pg.is_hidden('#dI'), note)
             pg.keyboard.press('Escape')
+            pg.click('.tabs a[data-tab-link="perfil"]'); time.sleep(0.3)
             pg.click('[data-open-cert="c/c20.jpg"]')
             pg.wait_for_function("document.getElementById('dlg').open")
-            check(f'{code}: botão do projeto abre a declaração na mesma janela', pg.get_attribute('#dI', 'src') == '/c/c20.jpg')
+            check(f'{code}: botão do projeto (aba Perfil) abre a declaração na mesma janela', pg.get_attribute('#dI', 'src') == '/c/c20.jpg')
             pg.keyboard.press('Escape')
             if code != 'pt-BR':
+                pg.click('.tabs a[data-tab-link="certificados"]'); time.sleep(0.3)
                 check(f'{code}: tipos traduzidos e títulos dos certificados no original', ui['types']['PALESTRA'] in pg.text_content('#out') and 'Introdução à Análise de Estabilidade de Taludes' in pg.text_content('#out'))
             ctx.close()
 
-        # 5. Janela do currículo e PDFs
-        section('5. Currículo em PDF')
-        ctx = new_ctx(locale='pt-BR')
-        pg = open_page(ctx, '/', 'cv')
-        pg.click('.hdr-cv')
-        check('botão Currículo abre a escolha de idioma', pg.evaluate("document.getElementById('cv-dlg').open") and pg.locator('#cv-dlg .cv-row').count() == 3)
-        hrefs = pg.eval_on_selector_all('#cv-dlg a', 'els=>els.map(e=>[e.getAttribute("href"),e.hasAttribute("download"),e.getAttribute("target")])')
-        check('cada idioma tem Visualizar (nova aba) e Baixar', len(hrefs) == 6 and sum(1 for h in hrefs if h[1]) == 3 and sum(1 for h in hrefs if h[2] == '_blank') == 3)
-        with pg.expect_download() as dl:
-            pg.click('#cv-dlg [data-cv-download="es"]')
-        check('download do currículo em espanhol funciona', dl.value.suggested_filename == 'CV_Michael_Pacori_Arapa_ES.pdf', dl.value.suggested_filename)
-        check('abrir/baixar currículo é contado no GoatCounter', pg.evaluate("(window.__gc||[]).some(e=>/curriculo\\/es\\/baixar/.test(e.path))"))
+        # 6. Currículo exibido na página e PDFs
+        section('6. Currículo na página (com troca de idioma) e em PDF')
+        for code, lang in langs.items():
+            ctx = new_ctx(locale=code)
+            pg = open_page(ctx, lang['path'], f'cv {code}')
+            check(f'{code}: nenhum botão ou link para baixar o currículo', pg.locator('a[download]').count() == 0 and pg.locator('a[href$=".pdf"]').count() == 0)
+            pg.click('.tabs a[data-tab-link="curriculo"]')
+            pg.wait_for_function("(()=>{const f=[...document.querySelectorAll('.cv-frame')].find(x=>!x.hidden);return f&&f.contentDocument&&f.contentDocument.querySelector('.sheet')&&parseInt(f.style.height)>800})()", timeout=10000)
+            info = pg.evaluate("(()=>{const f=[...document.querySelectorAll('.cv-frame')].find(x=>!x.hidden);const d=f.contentDocument;return {src:f.getAttribute('src'),lang:d.documentElement.lang,h:f.offsetHeight,sheet:Math.ceil(d.querySelector('.sheet').getBoundingClientRect().height),name:d.querySelector('.name').textContent}})()")
+            check(f'{code}: aba Currículo mostra o currículo no idioma da página', info['src'] == '/' + lang['cv_html'] and info['lang'] == code and info['name'] == 'Michael Pacori Arapa', str(info['src']))
+            check(f'{code}: altura do quadro acompanha o currículo (sem rolagem interna)', abs(info['h'] - info['sheet']) <= 3, f"{info['h']} x {info['sheet']}")
+            for other in [o for o in langs if o != code]:
+                pg.click(f'[data-cv-lang="{other}"]')
+                pg.wait_for_function(f"(()=>{{const f=[...document.querySelectorAll('.cv-frame')].find(x=>!x.hidden);return f&&f.getAttribute('lang')==='{other}'&&f.contentDocument&&f.contentDocument.querySelector('.sheet')}})()", timeout=10000)
+                shown = pg.evaluate("[...document.querySelectorAll('.cv-frame')].filter(x=>!x.hidden).map(f=>f.contentDocument.documentElement.lang)")
+                pressed = pg.eval_on_selector_all('[data-cv-lang][aria-pressed="true"]', 'els=>els.map(e=>e.dataset.cvLang)')
+                check(f'{code}: botão {langs[other]["name"]} troca o currículo para {other}', shown == [other] and pressed == [other], str(shown))
+            check(f'{code}: visualização do currículo contada no GoatCounter', pg.evaluate("(window.__gc||[]).some(e=>/^curriculo\\/[a-zA-Z-]+\\/ver$/.test(e.path))"))
+            if shots and code == 'pt-BR':
+                pg.click('[data-cv-lang="pt-BR"]'); time.sleep(0.4)
+                pg.screenshot(path=str(shots / 'curriculo-1366.png'))
+            ctx.close()
+        ctx = new_ctx(locale='pt-BR', w=390, h=844)
+        pg = open_page(ctx, '/#curriculo', 'cv mobile')
+        pg.wait_for_function("(()=>{const f=document.querySelector('.cv-frame:not([hidden])');return f&&f.contentDocument&&f.contentDocument.querySelector('.sheet')&&parseInt(f.style.height)>800})()", timeout=10000)
+        m = pg.evaluate("(()=>{const f=document.querySelector('.cv-frame'),d=f.contentDocument;return {w:f.clientWidth,disp:getComputedStyle(d.querySelector('.sheet')).display,sw:d.documentElement.scrollWidth,cw:d.documentElement.clientWidth,fs:parseFloat(getComputedStyle(d.body).fontSize)}})()")
+        check('celular: currículo em uma coluna, sem rolagem lateral e com letra legível', m['disp'] == 'block' and m['sw'] <= m['cw'] and m['fs'] >= 14, str(m))
+        if shots:
+            pg.screenshot(path=str(shots / 'curriculo-390.png'), full_page=True)
         ctx.close()
+        for code, lang in langs.items():
+            st, ct, body = get(f'{base}/{lang["cv_html"]}')
+            html = body.decode('utf-8')
+            check(f'{code}: {lang["cv_html"]} responde 200 e não é indexado', st == 200 and 'name="robots" content="noindex"' in html and f'<html lang="{code}"' in html)
         mm = 72 / 25.4
         for code, lang in langs.items():
             st, ct, body = get(f'{base}/cv/{lang["cv_file"]}')
-            check(f'{code}: {lang["cv_file"]} responde 200 como PDF', st == 200 and 'pdf' in ct, ct)
+            check(f'{code}: {lang["cv_file"]} continua disponível para você enviar', st == 200 and 'pdf' in ct, ct)
             d = pymupdf.open(stream=body, filetype='pdf')
             w, h = d[0].rect.width / mm, d[0].rect.height / mm
-            check(f'{code}: A4 ({w:.0f} x {h:.0f} mm), {d.page_count} páginas', abs(w - 210) < 1 and abs(h - 297) < 1 and d.page_count == 2)
+            check(f'{code}: PDF em A4 ({w:.0f} x {h:.0f} mm), {d.page_count} páginas', abs(w - 210) < 1 and abs(h - 297) < 1 and d.page_count == 2)
             txt = ''.join(pg_.get_text() for pg_ in d)
             check(f'{code}: texto selecionável', len(txt) > 2500 and common['email'] in txt and 'Michael Pacori Arapa' in txt)
             uris = {l.get('uri') for pg_ in d for l in pg_.get_links()}
@@ -301,56 +389,40 @@ def main():
             check(f'{code}: títulos oficiais dos projetos em português', all(t_.replace('\n', ' ') in txt.replace('\n', ' ') for t_ in titles))
             meta = d.metadata
             check(f'{code}: metadados do PDF (título e autor)', meta.get('author') == common['full_name'] and 'Michael Pacori Arapa' in meta.get('title', ''), meta.get('title'))
-            if shots:
-                for i in range(d.page_count):
-                    d[i].get_pixmap(dpi=60).save(str(shots / f'cv-{code}-p{i + 1}.png'))
 
-        # 6. Responsividade
-        section('6. Responsividade (320 a 1920 px)')
-        widths = [320, 360, 390, 414, 480, 640, 768, 820, 1024, 1080, 1180, 1280, 1366, 1440, 1920]
-        js = '''() => {
-          const h=document.querySelector('.hdr');
-          const items=[...h.querySelectorAll('.brand,.main-nav,.hdr-actions')].filter(e=>getComputedStyle(e).display!=='none'&&getComputedStyle(e).position!=='fixed');
-          let over=0; for(let i=1;i<items.length;i++){if(items[i].getBoundingClientRect().left<items[i-1].getBoundingClientRect().right-0.5)over++}
-          const nav=[...document.querySelectorAll('.nav-list a')].filter(a=>a.offsetParent);
-          for(let i=1;i<nav.length;i++){const a=nav[i-1].getBoundingClientRect(),b=nav[i].getBoundingClientRect();if(Math.abs(a.top-b.top)<2&&b.left<a.right-0.5)over++}
-          const wide=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&getComputedStyle(e).position!=='fixed'&&!e.closest('dialog')&&!e.closest('.hero::before')}).slice(0,3).map(e=>e.className||e.tagName);
-          return {sw:document.documentElement.scrollWidth,iw:innerWidth,over,wide};
-        }'''
+        # 7. Responsividade
+        section('7. Responsividade (320 a 1920 px, três abas)')
+        widths = [320, 360, 390, 414, 480, 640, 768, 820, 900, 1024, 1080, 1180, 1280, 1366, 1440, 1600, 1920]
         bad_all = []
         for code, lang in langs.items():
             ctx = new_ctx(locale=code)
             pg = open_page(ctx, lang['path'], f'resp {code}', wait_certs=True)
-            for w in widths:
-                pg.set_viewport_size({'width': w, 'height': 900})
-                time.sleep(0.05)
-                r = pg.evaluate(js)
-                if r['sw'] > r['iw'] or r['over']:
-                    bad_all.append(f'{code}@{w}: {r}')
-                if shots and w in (360, 768, 1280):
-                    pg.evaluate('window.scrollTo(0,0)')
-                    pg.screenshot(path=str(shots / f'site-{code}-{w}.png'))
+            for tab in TABS:
+                pg.click(f'.tabs a[data-tab-link="{tab}"]'); time.sleep(0.2)
+                for w in widths:
+                    pg.set_viewport_size({'width': w, 'height': 900})
+                    time.sleep(0.04)
+                    r = pg.evaluate(HEADER_JS)
+                    if r['sw'] > r['iw'] or r['bad']:
+                        bad_all.append(f'{code}/{tab}@{w}: {r}')
+                    if shots and w in (360, 768, 1366) and tab == 'perfil':
+                        pg.evaluate('window.scrollTo(0,0)')
+                        pg.screenshot(path=str(shots / f'site-{code}-{w}.png'))
+                pg.set_viewport_size({'width': 1280, 'height': 900})
             ctx.close()
-        check('sem rolagem horizontal nem sobreposição no cabeçalho em 15 larguras x 3 idiomas', not bad_all, '; '.join(bad_all[:4]))
-
+        check(f'sem rolagem lateral, sem sobreposição e sem texto cortado no cabeçalho ({len(widths)} larguras x 3 abas x 3 idiomas)', not bad_all, '; '.join(bad_all[:4]))
         ctx = new_ctx(locale='pt-BR', w=390, h=844)
         pg = open_page(ctx, '/', 'mobile')
-        check('390 px: botão de menu visível e navegação recolhida', pg.is_visible('.menu-btn') and pg.is_hidden('#main-nav'))
-        pg.click('.menu-btn')
-        check('390 px: menu abre', pg.is_visible('#main-nav') and pg.get_attribute('.menu-btn', 'aria-expanded') == 'true')
-        pg.click('#main-nav a[href="#contato"]')
-        time.sleep(0.2)
-        check('390 px: clicar num item leva à seção e fecha o menu', pg.url.endswith('#contato') and pg.is_hidden('#main-nav'))
-        pg.click('.menu-btn')
-        pg.click('#main-nav .nav-cv a')
-        check('390 px: item Currículo do menu abre a janela do currículo', pg.evaluate("document.getElementById('cv-dlg').open"))
-        pg.keyboard.press('Escape')
-        if shots:
-            pg.click('.menu-btn'); pg.screenshot(path=str(shots / 'mobile-menu.png')); pg.click('.menu-btn')
+        check('390 px: abas em linha própria e submenu visível no Perfil', pg.is_visible('.tabs') and pg.evaluate("document.querySelector('.subnav').offsetHeight") > 40)
+        pg.mouse.wheel(0, 1200); time.sleep(0.5)
+        tops = pg.evaluate("[document.querySelector('.tabs').getBoundingClientRect().top, document.querySelector('.brand').getBoundingClientRect().bottom]")
+        check('390 px: ao rolar, as abas ficam presas no topo e a linha do nome sai da tela', abs(tops[0]) <= 1 and tops[1] <= 1, str(tops))
+        pg.click('.tabs a[data-tab-link="certificados"]'); time.sleep(0.4)
+        check('390 px: aba Certificados funciona no celular', visible_panel(pg) == ['certificados'])
         ctx.close()
 
-        # 7. Links e recursos
-        section('7. Links e recursos')
+        # 8. Links e recursos
+        section('8. Links e recursos')
         broken, anchors, external = [], [], set()
         for code, lang in langs.items():
             ctx = new_ctx(locale=code)
@@ -374,14 +446,14 @@ def main():
                     if st != 200:
                         broken.append(f'{code}:{u} ({st})')
             ctx.close()
-        check('todos os arquivos locais (CSS, JS, imagens, PDFs, certificados) respondem 200', not broken, '; '.join(broken[:5]))
+        check('todos os arquivos locais (CSS, JS, imagens, certificados) respondem 200', not broken, '; '.join(broken[:5]))
         check('todas as âncoras internas apontam para seções existentes', not anchors, '; '.join(anchors[:5]))
         check('links externos com formato válido', all(re.match(r'^(mailto:[^@]+@[^@]+\.\w+|tel:\+\d{12,13}|https://www\.linkedin\.com/in/[\w-]+|//gc\.zgo\.at/count\.js)$', u) for u in external), ', '.join(sorted(external)))
         missing = [c['img'] for c in certs if c.get('img') and not (ROOT / c['img']).exists()] + [c['th'] for c in certs if c.get('th') and not (ROOT / c['th']).exists()]
         check('todas as imagens de certificados e miniaturas existem', not missing, ', '.join(missing[:5]))
 
-        # 8. Dados e textos de interface completos
-        section('8. Dados dos certificados e traduções completas')
+        # 9. Dados e textos de interface completos
+        section('9. Dados dos certificados e traduções completas')
         types = {c['tipo'] for c in certs}
         areas = {c['esp'] for c in certs}
         for code in langs:
@@ -393,8 +465,8 @@ def main():
         ic = [c for c in certs if c['tipo'] == build.IC_TYPE]
         check('iniciações com orientador, início e fim', all(c.get('orient') in PROFS and c.get('ini') and c.get('fim') for c in ic))
 
-        # 9. Arquivos de SEO
-        section('9. SEO: sitemap, robots, 404, favicon')
+        # 10. Arquivos de SEO
+        section('10. SEO: sitemap, robots, 404, favicon')
         st, ct, body = get(base + '/sitemap.xml')
         tree = ET.fromstring(body)
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9', 'x': 'http://www.w3.org/1999/xhtml'}
@@ -405,8 +477,8 @@ def main():
         check('robots.txt aponta o sitemap', b'Sitemap: https://johanpacori01.github.io/sitemap.xml' in body)
         check('404.html e favicon existem', (ROOT / '404.html').exists() and get(base + '/assets/img/favicon.svg')[0] == 200)
 
-        # 10. Desempenho
-        section('10. Desempenho do primeiro carregamento')
+        # 11. Desempenho
+        section('11. Desempenho do primeiro carregamento')
         ctx = new_ctx(locale='pt-BR')
         pg = watch(ctx.new_page(), 'perf')
         sizes = {}
@@ -417,43 +489,53 @@ def main():
         load_ms = int((time.time() - t0) * 1000)
         total = sum(sizes.values())
         thumbs = sum(1 for u in sizes if '/t/c' in u)
-        check(f'peso inicial {total // 1024} KB em {len(sizes)} arquivos (meta: menos de 700 KB)', total < 700 * 1024, f'{thumbs} miniaturas carregadas de imediato, {load_ms} ms em servidor local')
+        cvs = sum(1 for u in sizes if '/cv/' in u)
+        check(f'peso inicial {total // 1024} KB em {len(sizes)} arquivos (meta: menos de 500 KB)', total < 500 * 1024 and cvs == 0, f'{thumbs} miniaturas e {cvs} currículos carregados de imediato, {load_ms} ms em servidor local')
         lazy = pg.evaluate("[...document.querySelectorAll('#out img')].every(i=>i.loading==='lazy')")
         check('miniaturas com carregamento sob demanda (lazy)', lazy)
         ctx.close()
 
-        # 11. Teclado e cópia do e-mail
-        section('11. Teclado e cópia do e-mail')
+        # 12. Teclado e cópia do e-mail
+        section('12. Teclado e cópia do e-mail')
         ctx = new_ctx(locale='pt-BR', permissions=['clipboard-read', 'clipboard-write'])
         pg = open_page(ctx, '/', 'kbd')
         pg.keyboard.press('Tab')
         check('primeiro Tab mostra “Pular para o conteúdo”', pg.evaluate("document.activeElement.className") == 'skip' and pg.is_visible('.skip'))
-        pg.click('[data-copy]')
-        pg.wait_for_function("document.querySelector('.copied').textContent.length>0")
+        pg.click('.hero-card [data-copy]')
+        pg.wait_for_function("document.querySelector('.hero-card .copied').textContent.length>0")
         clip = pg.evaluate('navigator.clipboard.readText()')
-        check('copiar e-mail mostra confirmação e copia o endereço', clip == common['email'] and pg.text_content('.copied') == texts['pt-BR']['ui']['copied'], clip)
+        check('copiar e-mail mostra confirmação e copia o endereço', clip == common['email'] and pg.text_content('.hero-card .copied') == texts['pt-BR']['contact']['copied'], clip)
+        pg.focus('.tabs a[data-tab-link="certificados"]')
+        pg.keyboard.press('Enter'); time.sleep(0.3)
+        check('abas funcionam pelo teclado (Enter)', visible_panel(pg) == ['certificados'])
         ctx.close()
 
-        # 12. Acessibilidade (axe-core)
+        # 13. Acessibilidade (axe-core)
         if a.axe and Path(a.axe).exists():
-            section('12. Acessibilidade (axe-core, WCAG 2.1 AA)')
+            section('13. Acessibilidade (axe-core, WCAG 2.1 AA) em cada aba')
             axe = Path(a.axe).read_text(encoding='utf-8')
+            run = "async()=>{const r=await axe.run(document,{iframes:false,runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice']}});return r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,t:v.nodes.slice(0,2).map(x=>x.target.join(' '))}))}"
             for code, lang in langs.items():
                 ctx = new_ctx(locale=code)
                 pg = open_page(ctx, lang['path'], f'axe {code}', wait_certs=True)
                 pg.add_script_tag(content=axe)
-                res = pg.evaluate("async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice']}});return r.violations.map(v=>({id:v.id,impact:v.impact,n:v.nodes.length,t:v.nodes.slice(0,2).map(x=>x.target.join(' '))}))}")
-                serious = [v for v in res if v['impact'] in ('serious', 'critical')]
-                check(f'{code}: sem violações graves de acessibilidade', not serious, json.dumps(serious, ensure_ascii=False)[:300])
-                if res:
-                    print('        avisos menores:', ', '.join(f"{v['id']}({v['impact']},{v['n']})" for v in res if v not in serious) or 'nenhum')
-                pg.click('.hdr-cv')
-                res = pg.evaluate("async()=>{const r=await axe.run(document.getElementById('cv-dlg'));return r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id)}")
-                check(f'{code}: janela do currículo acessível', not res, ', '.join(res))
+                for tab in TABS:
+                    pg.click(f'.tabs a[data-tab-link="{tab}"]'); time.sleep(0.4)
+                    res = pg.evaluate(run)
+                    serious = [v for v in res if v['impact'] in ('serious', 'critical')]
+                    minor = [f"{v['id']}({v['impact']},{v['n']})" for v in res if v not in serious]
+                    check(f'{code}/{tab}: sem violações graves de acessibilidade', not serious, json.dumps(serious, ensure_ascii=False)[:300])
+                    if minor:
+                        print('        avisos menores:', ', '.join(minor))
+                pg.wait_for_function("(()=>{const f=[...document.querySelectorAll('.cv-frame')].find(x=>!x.hidden);return f&&f.contentDocument&&f.contentDocument.querySelector('.sheet')})()")
+                fr = next(f for f in pg.frames if f.url.endswith(lang['cv_html']))
+                fr.add_script_tag(content=axe)
+                res = fr.evaluate("async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return r.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id+':'+v.nodes.length)}")
+                check(f'{code}: currículo exibido na página acessível', not res, ', '.join(res))
                 ctx.close()
 
-        # 13. Erros de console
-        section('13. Erros no console')
+        # 14. Erros de console
+        section('14. Erros no console')
         check('nenhum erro ou aviso de JavaScript em todas as páginas abertas', not CONSOLE, '; '.join(f'{l}: {m}' for l, _, m in CONSOLE[:5]))
         browser.close()
     srv.shutdown()

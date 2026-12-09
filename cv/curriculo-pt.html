@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Currículo – Michael Pacori Arapa</title>
+<meta name="author" content="Michael Johan Pacori Arapa">
+<meta name="description" content="Formando em Engenharia Civil de Infraestrutura · UNILA">
+<style>
+@font-face{font-family:"Plex Sans";font-weight:400;font-style:normal;src:url(/assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:400;font-style:italic;src:url(/assets/fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:500;font-style:normal;src:url(/assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:600;font-style:normal;src:url(/assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Serif";font-weight:600;font-style:normal;src:url(/assets/fonts/ibm-plex-serif-latin-600-normal.woff2) format("woff2")}
+@page{size:A4;margin:0}
+:root{--navy:#023047;--accent:#2a6d9e;--ink:#14212c;--body:#27343f;--muted:#5a6876;--line:#d5dee6;--side:70mm}
+*{box-sizing:border-box}
+html{background:linear-gradient(to right,var(--navy) 0,var(--navy) var(--side),#fff var(--side));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:9.3pt/1.45 "Plex Sans",Arial,sans-serif;color:var(--body);font-kerning:normal}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.sheet{display:grid;grid-template-columns:var(--side) 1fr;align-items:start}
+
+/* Coluna lateral */
+aside{color:#fff;padding:0 0 6.5mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.photo{display:block;width:var(--side);height:auto}
+.side{padding:1.5mm 7mm 0}
+.side h2{font:600 9.4pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fff;margin:4.6mm 0 2mm;padding-bottom:1.3mm;border-bottom:.6pt solid rgba(255,255,255,.32)}
+.side h2:first-child{margin-top:1.5mm}
+.side dl{margin:0}
+.side dt{font-weight:600;font-size:7.8pt;color:#d6e4ef;margin-top:1.5mm}
+.side dt:first-child{margin-top:0}
+.side dd{margin:0;font-size:8.4pt;color:#fff;overflow-wrap:anywhere}
+.side li{font-size:8.5pt;line-height:1.32;margin-bottom:1.15mm;color:#eef4f9;break-inside:avoid}
+.side li small{display:block;font-size:7.5pt;line-height:1.32;color:#c4d6e4;margin-top:.6mm}
+.side .plain li{margin-bottom:.8mm}
+
+/* Coluna principal */
+main{padding:12mm 13mm 12mm 11mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.name{font:600 24pt/1.05 "Plex Serif",Georgia,serif;color:var(--navy);letter-spacing:-.005em;margin:0}
+.sub{margin-top:2.2mm;font-size:10.6pt;font-weight:500;color:var(--ink)}
+.sub2{margin-top:.6mm;font-size:9pt;color:var(--muted)}
+section{margin-top:6.2mm}
+h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin:0 0 2.6mm;padding-bottom:1.5mm;background:linear-gradient(var(--accent),var(--accent)) left bottom/14mm 1.6pt no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% .6pt no-repeat;break-after:avoid}
+.entry{break-inside:avoid;margin-top:3mm}
+.entry:first-of-type{margin-top:0}
+.t{font-weight:600;color:var(--ink);font-size:9.4pt}
+.m{font-size:8.5pt;color:var(--muted);margin-top:.3mm}
+.official{font-style:italic;color:var(--ink);margin-top:.8mm}
+.gloss{color:var(--muted);font-size:8.7pt;margin-top:.6mm}
+.desc{margin-top:.8mm}
+.dash li{position:relative;padding-left:4.2mm;margin-top:1mm;break-inside:avoid}
+.dash li::before{content:"";position:absolute;left:.3mm;top:.72em;width:2.4mm;height:.9pt;background:var(--accent)}
+.just{text-align:justify;hyphens:auto}
+.link{display:inline-block;margin-top:1mm;font-weight:600;color:var(--accent)}
+.nw{white-space:nowrap}
+.bar{border-left:1.6pt solid var(--accent);padding-left:3mm}
+
+/* Na tela estreita (celular), o currículo vira uma coluna só */
+@media screen and (max-width:720px){
+  html{background:#fff}
+  body{font-size:14.5px;line-height:1.5}
+  .sheet{display:block}
+  aside{background:var(--navy);padding:0 0 18px}
+  .photo{width:min(200px,56vw);margin:0 auto}
+  .side{padding:2px 20px 0}
+  .side h2{font-size:12.5px;margin:18px 0 8px;padding-bottom:6px}
+  .side h2:first-child{margin-top:10px}
+  .side dt{font-size:12.5px;margin-top:8px}
+  .side dd{font-size:14px}
+  .side li{font-size:14px;line-height:1.42;margin-bottom:7px}
+  .side li small{font-size:12.5px}
+  .side .plain li{margin-bottom:4px}
+  main{padding:22px 20px 28px}
+  .name{font-size:28px}
+  .sub{font-size:16px;margin-top:8px}
+  .sub2{font-size:13.5px;margin-top:2px}
+  section{margin-top:24px}
+  h2{font-size:13px;margin-bottom:10px;padding-bottom:6px;background-size:44px 2px,100% 1px}
+  .t{font-size:15px}
+  .m,.gloss{font-size:13.5px}
+  .entry{margin-top:14px}
+  .dash li{padding-left:16px;margin-top:6px}
+  .dash li::before{width:9px;height:1.5px}
+  .bar{border-left-width:2px;padding-left:12px}
+  .just{text-align:left;hyphens:manual}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<aside>
+  <img class="photo" src="/assets/img/michael-pacori-arapa-cv.jpg" width="480" height="552" alt="Foto de Michael Pacori Arapa">
+  <div class="side">
+    <h2>Dados pessoais</h2>
+    <dl>
+      <dt>Endereço</dt><dd>Vila C Velha, Foz do Iguaçu (PR)</dd>
+      <dt>Telefone</dt><dd><a href="tel:+5545998299980">(45) 99829-9980</a></dd>
+      <dt>E-mail</dt><dd><a href="mailto:johan.pacori.01@gmail.com">johan.pacori.01@gmail.com</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/michael-pacori-arapa" target="_blank" rel="noopener">linkedin.com/in/michael-pacori-arapa</a></dd>
+    </dl>
+    <h2>Idiomas</h2>
+    <ul class="plain"><li>Português</li><li>Espanhol</li><li>Inglês básico</li></ul>
+    <h2>Competências</h2>
+    <ul>
+      <li>AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project.</li>
+      <li>Pacote Office.</li>
+      <li>Planejamento e gestão de obras com diagrama de Gantt e linha de balanço.</li>
+      <li>Ensaios de solos em laboratório e em campo conforme normas ABNT e DNIT:<small>umidade, granulometria, limites de Atterberg, ensaio de compactação, ISC/CBR, densidade in situ e condutividade hidráulica (triaxial).</small></li>
+      <li>Ensaios de solos e conhecimentos em geotecnia.</li>
+      <li>Controle tecnológico e compactação de solos.</li>
+      <li>Elaboração de relatórios técnicos e memoriais descritivos.</li>
+      <li>Conhecimento em normas técnicas ABNT e DNIT.</li>
+      <li>Planejamento e acompanhamento de obras.</li>
+      <li>Organização, análise crítica e atenção aos detalhes.</li>
+      <li>Facilidade de adaptação e aprendizado contínuo.</li>
+    </ul>
+    <h2>Disponibilidade</h2>
+    <ul class="plain"><li>42 horas semanais</li></ul>
+  </div>
+</aside>
+<main>
+  <h1 class="name">Michael Pacori Arapa</h1>
+  <p class="sub">Formando em Engenharia Civil de Infraestrutura</p>
+  <p class="sub2"><span lang="pt-BR">Universidade Federal da Integração Latino-Americana</span> (UNILA)<br>Foz do Iguaçu (PR)</p>
+
+  <section>
+    <h2>Objetivo profissional</h2>
+    <p class="just">Atuar como assistente ou auxiliar de engenharia, contribuindo na elaboração e desenvolvimento de projetos, detalhamentos técnicos, memoriais descritivos e planilhas, aplicando conhecimentos técnicos, organização e comprometimento para apoiar a equipe de engenharia e alcançar resultados de qualidade.</p>
+  </section>
+
+  <section>
+    <h2>Formação acadêmica</h2>
+    <div class="entry bar">
+      <p class="t"><span lang="pt-BR">Bacharelado em Engenharia Civil de Infraestrutura | UNILA</span></p>
+      <p class="m">Colação de grau prevista para o final de fevereiro de 2027.</p>
+      <p class="desc"><b>TCC:</b> <span lang="pt-BR">Influência do lodo de ETA na microestrutura, mineralogia e condutividade hidráulica de um solo compactado para impermeabilização de fundo de aterros sanitários</span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Atividades desenvolvidas</h2>
+    <ul class="dash"><li>Elaboração dos relatórios diários de obra (RDO).</li><li>Consolidação dos resumos de volume das cargas.</li><li>Atuação como laboratorista de solos, com ensaios de compactação (Proctor) e de densidade in situ pelo método do frasco de areia para verificar o grau de compactação de aterros.</li><li>Participação em ensaios de compactação e ISC/CBR.</li><li>Organização da rotina de cálculo de deflexões com Viga Benkelman (DNIT 133/2025-ME).</li></ul>
+  </section>
+
+  <section>
+    <h2>Experiência profissional</h2>
+    <div class="entry bar">
+      <p class="t"><span>Estagiário | Laboratórios da UNILA</span></p>
+      <p class="m">Foz do Iguaçu (PR) · 2025</p>
+      <ul class="dash"><li>Suporte administrativo aos laboratórios, com controle de empréstimos, inventário e estoque.</li><li>Acompanhamento da manutenção de equipamentos.</li><li>Organização de dados e apoio à divulgação de pesquisas do laboratório.</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Iniciação científica</h2>
+    <div class="entry bar">
+      <p class="t">Bolsista de Iniciação Científica (IC)</p>
+      <p class="m">Set/2025 a Ago/2026 · 20 horas semanais</p>
+      <p class="desc">Análise da incorporação do lodo de uma estação de tratamento de água (ETA) em solo para utilização em camadas impermeabilizantes de aterro sanitário.</p>
+    </div>
+    <div class="entry bar">
+      <p class="t">Bolsista de Iniciação Científica (IC)</p>
+      <p class="m">Set/2024 a Ago/2025 · 20 horas semanais</p>
+      <p class="desc">Avaliação do efeito da adição de resíduos de concreto em pó na permeabilidade de solos da região de Foz do Iguaçu.</p>
+    </div>
+    <div class="entry bar">
+      <p class="t">Bolsista de Iniciação Tecnológica (ITI)</p>
+      <p class="m">Set/2023 a Out/2024 · 20 horas semanais</p>
+      <p class="desc">Desenvolvimento de rotinas computacionais para obtenção de linhas de influência a partir de dados de monitoramento, para uso em sistemas B-WIM de pesagem em movimento em pontes.</p>
+    </div>
+  </section>
+
+  <section class="entry">
+    <h2>Formação complementar (certificados)</h2>
+    <p>Certificados de cursos, palestras e eventos, organizados por área, com o documento original:</p>
+    <a class="link" href="https://johanpacori01.github.io/#certificados" target="_top">johanpacori01.github.io/</a>
+  </section>
+
+  <section>
+    <h2>Resumo profissional</h2>
+    <p class="just">Formando em Engenharia Civil de Infraestrutura, com experiência em ensaios de solos e conhecimento intermediário na área geotécnica. Ensaios realizados conforme as normas ABNT e DNIT, além das demais normas estudadas na graduação. Vivência na elaboração de relatórios técnicos e controle de compactação. Conhecimento em AutoCAD, Civil 3D, Revit e MS Project, com foco no desenvolvimento de projetos, planejamento e acompanhamento de obras de infraestrutura. Profissional com perfil analítico, organizado e comprometido com a qualidade e a eficiência dos processos de engenharia. Facilidade na adaptação dinâmica, com interesse em aprendizado contínuo e aplicação de novos conhecimentos.</p>
+  </section>
+</main>
+</div>
+<script>
+/* Dentro do site, avisa a página principal da altura do currículo */
+(function(){if(window.parent===window)return;var last=0,sheet=document.querySelector('.sheet');
+function send(){var h=Math.ceil(sheet.getBoundingClientRect().height);if(h&&h!==last){last=h;parent.postMessage({cvHeight:h},location.origin)}}
+window.addEventListener('load',send);window.addEventListener('resize',send);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(send);
+if('ResizeObserver'in window)new ResizeObserver(send).observe(sheet);send()})();
+</script>
+</body>
+</html>

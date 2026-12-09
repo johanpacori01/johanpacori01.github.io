@@ -22,8 +22,20 @@
   "graduation": "2027-02",
   "labs": "Laboratórios da UNILA",
   "tcc_title": "Influência do lodo de ETA na microestrutura, mineralogia e condutividade hidráulica de um solo compactado para impermeabilização de fundo de aterros sanitários",
-  "standards": ["ABNT", "DNIT", "DNIT 133/2025-ME"],
-  "software": ["AutoCAD", "Civil 3D", "Revit (BIM)", "QGIS", "SAP2000", "MATLAB", "MS Project"],
+  "standards": [
+    "ABNT",
+    "DNIT",
+    "DNIT 133/2025-ME"
+  ],
+  "software": [
+    "AutoCAD",
+    "Civil 3D",
+    "Revit (BIM)",
+    "QGIS",
+    "SAP2000",
+    "MATLAB",
+    "MS Project"
+  ],
   "projects": [
     {
       "id": "ic-2025",
@@ -58,9 +70,39 @@
     }
   ],
   "languages": [
-    {"code": "pt-BR", "short": "PT", "name": "Português", "path": "/", "hreflang": "pt-BR", "og_locale": "pt_BR", "cv_file": "CV_Michael_Pacori_Arapa_PT.pdf", "og_image": "assets/img/og-pt.png"},
-    {"code": "es", "short": "ES", "name": "Español", "path": "/es/", "hreflang": "es", "og_locale": "es_LA", "cv_file": "CV_Michael_Pacori_Arapa_ES.pdf", "og_image": "assets/img/og-es.png"},
-    {"code": "en", "short": "EN", "name": "English", "path": "/en/", "hreflang": "en", "og_locale": "en_US", "cv_file": "CV_Michael_Pacori_Arapa_EN.pdf", "og_image": "assets/img/og-en.png"}
+    {
+      "code": "pt-BR",
+      "short": "PT",
+      "name": "Português",
+      "path": "/",
+      "hreflang": "pt-BR",
+      "og_locale": "pt_BR",
+      "cv_file": "CV_Michael_Pacori_Arapa_PT.pdf",
+      "og_image": "assets/img/og-pt.png",
+      "cv_html": "cv/curriculo-pt.html"
+    },
+    {
+      "code": "es",
+      "short": "ES",
+      "name": "Español",
+      "path": "/es/",
+      "hreflang": "es",
+      "og_locale": "es_LA",
+      "cv_file": "CV_Michael_Pacori_Arapa_ES.pdf",
+      "og_image": "assets/img/og-es.png",
+      "cv_html": "cv/curriculo-es.html"
+    },
+    {
+      "code": "en",
+      "short": "EN",
+      "name": "English",
+      "path": "/en/",
+      "hreflang": "en",
+      "og_locale": "en_US",
+      "cv_file": "CV_Michael_Pacori_Arapa_EN.pdf",
+      "og_image": "assets/img/og-en.png",
+      "cv_html": "cv/curriculo-en.html"
+    }
   ],
   "goatcounter": "https://michael01.goatcounter.com/count"
 }

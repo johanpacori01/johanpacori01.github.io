@@ -5,15 +5,15 @@
     "description": "Final-year Civil Infrastructure Engineering student at UNILA in Foz do Iguaçu, Brazil. Soil testing, compaction control and technical reports. CV, research and certificates.",
     "og_title": "Michael Pacori Arapa | Final-year Civil Infrastructure Engineering student",
     "og_description": "CV, research projects and certificates grouped by area. Open to civil engineering assistant and aide positions.",
-    "og_alt": "Michael Pacori Arapa, final-year Civil Infrastructure Engineering student at UNILA"
+    "og_alt": "Michael Pacori Arapa, final-year Civil Infrastructure Engineering student at UNILA",
+    "tab_titles": {
+      "certificados": "Certificates | Michael Pacori Arapa",
+      "curriculo": "CV | Michael Pacori Arapa"
+    }
   },
   "a11y": {
     "skip": "Skip to content",
-    "menu_open": "Open menu",
-    "menu_close": "Close menu",
-    "main_nav": "Main navigation",
     "photo_alt": "Photo of Michael Pacori Arapa",
-    "back_top": "Back to top",
     "new_tab": "opens in a new tab"
   },
   "header": {
@@ -21,12 +21,14 @@
   },
   "nav": {
     "perfil": "Profile",
+    "certificados": "Certificates",
+    "curriculo": "CV",
     "formacao": "Education",
     "experiencia": "Experience",
     "competencias": "Skills",
     "projetos": "Projects",
-    "certificados": "Certificates",
-    "contato": "Contact"
+    "tabs_label": "Site sections",
+    "subnav_label": "Profile sections"
   },
   "lang": {
     "label": "Language",
@@ -35,17 +37,20 @@
     "selected": "selected"
   },
   "cv": {
-    "button": "CV",
-    "title": "CV in PDF",
-    "text": "Choose a language. The file is A4, ready to print.",
-    "view": "View",
-    "download": "Download",
-    "close": "Close",
-    "format": "PDF · A4"
+    "title": "CV",
+    "text": "Choose a language to view the CV.",
+    "langs_label": "CV language",
+    "frame_title": "CV of Michael Pacori Arapa in {lang}",
+    "lang_names": {
+      "pt-BR": "Portuguese",
+      "es": "Spanish",
+      "en": "English"
+    },
+    "loading": "Loading the CV…",
+    "noscript": "Open the CV in:"
   },
   "hero": {
     "status": "Open to opportunities",
-    "place": "Foz do Iguaçu (PR), Brazil · on-site, hybrid or remote",
     "title": "Final-year Civil Infrastructure Engineering student",
     "inst_prefix": "at",
     "summary": "Hands-on experience in soil testing, compaction control and technical reports under ABNT and DNIT standards. Looking for civil engineering assistant or aide positions.",
@@ -58,11 +63,16 @@
       "Technical reports"
     ],
     "cta_cv": "View CV",
-    "cta_contact": "Get in touch",
-    "fact_research": "undergraduate research and technology projects",
-    "fact_docs": "certificates and records",
-    "fact_grad": "expected graduation",
-    "grad_value": "Feb 2027"
+    "areas_more": "and other areas of civil engineering",
+    "cta_certs": "View certificates",
+    "card_label": "Profile summary",
+    "card_education": "Education",
+    "card_availability": "Availability",
+    "card_languages": "Languages",
+    "card_research": "Research",
+    "card_certs": "Certificates",
+    "research_value": "{n} undergraduate research and technology projects",
+    "certs_value": "{n} certificates and records across {a} areas"
   },
   "profile": {
     "title": "Professional profile",
@@ -80,7 +90,6 @@
       "Geotechnical Engineering Aide",
       "Infrastructure Assistant"
     ],
-    "availability_title": "Availability",
     "availability": "42 hours per week · on-site, hybrid or remote · Foz do Iguaçu (PR), Brazil"
   },
   "education": {
@@ -120,8 +129,7 @@
           "Organized data and helped communicate the laboratory's research."
         ]
       }
-    ],
-    "note": "Undergraduate research and technology projects are listed under Projects and research."
+    ]
   },
   "skills": {
     "title": "Technical skills",
@@ -259,20 +267,15 @@
     "noscript": "Turn on JavaScript to filter and view the certificates."
   },
   "contact": {
-    "title": "Contact",
-    "intro": "For recruitment processes and interviews, you can reach me by email, phone or LinkedIn.",
     "email_label": "Email",
     "phone_label": "Phone",
     "linkedin_label": "LinkedIn",
     "location_label": "Location",
     "location": "Foz do Iguaçu (PR), Brazil",
-    "send": "Send email",
     "copy": "Copy email",
     "copied": "Email copied",
     "email_subject": "Job opportunity",
-    "phone_display": "+55 (45) 99829-9980",
-    "cv_title": "CV in PDF",
-    "cv_text": "Available in Portuguese, Spanish and English."
+    "phone_display": "+55 (45) 99829-9980"
   },
   "footer": {
     "updated": "Updated December 2026",

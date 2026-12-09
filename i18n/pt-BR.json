@@ -5,15 +5,15 @@
     "description": "Formando em Engenharia Civil de Infraestrutura (UNILA), em Foz do Iguaçu (PR). Ensaios de solos, controle de compactação e relatórios técnicos. Currículo, projetos e certificados.",
     "og_title": "Michael Pacori Arapa | Formando em Engenharia Civil de Infraestrutura",
     "og_description": "Currículo, projetos de pesquisa e certificados organizados por área. Disponível para vagas de assistente ou auxiliar de engenharia civil em Foz do Iguaçu (PR).",
-    "og_alt": "Michael Pacori Arapa, formando em Engenharia Civil de Infraestrutura pela UNILA"
+    "og_alt": "Michael Pacori Arapa, formando em Engenharia Civil de Infraestrutura pela UNILA",
+    "tab_titles": {
+      "certificados": "Certificados | Michael Pacori Arapa",
+      "curriculo": "Currículo | Michael Pacori Arapa"
+    }
   },
   "a11y": {
     "skip": "Pular para o conteúdo",
-    "menu_open": "Abrir menu",
-    "menu_close": "Fechar menu",
-    "main_nav": "Navegação principal",
     "photo_alt": "Foto de Michael Pacori Arapa",
-    "back_top": "Voltar ao topo",
     "new_tab": "abre em nova aba"
   },
   "header": {
@@ -21,12 +21,14 @@
   },
   "nav": {
     "perfil": "Perfil",
+    "certificados": "Certificados",
+    "curriculo": "Currículo",
     "formacao": "Formação",
     "experiencia": "Experiência",
     "competencias": "Competências",
     "projetos": "Projetos",
-    "certificados": "Certificados",
-    "contato": "Contato"
+    "tabs_label": "Seções do site",
+    "subnav_label": "Partes do perfil"
   },
   "lang": {
     "label": "Idioma",
@@ -35,17 +37,20 @@
     "selected": "selecionado"
   },
   "cv": {
-    "button": "Currículo",
-    "title": "Currículo em PDF",
-    "text": "Escolha o idioma. O arquivo está em formato A4, pronto para imprimir.",
-    "view": "Visualizar",
-    "download": "Baixar",
-    "close": "Fechar",
-    "format": "PDF · A4"
+    "title": "Currículo",
+    "text": "Escolha o idioma para ver o currículo.",
+    "langs_label": "Idioma do currículo",
+    "frame_title": "Currículo de Michael Pacori Arapa em {lang}",
+    "lang_names": {
+      "pt-BR": "português",
+      "es": "espanhol",
+      "en": "inglês"
+    },
+    "loading": "Carregando o currículo…",
+    "noscript": "Abrir o currículo em:"
   },
   "hero": {
     "status": "Disponível para oportunidades",
-    "place": "Foz do Iguaçu (PR) · presencial, híbrido ou remoto",
     "title": "Formando em Engenharia Civil de Infraestrutura",
     "inst_prefix": "pela",
     "summary": "Experiência em ensaios de solos, controle de compactação e relatórios técnicos, seguindo as normas ABNT e DNIT. Busco oportunidades como assistente ou auxiliar de engenharia civil.",
@@ -58,11 +63,16 @@
       "Relatórios técnicos"
     ],
     "cta_cv": "Ver currículo",
-    "cta_contact": "Entrar em contato",
-    "fact_research": "projetos de iniciação científica e tecnológica",
-    "fact_docs": "certificados e declarações",
-    "fact_grad": "colação de grau prevista",
-    "grad_value": "fev. 2027"
+    "areas_more": "e outras áreas da engenharia civil",
+    "cta_certs": "Ver certificados",
+    "card_label": "Resumo do perfil",
+    "card_education": "Formação",
+    "card_availability": "Disponibilidade",
+    "card_languages": "Idiomas",
+    "card_research": "Pesquisa",
+    "card_certs": "Certificados",
+    "research_value": "{n} projetos de iniciação científica e tecnológica",
+    "certs_value": "{n} certificados e declarações em {a} áreas"
   },
   "profile": {
     "title": "Perfil profissional",
@@ -80,7 +90,6 @@
       "Auxiliar de Engenharia Geotécnica",
       "Assistente de Infraestrutura"
     ],
-    "availability_title": "Disponibilidade",
     "availability": "42 horas semanais · presencial, híbrido ou remoto · Foz do Iguaçu (PR)"
   },
   "education": {
@@ -120,8 +129,7 @@
           "Organização de dados e apoio à divulgação de pesquisas do laboratório."
         ]
       }
-    ],
-    "note": "Os projetos de iniciação científica e tecnológica estão na seção Projetos e pesquisa."
+    ]
   },
   "skills": {
     "title": "Competências técnicas",
@@ -259,20 +267,15 @@
     "noscript": "Ative o JavaScript para filtrar e visualizar os certificados."
   },
   "contact": {
-    "title": "Contato",
-    "intro": "Para processos seletivos e entrevistas, fale comigo por e-mail, telefone ou LinkedIn.",
     "email_label": "E-mail",
     "phone_label": "Telefone",
     "linkedin_label": "LinkedIn",
     "location_label": "Localização",
     "location": "Foz do Iguaçu (PR), Brasil",
-    "send": "Enviar e-mail",
     "copy": "Copiar e-mail",
     "copied": "E-mail copiado",
     "email_subject": "Oportunidade de trabalho",
-    "phone_display": "(45) 99829-9980",
-    "cv_title": "Currículo em PDF",
-    "cv_text": "Disponível em português, espanhol e inglês."
+    "phone_display": "(45) 99829-9980"
   },
   "footer": {
     "updated": "Atualizado em dezembro de 2026",

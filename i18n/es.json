@@ -5,15 +5,15 @@
     "description": "Estudiante de último año de Ingeniería Civil de Infraestructura en la UNILA, Foz do Iguaçu (Brasil). Ensayos de suelos, control de compactación e informes técnicos. Currículum y certificados.",
     "og_title": "Michael Pacori Arapa | Estudiante de último año de Ingeniería Civil de Infraestructura",
     "og_description": "Currículum, proyectos de investigación y certificados organizados por área. Disponible para puestos de asistente o auxiliar de ingeniería civil.",
-    "og_alt": "Michael Pacori Arapa, estudiante de último año de Ingeniería Civil de Infraestructura en la UNILA"
+    "og_alt": "Michael Pacori Arapa, estudiante de último año de Ingeniería Civil de Infraestructura en la UNILA",
+    "tab_titles": {
+      "certificados": "Certificados | Michael Pacori Arapa",
+      "curriculo": "Currículum | Michael Pacori Arapa"
+    }
   },
   "a11y": {
     "skip": "Ir al contenido",
-    "menu_open": "Abrir menú",
-    "menu_close": "Cerrar menú",
-    "main_nav": "Navegación principal",
     "photo_alt": "Foto de Michael Pacori Arapa",
-    "back_top": "Volver arriba",
     "new_tab": "se abre en una pestaña nueva"
   },
   "header": {
@@ -21,12 +21,14 @@
   },
   "nav": {
     "perfil": "Perfil",
+    "certificados": "Certificados",
+    "curriculo": "Currículum",
     "formacao": "Formación",
     "experiencia": "Experiencia",
     "competencias": "Competencias",
     "projetos": "Proyectos",
-    "certificados": "Certificados",
-    "contato": "Contacto"
+    "tabs_label": "Secciones del sitio",
+    "subnav_label": "Partes del perfil"
   },
   "lang": {
     "label": "Idioma",
@@ -35,17 +37,20 @@
     "selected": "seleccionado"
   },
   "cv": {
-    "button": "Currículum",
-    "title": "Currículum en PDF",
-    "text": "Elija el idioma. El archivo está en formato A4, listo para imprimir.",
-    "view": "Ver",
-    "download": "Descargar",
-    "close": "Cerrar",
-    "format": "PDF · A4"
+    "title": "Currículum",
+    "text": "Elija el idioma para ver el currículum.",
+    "langs_label": "Idioma del currículum",
+    "frame_title": "Currículum de Michael Pacori Arapa en {lang}",
+    "lang_names": {
+      "pt-BR": "portugués",
+      "es": "español",
+      "en": "inglés"
+    },
+    "loading": "Cargando el currículum…",
+    "noscript": "Abrir el currículum en:"
   },
   "hero": {
     "status": "Disponible para oportunidades laborales",
-    "place": "Foz do Iguaçu (PR), Brasil · presencial, híbrido o remoto",
     "title": "Estudiante de último año de Ingeniería Civil de Infraestructura",
     "inst_prefix": "en la",
     "summary": "Experiencia en ensayos de suelos, control de compactación e informes técnicos según las normas ABNT y DNIT. Busco oportunidades como asistente o auxiliar de ingeniería civil.",
@@ -58,11 +63,16 @@
       "Informes técnicos"
     ],
     "cta_cv": "Ver currículum",
-    "cta_contact": "Contactar",
-    "fact_research": "proyectos de iniciación científica y tecnológica",
-    "fact_docs": "certificados y constancias",
-    "fact_grad": "graduación prevista",
-    "grad_value": "feb. 2027"
+    "areas_more": "y otras áreas de la ingeniería civil",
+    "cta_certs": "Ver certificados",
+    "card_label": "Resumen del perfil",
+    "card_education": "Formación",
+    "card_availability": "Disponibilidad",
+    "card_languages": "Idiomas",
+    "card_research": "Investigación",
+    "card_certs": "Certificados",
+    "research_value": "{n} proyectos de iniciación científica y tecnológica",
+    "certs_value": "{n} certificados y constancias en {a} áreas"
   },
   "profile": {
     "title": "Perfil profesional",
@@ -80,7 +90,6 @@
       "Auxiliar de ingeniería geotécnica",
       "Asistente de infraestructura"
     ],
-    "availability_title": "Disponibilidad",
     "availability": "42 horas semanales · presencial, híbrido o remoto · Foz do Iguaçu (PR), Brasil"
   },
   "education": {
@@ -120,8 +129,7 @@
           "Organización de datos y apoyo a la divulgación de las investigaciones del laboratorio."
         ]
       }
-    ],
-    "note": "Los proyectos de iniciación científica y tecnológica están en la sección Proyectos e investigación."
+    ]
   },
   "skills": {
     "title": "Competencias técnicas",
@@ -259,20 +267,15 @@
     "noscript": "Active JavaScript para filtrar y ver los certificados."
   },
   "contact": {
-    "title": "Contacto",
-    "intro": "Para procesos de selección y entrevistas, puede contactarme por correo electrónico, teléfono o LinkedIn.",
     "email_label": "Correo electrónico",
     "phone_label": "Teléfono",
     "linkedin_label": "LinkedIn",
     "location_label": "Ubicación",
     "location": "Foz do Iguaçu (PR), Brasil",
-    "send": "Enviar correo",
     "copy": "Copiar correo",
     "copied": "Correo copiado",
     "email_subject": "Oportunidad laboral",
-    "phone_display": "+55 (45) 99829-9980",
-    "cv_title": "Currículum en PDF",
-    "cv_text": "Disponible en portugués, español e inglés."
+    "phone_display": "+55 (45) 99829-9980"
   },
   "footer": {
     "updated": "Actualizado en diciembre de 2026",

@@ -10,7 +10,12 @@ Publicado em https://johanpacori01.github.io pelo GitHub Pages.
 | Português | https://johanpacori01.github.io/ |
 | Español | https://johanpacori01.github.io/es/ |
 | English | https://johanpacori01.github.io/en/ |
-| Currículo em PDF | `/cv/CV_Michael_Pacori_Arapa_PT.pdf`, `_ES.pdf`, `_EN.pdf` |
+| Currículo (na página) | aba Currículo, com os arquivos `/cv/curriculo-pt.html`, `-es.html` e `-en.html` |
+| Currículo em PDF | `/cv/CV_Michael_Pacori_Arapa_PT.pdf`, `_ES.pdf`, `_EN.pdf` (não aparecem no site; servem para enviar) |
+
+O site tem três abas: Perfil (com o submenu Formação, Experiência, Competências e Projetos),
+Certificados e Currículo. O currículo aparece dentro da página e pode ser trocado entre português,
+espanhol e inglês. Cada aba tem endereço próprio (`#perfil`, `#certificados`, `#curriculo`).
 
 Na primeira visita, a página principal abre no idioma do navegador (português, espanhol ou inglês;
 qualquer outro idioma abre em português). Quem escolhe um idioma no seletor fica com essa escolha
@@ -34,7 +39,7 @@ Depois de mudar um texto ou um certificado, gere as páginas de novo:
 pip install jinja2 playwright pymupdf
 python -m playwright install chromium
 
-python tools/build.py          # páginas HTML, sitemap.xml, robots.txt e 404.html
+python tools/build.py          # páginas HTML (site e currículo), sitemap.xml, robots.txt e 404.html
 python tools/build.py --all    # também os três currículos em PDF e as imagens de compartilhamento
 python tools/test_site.py      # testes automáticos
 ```
@@ -46,18 +51,18 @@ O teste de acessibilidade usa o axe-core (`npm i axe-core`) e roda com
 
 ```
 index.html, es/, en/        páginas geradas (não editar à mão)
-templates/                  modelos: página, currículo em PDF, imagem de compartilhamento e 404
+templates/                  modelos: página, currículo (HTML e PDF), imagem de compartilhamento e 404
 assets/css/site.css         estilos
-assets/js/site.js           menu, seletor de idioma, janela do currículo, copiar e-mail
+assets/js/site.js           abas, submenu do Perfil, seletor de idioma, currículo na página, copiar e-mail
 assets/js/certificados.js   filtros, busca e visualização dos certificados
 assets/fonts/               IBM Plex Sans e IBM Plex Serif (licença OFL, arquivo incluído)
 assets/img/                 foto, imagens de compartilhamento e ícone
-cv/                         currículos em PDF (A4)
+cv/                         currículo em HTML (exibido na aba Currículo) e em PDF (A4)
 tools/                      geração do site e testes
 ```
 
 ## Visitas
 
 O contador é o GoatCounter (https://michael01.goatcounter.com), sem cookies. Além das visitas,
-ele registra a abertura de cada certificado, a troca de idioma e quando alguém visualiza ou baixa o
-currículo em PDF.
+ele registra a abertura de cada aba e de cada certificado, a troca de idioma, a cópia do e-mail e em
+qual idioma o currículo foi visto.

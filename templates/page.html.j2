@@ -3,42 +3,32 @@
 {%- if n == 'globe' %}<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>
 {%- elif n == 'chev' %}<path d="M6 9l6 6 6-6"/>
 {%- elif n == 'check' %}<path d="M5 12.5l4.5 4.5L19 7.5"/>
-{%- elif n == 'download' %}<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/>
 {%- elif n == 'eye' %}<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>
-{%- elif n == 'menu' %}<path d="M4 7h16M4 12h16M4 17h16"/>
 {%- elif n == 'close' %}<path d="M6 6l12 12M18 6L6 18"/>
 {%- elif n == 'mail' %}<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>
 {%- elif n == 'phone' %}<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A16 16 0 014.5 5.5a2 2 0 012-2z"/>
 {%- elif n == 'card' %}<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/>
 {%- elif n == 'pin' %}<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>
 {%- elif n == 'copy' %}<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 00-2-2h-7.5a2 2 0 00-2 2v7.5a2 2 0 002 2h2.5"/>
-{%- elif n == 'arrow' %}<path d="M5 12h14M13 6l6 6-6 6"/>
-{%- elif n == 'up' %}<path d="M12 19V5M6 11l6-6 6 6"/>
 {%- elif n == 'cap' %}<path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z"/><path d="M6.5 11.5v4c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2v-4M21.5 9.5v5"/>
 {%- elif n == 'soil' %}<path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/>
 {%- elif n == 'gauge' %}<path d="M4.5 17a8 8 0 1115 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.2"/>
 {%- elif n == 'plan' %}<rect x="3.5" y="4" width="17" height="16.5" rx="2"/><path d="M7 9h6M9.5 12.5h7M8 16h5"/>
 {%- elif n == 'cad' %}<path d="M4 20L20 4"/><path d="M7 17l2 2M10 14l2 2M13 11l2 2M16 8l2 2"/>
 {%- elif n == 'person' %}<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>
+{%- elif n == 'award' %}<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4L7.2 21 12 18.6l4.8 2.4-1.4-7.6"/>
+{%- elif n == 'speech' %}<path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>
 {%- elif n == 'file' %}<path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M9.5 12.5h6M9.5 16h6"/>
 {%- elif n == 'calendar' %}<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>
-{%- elif n == 'info' %}<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/>
 {%- elif n == 'clock' %}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
 {%- endif -%}
 </svg>
 {%- endmacro -%}
-{%- macro cvrows(prefix_current) -%}
-<ul class="cv-list">
-{%- for l in langs_cv %}
-  <li class="cv-row{% if l.code == L.code %} is-current{% endif %}">
-    <span class="code" aria-hidden="true">{{ l.short }}</span>
-    <span><b lang="{{ l.code }}">{{ l.name }}</b><small>{{ t.cv.format }}</small></span>
-    <span class="acts">
-      <a class="btn btn-line btn-sm" href="/cv/{{ l.cv_file }}" target="_blank" rel="noopener" data-cv-view="{{ l.code }}">{{ icon('eye','ico-s') }}{{ t.cv.view }}<span class="sr-only"> ({{ l.name }}, {{ t.a11y.new_tab }})</span></a>
-      <a class="btn btn-primary btn-sm" href="/cv/{{ l.cv_file }}" download data-cv-download="{{ l.code }}">{{ icon('download','ico-s') }}{{ t.cv.download }}<span class="sr-only"> ({{ l.name }})</span></a>
-    </span>
-  </li>
-{%- endfor %}
+{%- macro contacts(cls) -%}
+<ul class="{{ cls }}">
+  <li>{{ icon('mail','ico-s') }}<a href="mailto:{{ c.email }}?subject={{ t.contact.email_subject|urlencode }}">{{ c.email }}</a><button class="copy-btn" type="button" data-copy="{{ c.email }}" title="{{ t.contact['copy'] }}">{{ icon('copy','ico-s') }}<span class="sr-only">{{ t.contact['copy'] }}</span></button><span class="copied" role="status" aria-live="polite"></span></li>
+  <li>{{ icon('phone','ico-s') }}<a href="tel:{{ c.phone_e164 }}">{{ t.contact.phone_display }}</a></li>
+  <li>{{ icon('card','ico-s') }}<a href="{{ c.linkedin_url }}" target="_blank" rel="noopener me">LinkedIn<span class="sr-only"> ({{ t.a11y.new_tab }})</span></a></li>
 </ul>
 {%- endmacro -%}
 <!DOCTYPE html>
@@ -47,9 +37,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
-document.documentElement.classList.add("js");
-/* Idioma: na primeira visita segue o idioma do navegador (só na página principal);
-   uma escolha manual fica guardada e vale para as próximas visitas. */
+/* Aba inicial (pelo endereço) e idioma: na primeira visita a página principal segue o idioma
+   do navegador; uma escolha manual fica guardada e vale para as próximas visitas. */
+(function(d){var h=location.hash.slice(1);d.classList.add("js");d.setAttribute("data-tab",(h==="certificados"||h==="curriculo")?h:"perfil")})(document.documentElement);
 (function(){var P={"pt-BR":"/","es":"/es/","en":"/en/"},cur="{{ L.code }}";
 try{if(/bot|crawl|spider|slurp|facebookexternalhit|embedly|preview/i.test(navigator.userAgent))return;
 var pref=null;try{pref=localStorage.getItem("lang-pref")}catch(e){}
@@ -96,205 +86,214 @@ if(target&&target!==cur){location.replace(P[target]+location.search+location.has
 <body>
 <a class="skip" href="#conteudo">{{ t.a11y.skip }}</a>
 
-<header class="site-header" id="topo">
+<header class="site-header">
   <div class="wrap hdr">
-    <a class="brand" href="{{ L.path }}">
+    <a class="brand" href="#perfil">
       <span class="mono" aria-hidden="true">{{ c.initials }}</span>
       <span class="brand-txt"><span class="brand-name">{{ c.name }}</span><span class="brand-role">{{ t.header.role }}</span></span>
     </a>
-    <nav class="main-nav" id="main-nav" aria-label="{{ t.a11y.main_nav }}">
-      <ul class="nav-list">
-        <li><a href="#perfil">{{ t.nav.perfil }}</a></li>
-        <li><a href="#formacao">{{ t.nav.formacao }}</a></li>
-        <li><a href="#experiencia">{{ t.nav.experiencia }}</a></li>
-        <li><a href="#competencias">{{ t.nav.competencias }}</a></li>
-        <li><a href="#projetos">{{ t.nav.projetos }}</a></li>
-        <li><a href="#certificados">{{ t.nav.certificados }}</a></li>
-        <li><a href="#contato">{{ t.nav.contato }}</a></li>
-        <li class="nav-cv"><a href="#curriculo" data-open-cv>{{ icon('file','ico-s') }}{{ t.cv.title }}</a></li>
-      </ul>
+    <nav class="tabs" aria-label="{{ t.nav.tabs_label }}">
+      <a href="#perfil" data-tab-link="perfil">{{ icon('person','ico-s') }}<span>{{ t.nav.perfil }}</span></a>
+      <a href="#certificados" data-tab-link="certificados">{{ icon('award','ico-s') }}<span>{{ t.nav.certificados }}</span></a>
+      <a href="#curriculo" data-tab-link="curriculo">{{ icon('file','ico-s') }}<span>{{ t.nav.curriculo }}</span></a>
     </nav>
-    <div class="hdr-actions">
-      <div class="lang">
-        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-menu" id="lang-btn">
-          {{ icon('globe') }}<span class="sr-only">{{ t.lang.label }}: </span><span class="lang-long" lang="{{ L.code }}">{{ L.name }}</span><span class="lang-short" aria-hidden="true">{{ L.short }}</span>{{ icon('chev','ico-s') }}
-        </button>
-        <ul class="lang-menu" id="lang-menu" hidden>
-          {%- for l in langs %}
-          <li><a href="{{ l.path }}" lang="{{ l.code }}" hreflang="{{ l.hreflang }}" data-set-lang="{{ l.code }}"{% if l.code == L.code %} aria-current="true"{% endif %}><span class="code" aria-hidden="true">{{ l.short }}</span>{{ l.name }}{{ icon('check','ico-s chk') }}</a></li>
-          {%- endfor %}
-          <li><hr></li>
-          <li><button type="button" data-lang-auto aria-pressed="false"><span class="code" aria-hidden="true">A</span><span class="auto-txt">{{ t.lang.auto }}<small>{{ t.lang.auto_hint }}</small></span>{{ icon('check','ico-s chk') }}</button></li>
-        </ul>
-      </div>
-      <a class="btn btn-primary hdr-cv" href="#curriculo" data-open-cv>{{ icon('file') }}<span class="txt">{{ t.cv.button }}</span><span class="sr-only"> (PDF)</span></a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" data-label-open="{{ t.a11y.menu_open }}" data-label-close="{{ t.a11y.menu_close }}" aria-label="{{ t.a11y.menu_open }}">{{ icon('menu','ico-open') }}{{ icon('close','ico-close') }}</button>
+    <div class="lang">
+      <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-menu" id="lang-btn">
+        {{ icon('globe') }}<span class="sr-only">{{ t.lang.label }}: </span><span class="lang-long" lang="{{ L.code }}">{{ L.name }}</span><span class="lang-short" aria-hidden="true">{{ L.short }}</span>{{ icon('chev','ico-s') }}
+      </button>
+      <ul class="lang-menu" id="lang-menu" hidden>
+        {%- for l in langs %}
+        <li><a href="{{ l.path }}" lang="{{ l.code }}" hreflang="{{ l.hreflang }}" data-set-lang="{{ l.code }}"{% if l.code == L.code %} aria-current="true"{% endif %}><span class="code" aria-hidden="true">{{ l.short }}</span>{{ l.name }}{{ icon('check','ico-s chk') }}</a></li>
+        {%- endfor %}
+        <li><hr></li>
+        <li><button type="button" data-lang-auto aria-pressed="false"><span class="code" aria-hidden="true">A</span><span class="auto-txt">{{ t.lang.auto }}<small>{{ t.lang.auto_hint }}</small></span>{{ icon('check','ico-s chk') }}</button></li>
+      </ul>
     </div>
   </div>
+  <nav class="subnav" aria-label="{{ t.nav.subnav_label }}">
+    <div class="wrap subnav-in">
+      <a href="#formacao">{{ t.nav.formacao }}</a>
+      <a href="#experiencia">{{ t.nav.experiencia }}</a>
+      <a href="#competencias">{{ t.nav.competencias }}</a>
+      <a href="#projetos">{{ t.nav.projetos }}</a>
+    </div>
+  </nav>
 </header>
 
 <main id="conteudo">
-<section class="hero" aria-labelledby="nome">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
+<div class="panel" id="perfil" data-panel="perfil">
+  <section class="hero" aria-labelledby="nome">
+    <div class="wrap hero-grid">
+      <div class="hero-main">
         <p class="status"><span class="dot" aria-hidden="true"></span>{{ t.hero.status }}</p>
         <h1 id="nome">{{ c.full_name }}</h1>
         <p class="hero-title">{{ t.hero.title }}</p>
         <p class="hero-inst">{{ t.hero.inst_prefix }} {{ c.institution }} ({{ c.institution_short }})</p>
         <p class="hero-sum">{{ t.hero.summary }}</p>
-        <p class="hero-place">{{ icon('pin','ico-s') }}{{ t.hero.place }}</p>
         <p class="areas-label">{{ t.hero.areas_label }}</p>
-        <ul class="chips">{% for a in t.hero.areas %}<li class="chip">{{ a }}</li>{% endfor %}</ul>
+        <ul class="chips">{% for a in t.hero.areas %}<li class="chip">{{ a }}</li>{% endfor %}<li class="chip chip-more">{{ t.hero.areas_more }}</li></ul>
         <div class="cta">
-          <a class="btn btn-light" href="#curriculo" data-open-cv>{{ icon('file') }}{{ t.hero.cta_cv }}</a>
-          <a class="btn btn-ghost" href="#contato">{{ icon('mail') }}{{ t.hero.cta_contact }}</a>
+          <a class="btn btn-light" href="#curriculo">{{ icon('file') }}{{ t.hero.cta_cv }}</a>
+          <a class="btn btn-ghost" href="#certificados">{{ icon('award') }}{{ t.hero.cta_certs }}</a>
         </div>
       </div>
-      <figure class="photo">
-        <img src="/assets/img/michael-pacori-arapa.jpg" width="600" height="600" alt="{{ t.a11y.photo_alt }}" fetchpriority="high">
-        <i></i><i></i><i></i><i></i>
-      </figure>
-    </div>
-    <div class="facts">
-      <p class="fact"><b>{{ s.n_research }}</b><span>{{ t.hero.fact_research }}</span></p>
-      <p class="fact"><b>{{ s.n_docs }}</b><span>{{ t.hero.fact_docs }}</span></p>
-      <p class="fact"><b>{{ t.hero.grad_value }}</b><span>{{ t.hero.fact_grad }}</span></p>
-    </div>
-  </div>
-  <div class="ground" aria-hidden="true"></div>
-</section>
-
-<section class="section" id="perfil" aria-labelledby="h-perfil">
-  <div class="wrap">
-    <header class="sec-head reveal"><h2 id="h-perfil">{{ t.profile.title }}</h2><span class="dim" aria-hidden="true"></span></header>
-    <div class="profile">
-      <p class="profile-text reveal">{{ t.profile.summary }}</p>
-      <aside class="profile-aside reveal">
-        <div class="card">
-          <div><span class="label">{{ t.profile.objective_title }}</span><p>{{ t.profile.objective }}</p></div>
-          <div><span class="label">{{ t.profile.availability_title }}</span><p>{{ t.profile.availability }}</p></div>
-          <div><span class="label">{{ t.profile.roles_title }}</span><ul class="roles">{% for r in t.profile.roles %}<li class="chip">{{ r }}</li>{% endfor %}</ul></div>
-        </div>
+      <aside class="hero-card" aria-label="{{ t.hero.card_label }}">
+        <dl class="facts">
+          <div><dt>{{ t.hero.card_education }}</dt><dd>{{ t.education.degree }} · {{ c.institution_short }}<small>{{ t.cvdoc.graduation }}</small></dd></div>
+          <div><dt>{{ t.hero.card_availability }}</dt><dd>{{ t.profile.availability }}</dd></div>
+          <div><dt>{{ t.hero.card_languages }}</dt><dd>{{ t.cvdoc.languages_list|join(' · ') }}</dd></div>
+          <div><dt>{{ t.hero.card_research }}</dt><dd>{{ t.hero.research_value|replace('{n}', s.n_research) }}</dd></div>
+          <div><dt>{{ t.hero.card_certs }}</dt><dd><a href="#certificados">{{ t.hero.certs_value|replace('{n}', s.n_docs)|replace('{a}', s.n_areas) }}</a></dd></div>
+        </dl>
+        {{ contacts('hc-contact') }}
       </aside>
     </div>
-  </div>
-</section>
+    <div class="ground" aria-hidden="true"></div>
+  </section>
 
-<section class="section soft" id="formacao" aria-labelledby="h-formacao">
-  <div class="wrap">
-    <header class="sec-head reveal"><h2 id="h-formacao">{{ t.education.title }}</h2><span class="dim" aria-hidden="true"></span></header>
-    <article class="card edu reveal">
-      <span class="edu-ico">{{ icon('cap') }}</span>
-      <div>
-        <span class="label">{{ t.education.degree }}</span>
-        <h3 lang="pt-BR">{{ c.course }}</h3>
-        {%- if t.education.course_note %}<p class="tr">{{ t.education.course_note }}</p>{% endif %}
-        <p class="inst"><span lang="pt-BR">{{ c.institution }}</span> ({{ c.institution_short }}) · {{ c.city }} ({{ c.region }})</p>
-        <p class="meta"><span>{{ icon('calendar') }}{{ t.education.period }}</span><span>{{ icon('clock') }}{{ t.education.status }}</span></p>
-        <div class="tcc">
-          <span class="label">{{ t.education.tcc_label }}</span>
-          <p class="official" lang="pt-BR">{{ c.tcc_title }}</p>
-          {%- if t.education.tcc_gloss %}<p class="gloss">{{ t.education.tcc_gloss }}</p>{% endif %}
+  <div class="pbody">
+    <section class="block" id="resumo" aria-labelledby="h-resumo">
+      <div class="wrap">
+        <h2 class="sec-title" id="h-resumo">{{ t.cvdoc.summary }}</h2>
+        <div class="grid-resumo">
+          <div class="card"><p class="lead-text">{{ t.profile.summary }}</p></div>
+          <div class="card">
+            <h3 class="mini">{{ t.profile.objective_title }}</h3>
+            <p>{{ t.profile.objective }}</p>
+          </div>
+        </div>
+        <div class="card roles-card">
+          <h3 class="mini">{{ t.profile.roles_title }}</h3>
+          <ul class="roles">{% for r in t.profile.roles %}<li class="chip">{{ r }}</li>{% endfor %}</ul>
         </div>
       </div>
-    </article>
-  </div>
-</section>
+    </section>
 
-<section class="section" id="experiencia" aria-labelledby="h-exp">
-  <div class="wrap">
-    <header class="sec-head reveal"><h2 id="h-exp">{{ t.experience.title }}</h2><span class="dim" aria-hidden="true"></span></header>
-    <ol class="timeline">
-      {%- for e in t.experience["items"] %}
-      <li class="tl-item card reveal">
-        <div class="tl-head">
-          <h3>{{ e.role }}{% if e.org %} · <span class="tl-org" lang="pt-BR">{{ e.org }}</span>{% endif %}</h3>
-          {%- if e.period %}<span class="tl-period">{{ e.period }}</span>{% endif %}
+    <section class="block" id="formacao" aria-labelledby="h-formacao">
+      <div class="wrap">
+        <h2 class="sec-title" id="h-formacao">{{ t.education.title }}</h2>
+        <article class="card edu">
+          <div class="edu-main">
+            <span class="ib">{{ icon('cap') }}</span>
+            <div>
+              <span class="label">{{ t.education.degree }}</span>
+              <h3 lang="pt-BR">{{ c.course }}</h3>
+              {%- if t.education.course_note %}<p class="tr">{{ t.education.course_note }}</p>{% endif %}
+              <p class="inst"><span lang="pt-BR">{{ c.institution }}</span> ({{ c.institution_short }}) · {{ c.city }} ({{ c.region }})</p>
+              <p class="meta"><span>{{ icon('calendar','ico-s') }}{{ t.education.period }}</span><span>{{ icon('clock','ico-s') }}{{ t.education.status }}</span></p>
+            </div>
+          </div>
+          <div class="tcc">
+            <span class="label">{{ t.education.tcc_label }}</span>
+            <p class="official" lang="pt-BR">{{ c.tcc_title }}</p>
+            {%- if t.education.tcc_gloss %}<p class="gloss">{{ t.education.tcc_gloss }}</p>{% endif %}
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="experiencia" aria-labelledby="h-exp">
+      <div class="wrap">
+        <h2 class="sec-title" id="h-exp">{{ t.experience.title }}</h2>
+        <div class="exp-grid">
+          {%- for e in t.experience["items"] %}
+          <article class="card exp">
+            <div class="exp-head">
+              <h3>{{ e.role }}{% if e.org %} · <span class="org" lang="pt-BR">{{ e.org }}</span>{% endif %}</h3>
+              {%- if e.period %}<span class="period">{{ e.period }}</span>{% endif %}
+            </div>
+            {%- if e.context %}<p class="ctx">{{ e.context }}</p>{% endif %}
+            <ul class="dash">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+          </article>
+          {%- endfor %}
         </div>
-        {%- if e.context %}<p class="tl-ctx">{{ e.context }}</p>{% endif %}
-        <ul class="dash">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
-      </li>
-      {%- endfor %}
-    </ol>
-    <p class="note reveal">{{ icon('info','ico-s') }}<span><a href="#projetos">{{ t.experience.note }}</a></span></p>
-  </div>
-</section>
+      </div>
+    </section>
 
-<section class="section soft" id="competencias" aria-labelledby="h-comp">
-  <div class="wrap">
-    <header class="sec-head reveal"><h2 id="h-comp">{{ t.skills.title }}</h2><span class="dim" aria-hidden="true"></span></header>
-    <div class="skills">
-      {%- for g in t.skills.groups %}
-      <article class="card skill reveal">
-        <h3><span class="ib">{{ icon(g.icon) }}</span>{{ g.title }}</h3>
-        {%- if g.icon in ['cad','person'] %}
-        <ul class="chips">{% for i in g["items"] %}<li class="chip">{{ i }}</li>{% endfor %}</ul>
-        {%- else %}
-        <ul class="dash">{% for i in g["items"] %}<li>{{ i }}</li>{% endfor %}</ul>
-        {%- endif %}
-      </article>
-      {%- endfor %}
-    </div>
-    <section class="sub-sec reveal" id="idiomas" aria-labelledby="h-lang">
-      <h3 class="sub-title" id="h-lang">{{ t.languages.title }}</h3>
-      <ul class="langs">
-        {%- for l in t.languages["items"] %}
-        <li><b>{{ l.name }}</b>{% if l.level %}<span>{{ l.level }}</span>{% endif %}</li>
-        {%- endfor %}
-      </ul>
+    <section class="block" id="competencias" aria-labelledby="h-comp">
+      <div class="wrap">
+        <h2 class="sec-title" id="h-comp">{{ t.skills.title }}</h2>
+        <div class="skills">
+          {%- for g in t.skills.groups %}
+          <article class="card skill">
+            <h3><span class="ib">{{ icon(g.icon) }}</span>{{ g.title }}</h3>
+            {%- if g.icon in ['cad','person'] %}
+            <ul class="chips">{% for i in g["items"] %}<li class="chip">{{ i }}</li>{% endfor %}</ul>
+            {%- else %}
+            <ul class="dash">{% for i in g["items"] %}<li>{{ i }}</li>{% endfor %}</ul>
+            {%- endif %}
+          </article>
+          {%- endfor %}
+          <article class="card skill" id="idiomas" aria-labelledby="h-lang">
+            <h3 id="h-lang"><span class="ib">{{ icon('speech') }}</span>{{ t.languages.title }}</h3>
+            <ul class="langs">
+              {%- for l in t.languages["items"] %}
+              <li><b>{{ l.name }}</b>{% if l.level %}<span>{{ l.level }}</span>{% endif %}</li>
+              {%- endfor %}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projetos" aria-labelledby="h-proj">
+      <div class="wrap">
+        <h2 class="sec-title" id="h-proj">{{ t.projects.title }}</h2>
+        <p class="sec-intro">{{ t.projects.intro }}</p>
+        <div class="projects">
+          {%- for p in projects %}
+          <article class="card project">
+            <div class="p-top"><span class="tag">{{ t.projects.programs[p.program] }}</span><span class="p-period">{{ p.period_fmt }}</span></div>
+            <h3 lang="pt-BR">{{ p.title }}</h3>
+            {%- if p.gloss %}<p class="p-gloss">{{ p.gloss }}</p>{% endif %}
+            <dl class="p-dl">
+              <dt>{{ t.projects.label_objective }}</dt><dd>{{ p.objective }}</dd>
+              <dt>{{ t.projects.label_activities }}</dt><dd>{{ p.activities }}</dd>
+              <dt>{{ t.projects.label_advisor }}</dt><dd>{{ p.advisor }}</dd>
+              <dt>{{ t.projects.label_code }}</dt><dd>{{ p.code }} · {{ c.institution_short }}</dd>
+            </dl>
+            <div class="p-foot">
+              <span class="p-status">{{ icon('check','ico-s') }}{{ t.projects.status_done }}</span>
+              {%- if p.cert %}
+              <a class="btn btn-line btn-sm" href="/{{ p.cert }}" data-open-cert="{{ p.cert }}" target="_blank" rel="noopener">{{ icon('eye','ico-s') }}{{ t.projects.view_doc }}</a>
+              {%- elif p.available_fmt %}
+              <span class="p-pending">{{ t.projects.cert_pending|replace('{date}', p.available_fmt) }}</span>
+              {%- endif %}
+            </div>
+          </article>
+          {%- endfor %}
+          <article class="card project">
+            <div class="p-top"><span class="tag">{{ t.projects.programs.tcc }}</span><span class="p-period">{{ c.institution_short }}</span></div>
+            <h3 lang="pt-BR">{{ c.tcc_title }}</h3>
+            {%- if t.education.tcc_gloss %}<p class="p-gloss">{{ t.education.tcc_gloss }}</p>{% endif %}
+            <dl class="p-dl">
+              <dt>{{ t.projects.label_objective }}</dt><dd>{{ t.projects.tcc.objective }}</dd>
+              <dt>{{ t.projects.label_activities }}</dt><dd>{{ t.projects.tcc.activities }}</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
     </section>
   </div>
-</section>
+</div>
 
-<section class="section soft" id="projetos" aria-labelledby="h-proj">
-  <div class="wrap">
-    <header class="sec-head reveal"><h2 id="h-proj">{{ t.projects.title }}</h2><span class="dim" aria-hidden="true"></span><p>{{ t.projects.intro }}</p></header>
-    <div class="projects">
-      {%- for p in projects %}
-      <article class="card project reveal">
-        <div class="p-top"><span class="tag">{{ t.projects.programs[p.program] }}</span><span class="p-period">{{ p.period_fmt }}</span></div>
-        <h3 lang="pt-BR">{{ p.title }}</h3>
-        {%- if p.gloss %}<p class="p-gloss">{{ p.gloss }}</p>{% endif %}
-        <dl class="p-dl">
-          <dt>{{ t.projects.label_objective }}</dt><dd>{{ p.objective }}</dd>
-          <dt>{{ t.projects.label_activities }}</dt><dd>{{ p.activities }}</dd>
-          <dt>{{ t.projects.label_advisor }}</dt><dd>{{ p.advisor }}</dd>
-          <dt>{{ t.projects.label_code }}</dt><dd>{{ p.code }} · {{ c.institution_short }}</dd>
-        </dl>
-        <div class="p-foot">
-          <span class="p-status">{{ icon('check','ico-s') }}{{ t.projects.status_done }}</span>
-          {%- if p.cert %}
-          <a class="btn btn-line btn-sm" href="/{{ p.cert }}" data-open-cert="{{ p.cert }}" target="_blank" rel="noopener">{{ icon('eye','ico-s') }}{{ t.projects.view_doc }}</a>
-          {%- elif p.available_fmt %}
-          <span class="p-pending">{{ t.projects.cert_pending|replace('{date}', p.available_fmt) }}</span>
-          {%- endif %}
-        </div>
-      </article>
-      {%- endfor %}
-      <article class="card project reveal">
-        <div class="p-top"><span class="tag">{{ t.projects.programs.tcc }}</span><span class="p-period">{{ c.institution_short }}</span></div>
-        <h3 lang="pt-BR">{{ c.tcc_title }}</h3>
-        {%- if t.education.tcc_gloss %}<p class="p-gloss">{{ t.education.tcc_gloss }}</p>{% endif %}
-        <dl class="p-dl">
-          <dt>{{ t.projects.label_objective }}</dt><dd>{{ t.projects.tcc.objective }}</dd>
-          <dt>{{ t.projects.label_activities }}</dt><dd>{{ t.projects.tcc.activities }}</dd>
-        </dl>
-      </article>
+<div class="panel" id="certificados" data-panel="certificados">
+  <section class="page-head" aria-labelledby="h-cert">
+    <div class="wrap ph-grid">
+      <div>
+        <h1 class="page-title" id="h-cert">{{ t.certs.title }}</h1>
+        <p class="page-intro">{{ t.certs.intro }}</p>
+      </div>
+      <div class="kpis">
+        <p class="kpi"><b>{{ s.n_docs }}</b><span>{{ t.certs.kpi_docs }}</span></p>
+        <p class="kpi"><b>{{ s.h_courses }}</b><span>{{ t.certs.kpi_hours }}</span></p>
+        <p class="kpi"><b>{{ s.h_ic }}</b><span>{{ t.certs.kpi_ic }}</span></p>
+        <p class="kpi"><b>{{ s.period }}</b><span>{{ t.certs.kpi_period }}</span></p>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="section" id="certificados" aria-labelledby="h-cert">
+  </section>
   <div class="wrap">
-    <header class="sec-head reveal"><h2 id="h-cert">{{ t.certs.title }}</h2><span class="dim" aria-hidden="true"></span><p>{{ t.certs.intro }}</p></header>
-    <div class="kpis">
-      <p class="kpi"><b id="kN">{{ s.n_docs }}</b><span>{{ t.certs.kpi_docs }}</span></p>
-      <p class="kpi"><b id="kH">{{ s.h_courses }}</b><span>{{ t.certs.kpi_hours }}</span></p>
-      <p class="kpi"><b id="kI">{{ s.h_ic }}</b><span>{{ t.certs.kpi_ic }}</span></p>
-      <p class="kpi"><b id="kY">{{ s.period }}</b><span>{{ t.certs.kpi_period }}</span></p>
-    </div>
-    <div class="areas-head"><h3>{{ t.certs.areas_title }}</h3><p>{{ t.certs.areas_hint }}</p></div>
+    <div class="areas-head"><h2>{{ t.certs.areas_title }}</h2><p>{{ t.certs.areas_hint }}</p></div>
     <div class="ag" id="areas"></div>
   </div>
   <div class="toolbar">
@@ -318,55 +317,45 @@ if(target&&target!==cur){location.replace(P[target]+location.search+location.has
     <noscript><p class="none">{{ t.certs.noscript }}</p></noscript>
     <div class="cert-notes">{% for n in t.certs.notes %}<p>{{ n }}</p>{% endfor %}</div>
   </div>
-</section>
+</div>
 
-<section class="section contact" id="contato" aria-labelledby="h-contato">
-  <div class="wrap">
-    <header class="sec-head reveal"><h2 id="h-contato">{{ t.contact.title }}</h2><span class="dim" aria-hidden="true"></span><p>{{ t.contact.intro }}</p></header>
-    <div class="contact-grid">
-      <ul class="c-list reveal">
-        <li class="c-item">
-          <span class="ib">{{ icon('mail') }}</span>
-          <span><small>{{ t.contact.email_label }}</small><a href="mailto:{{ c.email }}?subject={{ t.contact.email_subject|urlencode }}" id="email-link">{{ c.email }}</a></span>
-          <span class="c-acts">
-            <a class="btn btn-light" href="mailto:{{ c.email }}?subject={{ t.contact.email_subject|urlencode }}">{{ icon('mail','ico-s') }}{{ t.contact.send }}</a>
-            <button class="btn btn-ghost" type="button" data-copy="{{ c.email }}">{{ icon('copy','ico-s') }}{{ t.contact['copy'] }}</button>
-            <span class="copied" role="status" aria-live="polite"></span>
-          </span>
-        </li>
-        <li class="c-item"><span class="ib">{{ icon('phone') }}</span><span><small>{{ t.contact.phone_label }}</small><a href="tel:{{ c.phone_e164 }}">{{ t.contact.phone_display }}</a></span></li>
-        <li class="c-item"><span class="ib">{{ icon('card') }}</span><span><small>{{ t.contact.linkedin_label }}</small><a href="{{ c.linkedin_url }}" target="_blank" rel="noopener me">{{ c.linkedin_label }}<span class="sr-only"> ({{ t.a11y.new_tab }})</span></a></span></li>
-        <li class="c-item"><span class="ib">{{ icon('pin') }}</span><span><small>{{ t.contact.location_label }}</small><b>{{ t.contact.location }}</b></span></li>
-      </ul>
-      <div class="cv-box reveal" id="curriculo">
-        <h3>{{ t.contact.cv_title }}</h3>
-        <p>{{ t.contact.cv_text }}</p>
-        {{ cvrows() }}
+<div class="panel" id="curriculo" data-panel="curriculo">
+  <div class="wrap cvp">
+    <aside class="cvp-side">
+      <h1 class="page-title">{{ t.cv.title }}</h1>
+      <p class="page-intro">{{ t.cv.text }}</p>
+      <div class="cvp-langs" role="group" aria-label="{{ t.cv.langs_label }}">
+        {%- for l in langs %}
+        <button type="button" data-cv-lang="{{ l.code }}" aria-pressed="{{ 'true' if l.code == L.code else 'false' }}"><span class="code" aria-hidden="true">{{ l.short }}</span><span lang="{{ l.code }}">{{ l.name }}</span></button>
+        {%- endfor %}
       </div>
+      {{ contacts('cvp-contact') }}
+      <p class="cvp-note">{{ t.footer.updated }}</p>
+    </aside>
+    <div class="cvp-view" id="cv-view" data-default="{{ L.code }}">
+      <p class="cv-loading">{{ t.cv.loading }}</p>
+      <noscript><p class="cv-noscript">{{ t.cv.noscript }} {% for l in langs %}<a href="/{{ l.cv_html }}" lang="{{ l.code }}">{{ l.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p></noscript>
     </div>
   </div>
-</section>
+</div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap ft">
-    <p><b>{{ c.name }}</b> · {{ t.footer.updated }}</p>
-    <p class="ft-links"><span>{{ t.footer.privacy }}</span><a href="#topo">{{ t.a11y.back_top }}</a></p>
+    <p><b>{{ c.name }}</b> · {{ t.contact.location }}</p>
+    <p class="ft-links"><a href="mailto:{{ c.email }}">{{ c.email }}</a><a href="tel:{{ c.phone_e164 }}">{{ t.contact.phone_display }}</a><a href="{{ c.linkedin_url }}" target="_blank" rel="noopener me">LinkedIn<span class="sr-only"> ({{ t.a11y.new_tab }})</span></a></p>
+    <p class="ft-meta">{{ t.footer.updated }} · {{ t.footer.privacy }}</p>
   </div>
 </footer>
 
-<dialog class="dlg-cv" id="cv-dlg" aria-labelledby="cv-title">
-  <div class="dh"><div><h3 id="cv-title">{{ t.cv.title }}</h3></div><div class="x"><button class="icon-btn" type="button" data-close aria-label="{{ t.cv.close }}">{{ icon('close') }}</button></div></div>
-  <div class="cv-body"><p>{{ t.cv.text }}</p>{{ cvrows() }}</div>
-</dialog>
-
 <dialog class="dlg-cert" id="dlg" aria-labelledby="dT">
-  <div class="dh"><div><h3 id="dT"></h3><p id="dM"></p></div>
+  <div class="dh"><div><h2 id="dT"></h2><p id="dM"></p></div>
   <div class="x"><button class="icon-btn" type="button" id="pv" aria-label="{{ t.ui.prev }}">‹</button><button class="icon-btn" type="button" id="nx" aria-label="{{ t.ui.next }}">›</button><button class="icon-btn" type="button" id="cl" aria-label="{{ t.ui.close }}">{{ icon('close') }}</button></div></div>
   <div class="dv"><img id="dI" alt=""><p id="dN" class="dn" hidden></p></div>
 </dialog>
 
 <script type="application/json" id="i18n-ui">{{ t.ui|tojson }}</script>
+<script type="application/json" id="site-data">{{ site_data|tojson }}</script>
 <script src="/assets/js/site.js?v={{ v }}" defer></script>
 <script src="/assets/js/certificados.js?v={{ v }}" defer></script>
 <script data-goatcounter="{{ c.goatcounter }}" async src="//gc.zgo.at/count.js"></script>

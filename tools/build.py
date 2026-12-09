@@ -2,7 +2,7 @@
 """Gera o site em três idiomas a partir dos modelos e dos arquivos de tradução.
 
 Uso (na pasta do projeto):
-  python tools/build.py          páginas HTML, sitemap.xml, robots.txt e 404.html
+  python tools/build.py          páginas HTML (site e currículo), sitemap.xml, robots.txt e 404.html
   python tools/build.py --pdf    também os currículos em PDF (cv/*.pdf)
   python tools/build.py --og     também as imagens de compartilhamento (assets/img/og-*.png)
   python tools/build.py --all    tudo
@@ -80,6 +80,7 @@ def stats(certs, code):
     years = [int(c['data'][:4]) for c in certs]
     return {
         'n_docs': len(certs),
+        'n_areas': len({c['esp'] for c in rest}),
         'n_research': len(ic),
         'h_courses': fmt_num(sum(c.get('horas') or 0 for c in rest), code),
         'h_ic': fmt_num(sum(c.get('horas') or 0 for c in ic), code),
@@ -175,10 +176,18 @@ def context(common, texts, certs, code, today, v):
     langs = common['languages']
     lang = next(l for l in langs if l['code'] == code)
     site = common['site_url'].replace('https://', '')
+    site_data = {
+        'titles': {'perfil': t['meta']['title'], **t['meta']['tab_titles']},
+        'cv': {l['code']: {'src': '/' + l['cv_html'],
+                           'title': t['cv']['frame_title'].replace('{lang}', t['cv']['lang_names'][l['code']])}
+               for l in langs},
+        'copied': t['contact']['copied'],
+        'copy_fail': t['ui']['copy_fail'],
+    }
     return dict(
-        L=lang, langs=langs, langs_cv=langs, t=t, c=common, s=stats(certs, code),
+        L=lang, langs=langs, t=t, c=common, s=stats(certs, code),
         projects=projects(common, t), research=research(common, t, code), v=v,
-        jsonld=jsonld(common, t, lang, today),
+        jsonld=jsonld(common, t, lang, today), site_data=site_data,
         cert_link_label=f'{site}{lang["path"]}',
     )
 
@@ -188,12 +197,17 @@ def build_pages(common, texts, certs):
     today = datetime.date.today().isoformat()
     v = version()
     page = env.get_template('page.html.j2')
+    cv = env.get_template('cv.html.j2')
     written = []
     for code in ORDER:
         ctx = context(common, texts, certs, code, today, v)
         out = ROOT / ctx['L']['path'].strip('/') / 'index.html'
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page.render(**ctx), encoding='utf-8')
+        written.append(out)
+        out = ROOT / ctx['L']['cv_html']
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(cv.render(**ctx), encoding='utf-8')
         written.append(out)
 
     url = common['site_url']

@@ -2,6 +2,8 @@
 <html lang="{{ L.code }}">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <title>{{ t.cvdoc.file_title }}</title>
 <meta name="author" content="{{ c.full_name }}">
 <meta name="description" content="{{ t.cvdoc.subtitle }} · {{ c.institution_short }}">
@@ -55,6 +57,36 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
 .link{display:inline-block;margin-top:1mm;font-weight:600;color:var(--accent)}
 .nw{white-space:nowrap}
 .bar{border-left:1.6pt solid var(--accent);padding-left:3mm}
+
+/* Na tela estreita (celular), o currículo vira uma coluna só */
+@media screen and (max-width:720px){
+  html{background:#fff}
+  body{font-size:14.5px;line-height:1.5}
+  .sheet{display:block}
+  aside{background:var(--navy);padding:0 0 18px}
+  .photo{width:min(200px,56vw);margin:0 auto}
+  .side{padding:2px 20px 0}
+  .side h2{font-size:12.5px;margin:18px 0 8px;padding-bottom:6px}
+  .side h2:first-child{margin-top:10px}
+  .side dt{font-size:12.5px;margin-top:8px}
+  .side dd{font-size:14px}
+  .side li{font-size:14px;line-height:1.42;margin-bottom:7px}
+  .side li small{font-size:12.5px}
+  .side .plain li{margin-bottom:4px}
+  main{padding:22px 20px 28px}
+  .name{font-size:28px}
+  .sub{font-size:16px;margin-top:8px}
+  .sub2{font-size:13.5px;margin-top:2px}
+  section{margin-top:24px}
+  h2{font-size:13px;margin-bottom:10px;padding-bottom:6px;background-size:44px 2px,100% 1px}
+  .t{font-size:15px}
+  .m,.gloss{font-size:13.5px}
+  .entry{margin-top:14px}
+  .dash li{padding-left:16px;margin-top:6px}
+  .dash li::before{width:9px;height:1.5px}
+  .bar{border-left-width:2px;padding-left:12px}
+  .just{text-align:left;hyphens:manual}
+}
 </style>
 </head>
 <body>
@@ -67,7 +99,7 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
       <dt>{{ t.cvdoc.address }}</dt><dd>{{ t.cvdoc.address_value }}</dd>
       <dt>{{ t.cvdoc.phone }}</dt><dd><a href="tel:{{ c.phone_e164 }}">{{ t.cvdoc.phone_value }}</a></dd>
       <dt>{{ t.cvdoc.email }}</dt><dd><a href="mailto:{{ c.email }}">{{ c.email }}</a></dd>
-      <dt>{{ t.cvdoc.linkedin }}</dt><dd><a href="{{ c.linkedin_url }}">{{ c.linkedin_label }}</a></dd>
+      <dt>{{ t.cvdoc.linkedin }}</dt><dd><a href="{{ c.linkedin_url }}" target="_blank" rel="noopener">{{ c.linkedin_label }}</a></dd>
     </dl>
     <h2>{{ t.cvdoc.languages }}</h2>
     <ul class="plain">{% for l in t.cvdoc.languages_list %}<li>{{ l }}</li>{% endfor %}</ul>
@@ -135,7 +167,7 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
   <section class="entry">
     <h2>{{ t.cvdoc.complementary }}</h2>
     <p>{{ t.cvdoc.complementary_text }}</p>
-    <a class="link" href="{{ c.site_url }}{{ L.path }}#certificados">{{ cert_link_label }}</a>
+    <a class="link" href="{{ c.site_url }}{{ L.path }}#certificados" target="_top">{{ cert_link_label }}</a>
   </section>
 
   <section>
@@ -144,5 +176,13 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
   </section>
 </main>
 </div>
+<script>
+/* Dentro do site, avisa a página principal da altura do currículo */
+(function(){if(window.parent===window)return;var last=0,sheet=document.querySelector('.sheet');
+function send(){var h=Math.ceil(sheet.getBoundingClientRect().height);if(h&&h!==last){last=h;parent.postMessage({cvHeight:h},location.origin)}}
+window.addEventListener('load',send);window.addEventListener('resize',send);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(send);
+if('ResizeObserver'in window)new ResizeObserver(send).observe(sheet);send()})();
+</script>
 </body>
 </html>
