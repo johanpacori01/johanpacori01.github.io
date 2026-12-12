@@ -769,5 +769,25 @@
 "inst": "UNILA",
 "img": "c/c76.jpg",
 "th": "t/c76.jpg"
+},
+{
+"tipo": "CURSO",
+"nome": "Administração e Regularização de Processos Minerários",
+"esp": "Mineração e Geologia",
+"data": "2026-12-12",
+"horas": 8,
+"inst": "SINGEO-MG / CREA-MG",
+"img": "c/c77.jpg",
+"th": "t/c77.jpg"
+},
+{
+"tipo": "PALESTRA",
+"nome": "IA na Engenharia Geotécnica",
+"esp": "Geotecnia",
+"data": "2026-12-12",
+"horas": 2,
+"inst": "SINGEO-MG / CREA-MG",
+"img": "c/c78.jpg",
+"th": "t/c78.jpg"
 }
 ]

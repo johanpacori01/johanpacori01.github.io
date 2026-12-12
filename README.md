@@ -44,6 +44,19 @@ python tools/build.py --all    # também os três currículos em PDF e as imagen
 python tools/test_site.py      # testes automáticos
 ```
 
+Para incluir um certificado novo:
+
+```
+python tools/add_cert.py CERTIFICADO.pdf --tipo PALESTRA --nome "Título" --esp "Geotecnia" \
+    --data 2026-12-12 --horas 2 --inst "SINGEO-MG / CREA-MG"
+python tools/build.py
+python tools/test_site.py
+```
+
+O `add_cert.py` gera a imagem e a miniatura com CPF, RG e matrícula cobertos por tarjas pretas e
+acrescenta o registro no fim de `certs.json`. Abra a imagem gerada antes de publicar: em certificado
+escaneado (sem texto) as tarjas precisam ser indicadas com `--caixa`.
+
 O teste de acessibilidade usa o axe-core (`npm i axe-core`) e roda com
 `python tools/test_site.py --axe node_modules/axe-core/axe.min.js`.
 
