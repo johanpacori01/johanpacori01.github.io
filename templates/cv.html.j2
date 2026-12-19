@@ -107,8 +107,6 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
       <li>{{ s }}{% if loop.index0 == t.cvdoc.skills_tests_index %}<small>{{ t.cvdoc.skills_tests }}</small>{% endif %}</li>
       {%- endfor %}
     </ul>
-    <h2>{{ t.cvdoc.availability }}</h2>
-    <ul class="plain"><li>{{ t.cvdoc.availability_value }}</li></ul>
   </div>
 </aside>
 <main>
@@ -132,19 +130,13 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
     </div>
   </section>
 
-  <section>
-    <h2>{{ t.cvdoc.activities }}</h2>
-    <div class="entry bar">
-      <ul class="dash">{% for b in t.experience["items"][0].bullets %}<li>{{ b }}</li>{% endfor %}</ul>
-    </div>
-  </section>
 
   <section>
     <h2>{{ t.cvdoc.work }}</h2>
     <div class="entry bar">
       <p class="t"><span>{{ t.cvdoc.intern_role }}</span></p>
       <p class="m">{{ t.cvdoc.intern_place }}</p>
-      <ul class="dash">{% for b in t.experience["items"][1].bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+      <ul class="dash">{% for b in (t.experience["items"]|selectattr("org","equalto","Laboratórios da UNILA")|first).bullets %}<li>{{ b }}</li>{% endfor %}</ul>
     </div>
   </section>
 
@@ -173,6 +165,14 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
   <section>
     <h2>{{ t.cvdoc.summary }}</h2>
     <p class="just">{{ t.profile.summary }}</p>
+  </section>
+
+  <section>
+    <h2>{{ t.cvdoc.availability }}</h2>
+    <p class="just">{{ t.cvdoc.availability_value }}</p>
+    {%- if t.cvdoc.residence_value %}
+    <p class="just desc">{{ t.cvdoc.residence_value }}.</p>
+    {%- endif %}
   </section>
 </main>
 </div>

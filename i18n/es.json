@@ -53,7 +53,7 @@
     "status": "Disponible para oportunidades laborales",
     "title": "Graduando de Ingeniería Civil de Infraestructura",
     "inst_prefix": "en la",
-    "summary": "Experiencia en ensayos de suelos, control de compactación e informes técnicos según las normas ABNT y DNIT. Busco oportunidades como asistente o auxiliar de ingeniería civil.",
+    "summary": "Práctica en ensayos de suelos, control de compactación e informes técnicos, adquirida en la carrera según las normas ABNT y DNIT. Busco oportunidades como asistente o auxiliar de ingeniería civil.",
     "areas_label": "Áreas de actuación",
     "areas": [
       "Geotecnia",
@@ -76,7 +76,7 @@
   },
   "profile": {
     "title": "Perfil profesional",
-    "summary": "Graduando de Ingeniería Civil de Infraestructura, con experiencia en ensayos de suelos y conocimiento intermedio del área geotécnica. Ensayos realizados conforme a las normas ABNT y DNIT, además de las demás normas estudiadas en la carrera. Experiencia en la elaboración de informes técnicos y en el control de compactación. Conocimiento de AutoCAD, Civil 3D, Revit y MS Project, con enfoque en el desarrollo de proyectos y en la planificación y el seguimiento de obras de infraestructura. Perfil analítico, organizado y comprometido con la calidad y la eficiencia de los procesos de ingeniería. Facilidad de adaptación, con interés en el aprendizaje continuo y en la aplicación de nuevos conocimientos.",
+    "summary": "Graduando de Ingeniería Civil de Infraestructura, con práctica en ensayos de suelos adquirida en las clases de laboratorio, en los trabajos de campo de la carrera, en las iniciaciones científicas y en el TCC, y conocimiento intermedio del área geotécnica. Ensayos realizados conforme a las normas ABNT y DNIT, además de las demás normas estudiadas en la carrera. Familiaridad con la elaboración de informes técnicos y con el control de compactación. Conocimiento de AutoCAD, Civil 3D, Revit y MS Project, con enfoque en el desarrollo de proyectos y en la planificación y el seguimiento de obras de infraestructura. Perfil analítico, organizado y comprometido con la calidad y la eficiencia de los procesos de ingeniería. Facilidad de adaptación, con interés en el aprendizaje continuo y en la aplicación de nuevos conocimientos.",
     "objective_title": "Objetivo",
     "objective": "Trabajar como asistente o auxiliar de ingeniería, colaborando en la elaboración y el desarrollo de proyectos, detalles técnicos, memorias descriptivas y hojas de cálculo. Aplicar conocimientos técnicos, con organización y compromiso, para apoyar al equipo de ingeniería y lograr resultados de calidad, además del crecimiento profesional.",
     "roles_title": "Oportunidades de interés",
@@ -90,7 +90,7 @@
       "Auxiliar de ingeniería geotécnica",
       "Asistente de infraestructura"
     ],
-    "availability": "42 horas semanales · presencial, híbrido o remoto · Foz do Iguaçu (PR), Brasil"
+    "availability": "42 horas semanales · presencial o híbrido en Foz do Iguaçu (PR), Brasil, y en Ciudad del Este (zona del Puente de la Amistad), o remoto · otras ciudades con transporte o ayuda de mudanza de la empresa"
   },
   "education": {
     "title": "Formación académica",
@@ -98,26 +98,13 @@
     "course_note": "Ingeniería Civil de Infraestructura",
     "period": "2021 a 2026",
     "status_label": "Situación",
-    "status": "En fase de conclusión · graduación prevista para finales de febrero de 2027",
+    "status": "Carrera concluida en diciembre de 2026 · graduación prevista para el 27/02/2027",
     "tcc_label": "Trabajo de fin de carrera (TCC)",
     "tcc_gloss": "Influencia del lodo de plantas de tratamiento de agua en la microestructura, mineralogía y conductividad hidráulica de un suelo compactado para impermeabilizar el fondo de rellenos sanitarios."
   },
   "experience": {
     "title": "Experiencia",
     "items": [
-      {
-        "role": "Actividades técnicas desarrolladas",
-        "org": "",
-        "context": "Obra y laboratorio de suelos",
-        "period": "",
-        "bullets": [
-          "Elaboración de los informes diarios de obra (RDO).",
-          "Consolidación de los resúmenes de volumen de cargas.",
-          "Trabajo como laboratorista de suelos, con ensayos de compactación (Proctor) y de densidad in situ por el método del cono de arena para verificar el grado de compactación de rellenos.",
-          "Participación en ensayos de compactación e ISC/CBR.",
-          "Organización de la rutina de cálculo de deflexiones con viga Benkelman (DNIT 133/2025-ME)."
-        ]
-      },
       {
         "role": "Practicante",
         "org": "Laboratórios da UNILA",
@@ -151,7 +138,7 @@
         "title": "Control tecnológico",
         "items": [
           "Control tecnológico y compactación de suelos",
-          "Verificación del grado de compactación de rellenos",
+          "Verificación del grado de compactación en campo",
           "Cálculo de deflexiones con viga Benkelman (DNIT 133/2025-ME)"
         ]
       },
@@ -372,6 +359,8 @@
     "personal": "Datos personales",
     "address": "Dirección",
     "address_value": "Vila C Velha, Foz do Iguaçu (PR), Brasil",
+    "residence": "Residencia",
+    "residence_value": "Residente en Brasil por plazo indeterminado (CRNM)",
     "phone": "Teléfono",
     "phone_value": "+55 (45) 99829-9980",
     "email": "Correo electrónico",
@@ -398,12 +387,12 @@
     "skills_tests_index": 2,
     "skills_tests": "humedad, granulometría, límites de Atterberg, ensayo de compactación, ISC/CBR, densidad in situ y conductividad hidráulica (triaxial).",
     "availability": "Disponibilidad",
-    "availability_value": "42 horas semanales",
+    "availability_value": "42 horas semanales. Presencial o híbrido en Foz do Iguaçu (PR) y en Ciudad del Este, en la zona del Puente de la Amistad, o remoto. Otras ciudades, con transporte o ayuda de mudanza ofrecidos por la empresa.",
     "objective": "Objetivo profesional",
     "education": "Formación académica",
     "degree_line": "Engenharia Civil de Infraestrutura | UNILA",
     "degree_translation": "Grado universitario (Bacharelado) en Ingeniería Civil de Infraestructura",
-    "graduation": "Graduación prevista para finales de febrero de 2027.",
+    "graduation": "Carrera concluida en diciembre de 2026. Graduación prevista para el 27/02/2027.",
     "tcc": "Trabajo de fin de carrera (TCC)",
     "activities": "Actividades desarrolladas",
     "work": "Experiencia profesional",

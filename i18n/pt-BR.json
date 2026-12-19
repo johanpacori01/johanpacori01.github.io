@@ -53,7 +53,7 @@
     "status": "Disponível para oportunidades",
     "title": "Formando em Engenharia Civil de Infraestrutura",
     "inst_prefix": "pela",
-    "summary": "Experiência em ensaios de solos, controle de compactação e relatórios técnicos, seguindo as normas ABNT e DNIT. Busco oportunidades como assistente ou auxiliar de engenharia civil.",
+    "summary": "Prática em ensaios de solos, controle de compactação e relatórios técnicos, adquirida na graduação e seguindo as normas ABNT e DNIT. Busco oportunidades como assistente ou auxiliar de engenharia civil.",
     "areas_label": "Áreas de atuação",
     "areas": [
       "Geotecnia",
@@ -76,7 +76,7 @@
   },
   "profile": {
     "title": "Perfil profissional",
-    "summary": "Formando em Engenharia Civil de Infraestrutura, com experiência em ensaios de solos e conhecimento intermediário na área geotécnica. Ensaios realizados conforme as normas ABNT e DNIT, além das demais normas estudadas na graduação. Vivência na elaboração de relatórios técnicos e controle de compactação. Conhecimento em AutoCAD, Civil 3D, Revit e MS Project, com foco no desenvolvimento de projetos, planejamento e acompanhamento de obras de infraestrutura. Profissional com perfil analítico, organizado e comprometido com a qualidade e a eficiência dos processos de engenharia. Facilidade na adaptação dinâmica, com interesse em aprendizado contínuo e aplicação de novos conhecimentos.",
+    "summary": "Formando em Engenharia Civil de Infraestrutura, com prática em ensaios de solos adquirida nas aulas de laboratório, nos trabalhos de campo da graduação, nas iniciações científicas e no TCC, e conhecimento intermediário na área geotécnica. Ensaios realizados conforme as normas ABNT e DNIT, além das demais normas estudadas na graduação. Vivência na elaboração de relatórios técnicos e controle de compactação. Conhecimento em AutoCAD, Civil 3D, Revit e MS Project, com foco no desenvolvimento de projetos, planejamento e acompanhamento de obras de infraestrutura. Profissional com perfil analítico, organizado e comprometido com a qualidade e a eficiência dos processos de engenharia. Facilidade na adaptação dinâmica, com interesse em aprendizado contínuo e aplicação de novos conhecimentos.",
     "objective_title": "Objetivo",
     "objective": "Atuar como assistente ou auxiliar de engenharia, contribuindo para a elaboração e o desenvolvimento de projetos, detalhamentos técnicos, memoriais descritivos e planilhas. Aplicar conhecimentos técnicos, com organização e comprometimento, para apoiar a equipe de engenharia e alcançar resultados de qualidade, além do crescimento profissional.",
     "roles_title": "Oportunidades de interesse",
@@ -90,7 +90,7 @@
       "Auxiliar de Engenharia Geotécnica",
       "Assistente de Infraestrutura"
     ],
-    "availability": "42 horas semanais · presencial, híbrido ou remoto · Foz do Iguaçu (PR)"
+    "availability": "42 horas semanais · presencial ou híbrido em Foz do Iguaçu (PR), ou remoto · outras cidades com transporte ou ajuda de mudança da empresa"
   },
   "education": {
     "title": "Formação acadêmica",
@@ -98,26 +98,13 @@
     "course_note": "",
     "period": "2021 a 2026",
     "status_label": "Situação",
-    "status": "Em fase de conclusão · colação de grau prevista para o final de fevereiro de 2027",
+    "status": "Curso concluído em dezembro de 2026 · colação de grau prevista para 27/02/2027",
     "tcc_label": "Trabalho de Conclusão de Curso (TCC)",
     "tcc_gloss": ""
   },
   "experience": {
     "title": "Experiência",
     "items": [
-      {
-        "role": "Atividades técnicas desenvolvidas",
-        "org": "",
-        "context": "Obra e laboratório de solos",
-        "period": "",
-        "bullets": [
-          "Elaboração dos relatórios diários de obra (RDO).",
-          "Consolidação dos resumos de volume das cargas.",
-          "Atuação como laboratorista de solos, com ensaios de compactação (Proctor) e de densidade in situ pelo método do frasco de areia para verificar o grau de compactação de aterros.",
-          "Participação em ensaios de compactação e ISC/CBR.",
-          "Organização da rotina de cálculo de deflexões com Viga Benkelman (DNIT 133/2025-ME)."
-        ]
-      },
       {
         "role": "Estagiário",
         "org": "Laboratórios da UNILA",
@@ -151,7 +138,7 @@
         "title": "Controle tecnológico",
         "items": [
           "Controle tecnológico e compactação de solos",
-          "Verificação do grau de compactação de aterros",
+          "Verificação do grau de compactação em campo",
           "Cálculo de deflexões com Viga Benkelman (DNIT 133/2025-ME)"
         ]
       },
@@ -370,6 +357,8 @@
     "personal": "Dados pessoais",
     "address": "Endereço",
     "address_value": "Vila C Velha, Foz do Iguaçu (PR)",
+    "residence": "Residência",
+    "residence_value": "Residente no Brasil por prazo indeterminado (CRNM)",
     "phone": "Telefone",
     "phone_value": "(45) 99829-9980",
     "email": "E-mail",
@@ -396,12 +385,12 @@
     "skills_tests_index": 2,
     "skills_tests": "umidade, granulometria, limites de Atterberg, ensaio de compactação, ISC/CBR, densidade in situ e condutividade hidráulica (triaxial).",
     "availability": "Disponibilidade",
-    "availability_value": "42 horas semanais",
+    "availability_value": "42 horas semanais. Presencial ou híbrido em Foz do Iguaçu (PR), ou remoto. Outras cidades, com transporte ou ajuda de mudança oferecidos pela empresa.",
     "objective": "Objetivo profissional",
     "education": "Formação acadêmica",
     "degree_line": "Bacharelado em Engenharia Civil de Infraestrutura | UNILA",
     "degree_translation": "",
-    "graduation": "Colação de grau prevista para o final de fevereiro de 2027.",
+    "graduation": "Curso concluído em dezembro de 2026. Colação de grau prevista para 27/02/2027.",
     "tcc": "TCC",
     "activities": "Atividades desenvolvidas",
     "work": "Experiência profissional",

@@ -228,12 +228,12 @@ def main():
                 common['tcc_title'], common['email'], 'PID4204-2025', 'PID3858-2024', 'PID3329-2023',
                 'Foz do Iguaçu', 'Engenharia Civil de Infraestrutura'] + PROFS + [pr['title'] for pr in common['projects']]
         expect = {
-            'pt-BR': ['Resumo profissional', 'Formação acadêmica', 'Competências técnicas', 'Projetos e pesquisa', 'Certificados e formação complementar', 'Currículo', 'Disponível para oportunidades', 'Atividades técnicas desenvolvidas', 'e outras áreas da engenharia civil'],
-            'es': ['Perfil profesional', 'Formación académica', 'Competencias técnicas', 'Proyectos e investigación', 'Certificados y formación complementaria', 'Currículum', 'Ingeniería Civil de Infraestructura', 'Actividades técnicas desarrolladas', 'y otras áreas de la ingeniería civil'],
-            'en': ['Professional summary', 'Education', 'Technical skills', 'Projects and research', 'Certificates and continuing education', 'CV', 'Civil Infrastructure Engineering', 'Technical activities', 'and other areas of civil engineering'],
+            'pt-BR': ['Resumo profissional', 'Formação acadêmica', 'Competências técnicas', 'Projetos e pesquisa', 'Certificados e formação complementar', 'Currículo', 'Disponível para oportunidades', 'e outras áreas da engenharia civil'],
+            'es': ['Perfil profesional', 'Formación académica', 'Competencias técnicas', 'Proyectos e investigación', 'Certificados y formación complementaria', 'Currículum', 'Ingeniería Civil de Infraestructura', 'y otras áreas de la ingeniería civil'],
+            'en': ['Professional summary', 'Education', 'Technical skills', 'Projects and research', 'Certificates and continuing education', 'CV', 'Civil Infrastructure Engineering', 'and other areas of civil engineering'],
         }
         forbidden_site = ['JRO', 'esporádic', 'esporadic', '20 horas semanais', '20 h semanais', '20 horas semanales', '20 hours/week',
-                          'Relatório final entregue', 'CREA-PR', 'registro no CREA', 'engenheiro registrado', 'download', '.pdf"']
+                          'Relatório final entregue', 'volume das cargas', 'volumen de cargas', 'hauled load', 'CREA-PR', 'registro no CREA', 'engenheiro registrado', 'download', '.pdf"']
         for code, lang in langs.items():
             st, ct, body = get(base + lang['path'])
             html = body.decode('utf-8')
