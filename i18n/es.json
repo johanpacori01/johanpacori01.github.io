@@ -185,12 +185,12 @@
     "title": "Idiomas",
     "items": [
       {
-        "name": "Portugués",
-        "level": ""
+        "name": "Español",
+        "level": "nativo"
       },
       {
-        "name": "Español",
-        "level": ""
+        "name": "Portugués",
+        "level": "nivel avanzado"
       },
       {
         "name": "Inglés",
@@ -368,8 +368,8 @@
     "linkedin": "LinkedIn",
     "languages": "Idiomas",
     "languages_list": [
-      "Portugués",
-      "Español",
+      "Español nativo",
+      "Portugués avanzado",
       "Inglés básico"
     ],
     "skills": "Competencias",
