@@ -789,5 +789,35 @@
 "inst": "SINGEO-MG / CREA-MG",
 "img": "c/c78.jpg",
 "th": "t/c78.jpg"
+},
+{
+"tipo": "CURSO",
+"nome": "Estabilidade de Taludes",
+"esp": "Geotecnia",
+"data": "2026-12-19",
+"horas": 8,
+"inst": "SINGEO-MG / CREA-MG",
+"img": "c/c79.jpg",
+"th": "t/c79.jpg"
+},
+{
+"tipo": "PALESTRA",
+"nome": "Atribuições Profissionais e Responsabilidade Técnica no Sistema Confea/Crea",
+"esp": "Formação Geral e Profissional",
+"data": "2026-12-19",
+"horas": 2,
+"inst": "SINGEO-MG / CREA-MG",
+"img": "c/c80.jpg",
+"th": "t/c80.jpg"
+},
+{
+"tipo": "CURSO",
+"nome": "Sketchup",
+"esp": "Inovação e Tecnologia",
+"data": "2026-12-20",
+"horas": 60,
+"inst": "Tesla Treinamentos",
+"img": "c/c81.jpg",
+"th": "t/c81.jpg"
 }
 ]

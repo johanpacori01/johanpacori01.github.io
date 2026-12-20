@@ -160,6 +160,7 @@
           "AutoCAD",
           "Civil 3D",
           "Revit (BIM)",
+          "SketchUp",
           "QGIS",
           "SAP2000",
           "MATLAB",
@@ -373,7 +374,7 @@
     ],
     "skills": "Competencias",
     "skills_list": [
-      "AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project y Paquete Office.",
+      "AutoCAD, Civil 3D, Revit (BIM), SketchUp, QGIS, SAP2000, MATLAB, MS Project y Paquete Office.",
       "Planificación y gestión de obras con diagrama de Gantt y línea de balance.",
       "Ensayos de suelos en laboratorio y en campo según las normas ABNT y DNIT:",
       "Ensayos de suelos y conocimientos de geotecnia.",

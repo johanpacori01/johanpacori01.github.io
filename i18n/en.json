@@ -160,6 +160,7 @@
           "AutoCAD",
           "Civil 3D",
           "Revit (BIM)",
+          "SketchUp",
           "QGIS",
           "SAP2000",
           "MATLAB",
@@ -373,7 +374,7 @@
     ],
     "skills": "Skills",
     "skills_list": [
-      "AutoCAD, Civil 3D, Revit (BIM), QGIS, SAP2000, MATLAB, MS Project and Microsoft Office.",
+      "AutoCAD, Civil 3D, Revit (BIM), SketchUp, QGIS, SAP2000, MATLAB, MS Project and Microsoft Office.",
       "Construction planning and management with Gantt charts and line of balance.",
       "Laboratory and field soil testing under ABNT and DNIT standards:",
       "Soil testing and geotechnical knowledge.",
