@@ -19,13 +19,12 @@
   "course": "Engenharia Civil de Infraestrutura",
   "course_start": "2021",
   "course_end": "2026",
-  "graduation": "2027-02",
+  "graduation": "2027-03",
   "labs": "Laboratórios da UNILA",
   "tcc_title": "Influência do lodo de ETA na microestrutura, mineralogia e condutividade hidráulica de um solo compactado para impermeabilização de fundo de aterros sanitários",
   "standards": [
     "ABNT",
-    "DNIT",
-    "DNIT 133/2025-ME"
+    "DNIT"
   ],
   "software": [
     "AutoCAD",

@@ -21,10 +21,11 @@ body{margin:0;font:9.3pt/1.45 "Plex Sans",Arial,sans-serif;color:var(--body);fon
 a{color:inherit;text-decoration:none}
 p{margin:0}
 ul{margin:0;padding:0;list-style:none}
-.sheet{display:grid;grid-template-columns:var(--side) 1fr;align-items:start}
+/* Duas páginas, com as mesmas seções do currículo em Word */
+.pg{display:grid;grid-template-columns:var(--side) 1fr;align-items:start}
 
 /* Coluna lateral */
-aside{color:#fff;padding:0 0 5.5mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+aside{color:#fff;padding:0 0 5.5mm}
 .photo{display:block;width:var(--side);height:auto}
 .side{padding:1.5mm 7mm 0}
 .side h2{font:600 9.4pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fff;margin:4.1mm 0 1.9mm;padding-bottom:1.3mm;border-bottom:.6pt solid rgba(255,255,255,.32)}
@@ -34,36 +35,47 @@ aside{color:#fff;padding:0 0 5.5mm;-webkit-box-decoration-break:clone;box-decora
 .side dt:first-child{margin-top:0}
 .side dd{margin:0;font-size:8.3pt;color:#fff;overflow-wrap:anywhere}
 .side li{font-size:8.3pt;line-height:1.3;margin-bottom:.95mm;color:#eef4f9;break-inside:avoid}
-.side li small{display:block;font-size:inherit;line-height:inherit;color:#c4d6e4;margin-top:.6mm}
 .side .plain li{margin-bottom:.8mm}
 
 /* Coluna principal */
-main{padding:12mm 13mm 9mm 11mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+main{padding:12mm 13mm 9mm 11mm}
+.p2 aside{padding-top:12mm}
+.p2 .side{padding-top:0}
+.p2 .side h2:first-child,.p2 main>section:first-child{margin-top:0}
 .name{font:600 24pt/1.05 "Plex Serif",Georgia,serif;color:var(--navy);letter-spacing:-.005em;margin:0}
 .sub{margin-top:2.2mm;font-size:10.6pt;font-weight:500;color:var(--ink)}
 .sub2{margin-top:.6mm;font-size:9pt;color:var(--muted)}
 section{margin-top:6.2mm}
 h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin:0 0 2.6mm;padding-bottom:1.5mm;background:linear-gradient(var(--accent),var(--accent)) left bottom/14mm 1.6pt no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% .6pt no-repeat;break-after:avoid}
 .entry{break-inside:avoid;margin-top:3mm}
+.area{margin-top:2mm}
 .entry:first-of-type{margin-top:0}
 .bar>.dash:first-child>li:first-child{margin-top:0}
 .t{font-weight:600;color:var(--ink);font-size:9.4pt}
 .m{font-size:8.5pt;color:var(--muted);margin-top:.3mm}
-.official{font-style:italic;color:var(--ink);margin-top:.8mm}
-.gloss{color:var(--muted);margin-top:.6mm}
 .desc{margin-top:.8mm}
 .dash li{position:relative;padding-left:4.2mm;margin-top:1mm;break-inside:avoid}
 .dash li::before{content:"\2013";position:absolute;left:0;top:0;color:var(--accent);font-weight:600}
-.just,.desc,.official,.gloss,.dash li,.side li,.side li small,.complement{text-align:justify;-webkit-hyphens:manual;hyphens:manual}
-.link{display:inline-block;margin-top:1mm;font-weight:600;color:var(--accent)}
+.just,.desc,.dash li,.side li{text-align:justify;-webkit-hyphens:manual;hyphens:manual}
 .nw{white-space:nowrap}
 .bar{border-left:1.6pt solid var(--accent);padding-left:3mm}
 
+@media print{
+  .pg{min-height:296.8mm;break-after:page}
+  .p2{break-after:auto}
+}
+/* Na tela, as duas páginas ficam uma embaixo da outra, sem espaço vazio entre elas */
+@media screen{
+  .p1 main{padding-bottom:0}
+  .p2 main,.p2 aside{padding-top:6.2mm}
+}
 /* Na tela estreita (celular), o currículo vira uma coluna só */
 @media screen and (max-width:720px){
   html{background:#fff}
   body{font-size:14.5px;line-height:1.5}
-  .sheet{display:block}
+  .sheet{display:flex;flex-direction:column}
+  .pg{display:contents}
+  .p2 aside{order:1}
   aside{background:var(--navy);padding:0 0 18px}
   .photo{width:min(200px,56vw);margin:0 auto}
   .side{padding:2px 20px 0}
@@ -73,7 +85,11 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
   .side dd{font-size:14px}
   .side li{font-size:14px;line-height:1.42;margin-bottom:7px}
   .side .plain li{margin-bottom:4px}
-  main{padding:22px 20px 28px}
+  main{padding:22px 20px 0}
+  .p2 aside{padding-top:18px}
+  .p2 main{padding:24px 20px 28px}
+  .p2 .side{padding-top:0}
+  .p2 .side h2:first-child{margin-top:0}
   .name{font-size:28px}
   .sub{font-size:16px;margin-top:8px}
   .sub2{font-size:13.5px;margin-top:2px}
@@ -82,13 +98,20 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
   .t{font-size:15px}
   .m{font-size:13.5px}
   .entry{margin-top:14px}
+  .area{margin-top:12px}
   .dash li{padding-left:16px;margin-top:6px}
   .bar{border-left-width:2px;padding-left:12px}
 }
 </style>
 </head>
 <body>
+{%- macro pares(lista) %}
+    <dl>{% for i in lista %}
+      <dt>{{ i.label }}</dt><dd>{{ i.text|junto }}</dd>{% endfor %}
+    </dl>
+{%- endmacro %}
 <div class="sheet">
+<div class="pg p1">
 <aside>
   <img class="photo" src="/assets/img/michael-pacori-arapa-cv.jpg" width="480" height="552" alt="{{ t.a11y.photo_alt }}">
   <div class="side">
@@ -98,83 +121,88 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
       <dt>{{ t.cvdoc.phone }}</dt><dd><a href="tel:{{ c.phone_e164 }}">{{ t.cvdoc.phone_value }}</a></dd>
       <dt>{{ t.cvdoc.email }}</dt><dd><a href="mailto:{{ c.email }}">{{ c.email }}</a></dd>
       <dt>{{ t.cvdoc.linkedin }}</dt><dd><a href="{{ c.linkedin_url }}" target="_blank" rel="noopener">{{ c.linkedin_label }}</a></dd>
+      <dt>{{ t.cvdoc.portfolio }}</dt><dd><a href="{{ c.site_url }}{{ L.path }}" target="_top">{{ site_label }}</a></dd>
     </dl>
     <h2>{{ t.cvdoc.languages }}</h2>
     <ul class="plain">{% for l in t.cvdoc.languages_list %}<li>{{ l }}</li>{% endfor %}</ul>
-    <h2>{{ t.cvdoc.skills }}</h2>
-    <ul>
-      {%- for s in t.cvdoc.skills_list %}
-      <li>{{ s }}{% if loop.index0 == t.cvdoc.skills_tests_index %}<small>{{ t.cvdoc.skills_tests }}</small>{% endif %}</li>
-      {%- endfor %}
-    </ul>
+    <h2>{{ t.cvdoc.software }}</h2>
+    {{- pares(t.cvdoc.software_list) }}
+    <h2>{{ t.cvdoc.availability }}</h2>
+    {{- pares(t.cvdoc.availability_list) }}
   </div>
 </aside>
 <main>
   <h1 class="name">{{ c.name }}</h1>
   <p class="sub">{{ t.cvdoc.subtitle }}</p>
-  <p class="sub2"><span lang="pt-BR">{{ c.institution }}</span> ({{ c.institution_short }})<br>{{ c.city }} ({{ c.region }})</p>
+  <p class="sub2"><span lang="pt-BR">{{ c.institution }}</span> ({{ c.institution_short }})</p>
 
   <section>
     <h2>{{ t.cvdoc.objective }}</h2>
-    <p class="just">{{ t.profile.objective }}</p>
+    <p class="just">{{ t.profile.objective|junto }}</p>
+  </section>
+
+  <section>
+    <h2>{{ t.cvdoc.summary }}</h2>
+    <p class="just">{{ t.profile.summary|junto }}</p>
   </section>
 
   <section>
     <h2>{{ t.cvdoc.education }}</h2>
     <div class="entry bar">
-      <p class="t"><span lang="pt-BR">{{ t.cvdoc.degree_line }}</span></p>
-      {%- if t.cvdoc.degree_translation %}<p class="m">{{ t.cvdoc.degree_translation }}</p>{% endif %}
+      <p class="t">{{ t.cvdoc.degree_line }}</p>
+      <p class="m">{{ t.cvdoc.degree_place }}</p>
       <p class="m">{{ t.cvdoc.graduation }}</p>
-      <p class="desc"><b>{{ t.cvdoc.tcc }}:</b> <span lang="pt-BR"{% if t.education.tcc_gloss %} class="official"{% endif %}>{{ c.tcc_title }}</span></p>
-      {%- if t.education.tcc_gloss %}<p class="gloss">{{ t.education.tcc_gloss }}</p>{% endif %}
+      <p class="desc"><b>{{ t.cvdoc.tcc }}:</b> {{ t.cvdoc.tcc_title }}</p>
     </div>
   </section>
 
+  <section>
+    <h2>{{ t.cvdoc.skills }}</h2>
+    {%- for a in t.skills.areas %}
+    <div class="entry area bar">
+      <p class="t">{{ a.title }}</p>
+      <p class="desc">{{ a.text|junto }}</p>
+    </div>
+    {%- endfor %}
+  </section>
+</main>
+</div>
 
+<div class="pg p2">
+<aside>
+  <div class="side">
+    <h2>{{ t.cvdoc.personal_skills }}</h2>
+    <ul>{% for i in t.cvdoc.personal_skills_list %}<li>{{ i }}</li>{% endfor %}</ul>
+    <h2>{{ t.cvdoc.complementary }}</h2>
+    <ul>
+      <li>{{ t.cvdoc.complementary_text }}</li>
+      <li><a href="{{ c.site_url }}{{ L.path }}#certificados" target="_top">{{ site_label }}</a></li>
+    </ul>
+  </div>
+</aside>
+<main>
   <section>
     <h2>{{ t.cvdoc.work }}</h2>
     <div class="entry bar">
-      <p class="t"><span>{{ t.cvdoc.intern_role }}</span></p>
+      <p class="t">{{ t.cvdoc.intern_role }}</p>
       <p class="m">{{ t.cvdoc.intern_place }}</p>
-      <ul class="dash">{% for b in (t.experience["items"]|selectattr("org","equalto","Laboratórios da UNILA")|first).bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+      <ul class="dash">{% for b in t.experience["items"][0].bullets %}<li>{{ b }}</li>{% endfor %}</ul>
     </div>
   </section>
 
   <section>
     <h2>{{ t.cvdoc.research }}</h2>
-    {%- for r in research %}
+    {%- for r in t.cvdoc.research_items %}
     <div class="entry bar">
       <p class="t">{{ r.role }}</p>
       <p class="m">{{ r.period }}</p>
-      {%- if r.translated %}
-      <p class="official" lang="pt-BR">{{ r.official }}</p>
-      <p class="gloss">{{ r.text }}</p>
-      {%- else %}
-      <p class="desc">{{ r.text }}</p>
-      {%- endif %}
+      <p class="desc">{{ r.text|junto }}</p>
+      <ul class="dash"><li>{{ r.task }}</li></ul>
     </div>
     {%- endfor %}
   </section>
-
-  <section class="entry">
-    <h2>{{ t.cvdoc.complementary }}</h2>
-    <p class="complement">{{ t.cvdoc.complementary_text }}</p>
-    <a class="link" href="{{ c.site_url }}{{ L.path }}#certificados" target="_top">{{ cert_link_label }}</a>
-  </section>
-
-  <section>
-    <h2>{{ t.cvdoc.summary }}</h2>
-    <p class="just">{{ t.profile.summary }}</p>
-  </section>
-
-  <section>
-    <h2>{{ t.cvdoc.availability }}</h2>
-    <p class="just">{{ t.cvdoc.availability_value }}</p>
-    {%- if t.cvdoc.residence_value %}
-    <p class="just desc">{{ t.cvdoc.residence_value }}.</p>
-    {%- endif %}
-  </section>
 </main>
+</div>
 </div>
 <script>
 /* Dentro do site, avisa a página principal da altura do currículo */

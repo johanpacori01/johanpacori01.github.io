@@ -27,7 +27,10 @@ pré-visualização (Google, LinkedIn) não são redirecionados, para que cada i
 - `i18n/common.json`: dados que não se traduzem (nome, contatos, instituição, títulos oficiais dos
   projetos e do TCC, orientadores, arquivos de cada idioma).
 - `i18n/pt-BR.json`, `i18n/es.json`, `i18n/en.json`: todos os textos traduzidos do site e do currículo
-  em PDF (seção `cvdoc`). Os três arquivos têm as mesmas chaves.
+  (seção `cvdoc`). Os três arquivos têm as mesmas chaves.
+- O currículo do site tem as mesmas seções e o mesmo texto do currículo em Word que é enviado às
+  empresas. O resumo, o objetivo, as competências por área e as tarefas do estágio são escritos uma vez
+  só (`profile`, `skills.areas` e `experience`) e aparecem no Perfil e no currículo.
 - `certs.json`: lista de certificados. Os títulos ficam como estão no documento original.
   As imagens estão em `c/` (documento) e `t/` (miniatura), com CPF e matrícula ocultados.
 

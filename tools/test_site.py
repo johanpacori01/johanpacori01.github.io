@@ -224,7 +224,7 @@ def main():
 
         # 4. Conteúdo: o que é traduzido e o que não pode ser
         section('4. Conteúdo traduzido e nomes que não se traduzem')
-        keep = [common['institution'], 'UNILA', 'Laboratórios da UNILA', 'ABNT', 'DNIT 133/2025-ME', 'B-WIM',
+        keep = [common['institution'], 'UNILA', 'Laboratórios da UNILA', 'ABNT', 'DNIT', 'B-WIM',
                 common['tcc_title'], common['email'], 'PID4204-2025', 'PID3858-2024', 'PID3329-2023',
                 'Foz do Iguaçu', 'Engenharia Civil de Infraestrutura'] + PROFS + [pr['title'] for pr in common['projects']]
         expect = {
@@ -232,12 +232,22 @@ def main():
             'es': ['Perfil profesional', 'Formación académica', 'Competencias técnicas', 'Proyectos e investigación', 'Certificados y formación complementaria', 'Currículum', 'Ingeniería Civil de Infraestructura', 'y otras áreas de la ingeniería civil'],
             'en': ['Professional summary', 'Education', 'Technical skills', 'Projects and research', 'Certificates and continuing education', 'CV', 'Civil Infrastructure Engineering', 'and other areas of civil engineering'],
         }
-        forbidden_site = ['JRO', 'esporádic', 'esporadic', '20 horas semanais', '20 h semanais', '20 horas semanales', '20 hours/week',
+        forbidden_site = ['JRO', 'esporádic', 'esporadic', '20 horas semanais', '20 h semanais', '20 horas semanales', '20 hours/week', '20 hours per week',
                           'Relatório final entregue', 'volume das cargas', 'volumen de cargas', 'hauled load', 'CREA-PR', 'registro no CREA', 'engenheiro registrado', 'download', '.pdf"']
+        # O que saiu do currículo em dezembro de 2026 também não aparece no site
+        gone = ['(RDO)', 'Benkelman', 'frasco de areia', 'cono de arena', 'sand cone', '27/02/2027', '27 February', 'outras cidades', 'otras ciudades', 'other cities']
         for code, lang in langs.items():
             st, ct, body = get(base + lang['path'])
             html = body.decode('utf-8')
             text = strip_tags(html)
+            cv_html = get(f'{base}/{lang["cv_html"]}')[2].decode('utf-8')
+            bad = [k for k in gone if k.lower() in (html + cv_html).lower()]
+            check(f'{code}: página e currículo sem o que saiu do currículo', not bad, ', '.join(bad))
+            t = texts[code]
+            both = [t['profile']['summary'], t['profile']['objective'], t['cvdoc']['graduation']] + [a['text'] for a in t['skills']['areas']] + t['experience']['items'][0]['bullets']
+            plain = [re.sub(r'\s+([,.;)])', r'\1', re.sub(r'([(]) ', r'\1', strip_tags(h))) for h in (html, cv_html)]
+            miss = [k[:40] for k in both if not all(k in p_ for p_ in plain)]
+            check(f'{code}: resumo, objetivo, formação, competências e estágio iguais na página e no currículo', not miss, '; '.join(miss))
             check(f'{code}: página responde 200 com HTML', st == 200 and 'text/html' in ct)
             check(f'{code}: <html lang> correto', f'<html lang="{code}"' in html)
             miss = [k for k in keep if k not in text] + [u for u in [common['linkedin_url'], 'mailto:' + common['email'], 'tel:' + common['phone_e164']] if u not in html]
@@ -349,8 +359,8 @@ def main():
         ctx = new_ctx(locale='pt-BR', w=390, h=844)
         pg = open_page(ctx, '/#curriculo', 'cv mobile')
         pg.wait_for_function("(()=>{const f=document.querySelector('.cv-frame:not([hidden])');return f&&f.contentDocument&&f.contentDocument.querySelector('.sheet')&&parseInt(f.style.height)>800})()", timeout=10000)
-        m = pg.evaluate("(()=>{const f=document.querySelector('.cv-frame'),d=f.contentDocument;return {w:f.clientWidth,disp:getComputedStyle(d.querySelector('.sheet')).display,sw:d.documentElement.scrollWidth,cw:d.documentElement.clientWidth,fs:parseFloat(getComputedStyle(d.body).fontSize)}})()")
-        check('celular: currículo em uma coluna, sem rolagem lateral e com letra legível', m['disp'] == 'block' and m['sw'] <= m['cw'] and m['fs'] >= 14, str(m))
+        m = pg.evaluate("(()=>{const f=document.querySelector('.cv-frame'),d=f.contentDocument,W=d.documentElement.clientWidth;return {w:f.clientWidth,col:[...d.querySelectorAll('aside,main')].every(e=>Math.abs(e.getBoundingClientRect().width-W)<2),sw:d.documentElement.scrollWidth,cw:W,fs:parseFloat(getComputedStyle(d.body).fontSize)}})()")
+        check('celular: currículo em uma coluna, sem rolagem lateral e com letra legível', m['col'] and m['sw'] <= m['cw'] and m['fs'] >= 14, str(m))
         if shots:
             pg.screenshot(path=str(shots / 'curriculo-390.png'), full_page=True)
         ctx.close()
@@ -368,25 +378,29 @@ def main():
             txt = ''.join(pg_.get_text() for pg_ in d)
             check(f'{code}: texto selecionável', len(txt) > 2500 and common['email'] in txt and 'Michael Pacori Arapa' in txt)
             uris = {l.get('uri') for pg_ in d for l in pg_.get_links()}
-            need = {f'mailto:{common["email"]}', f'tel:{common["phone_e164"]}', common['linkedin_url'], f'{common["site_url"]}{lang["path"]}#certificados'}
-            check(f'{code}: links funcionando (e-mail, telefone, LinkedIn, certificados)', need <= uris, ', '.join(sorted(need - uris)))
+            need = {f'mailto:{common["email"]}', f'tel:{common["phone_e164"]}', common['linkedin_url'], f'{common["site_url"]}{lang["path"]}', f'{common["site_url"]}{lang["path"]}#certificados'}
+            check(f'{code}: links funcionando (e-mail, telefone, LinkedIn, portfólio, certificados)', need <= uris, ', '.join(sorted(need - uris)))
             out = []
             for i, pg_ in enumerate(d):
                 for b_ in pg_.get_text('blocks'):
                     if b_[4].strip() and (b_[0] < 0 or b_[2] > pg_.rect.width + 0.5 or b_[3] > pg_.rect.height - 5 * mm or b_[1] < 4 * mm):
                         out.append(f'p{i + 1}:{b_[4].strip()[:30]}')
             check(f'{code}: nada cortado nas bordas (margem mínima de 5 mm)', not out, '; '.join(out[:3]))
-            side2 = [b_ for b_ in d[1].get_text('blocks') if b_[4].strip() and b_[0] < 70 * mm]
-            check(f'{code}: coluna lateral inteira na página 1', not side2)
+            cv = texts[code]['cvdoc']
+            flat = [re.sub(r'\s+', ' ', pg_.get_text()) for pg_ in d]
+            want1 = [cv[k].upper() for k in ('personal', 'languages', 'software', 'availability', 'objective', 'summary', 'education', 'skills')]
+            want2 = [cv[k].upper() for k in ('personal_skills', 'complementary', 'work', 'research')]
+            miss = [f'p1:{k}' for k in want1 if k not in flat[0]] + [f'p2:{k}' for k in want2 if k not in flat[1]]
+            check(f'{code}: seções nas mesmas páginas do currículo em Word', not miss, ', '.join(miss))
             body2 = [b_ for b_ in d[1].get_text('blocks') if b_[4].strip()]
             check(f'{code}: página 2 com conteúdo (sem página desnecessária)', len(body2) >= 5 and max(b_[3] for b_ in body2) > 90 * mm)
             fonts = {f[3] for pg_ in d for f in pg_.get_fonts()}
             check(f'{code}: fontes incorporadas', fonts and all('+' in f for f in fonts), ', '.join(sorted(fonts)))
             bad = [k for k in ['JRO', 'Junges', 'Bizarreta', 'Challiol', 'esporádic'] if k in txt]
             check(f'{code}: sem orientadores e sem nome da empresa no currículo', not bad, ', '.join(bad))
-            check(f'{code}: mantém “20 horas semanais” equivalente no currículo', any(k in txt for k in ['20 horas semanais', '20 horas semanales', '20 hours/week']))
-            titles = [pr['title'][:40] for pr in common['projects']]
-            check(f'{code}: títulos oficiais dos projetos em português', all(t_.replace('\n', ' ') in txt.replace('\n', ' ') for t_ in titles))
+            check(f'{code}: mantém “20 horas semanais” equivalente no currículo', any(k in txt for k in ['20 horas semanais', '20 horas semanales', '20 hours per week']))
+            miss = [k[:40] for k in [cv['tcc_title']] + [r[f_] for r in cv['research_items'] for f_ in ('role', 'period', 'text', 'task')] if k not in ' '.join(flat)]
+            check(f'{code}: TCC e pesquisas completos, no idioma do currículo', not miss, '; '.join(miss))
             meta = d.metadata
             check(f'{code}: metadados do PDF (título e autor)', meta.get('author') == common['full_name'] and 'Michael Pacori Arapa' in meta.get('title', ''), meta.get('title'))
 

@@ -21,10 +21,11 @@ body{margin:0;font:9.3pt/1.45 "Plex Sans",Arial,sans-serif;color:var(--body);fon
 a{color:inherit;text-decoration:none}
 p{margin:0}
 ul{margin:0;padding:0;list-style:none}
-.sheet{display:grid;grid-template-columns:var(--side) 1fr;align-items:start}
+/* Duas páginas, com as mesmas seções do currículo em Word */
+.pg{display:grid;grid-template-columns:var(--side) 1fr;align-items:start}
 
 /* Coluna lateral */
-aside{color:#fff;padding:0 0 5.5mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+aside{color:#fff;padding:0 0 5.5mm}
 .photo{display:block;width:var(--side);height:auto}
 .side{padding:1.5mm 7mm 0}
 .side h2{font:600 9.4pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fff;margin:4.1mm 0 1.9mm;padding-bottom:1.3mm;border-bottom:.6pt solid rgba(255,255,255,.32)}
@@ -34,36 +35,47 @@ aside{color:#fff;padding:0 0 5.5mm;-webkit-box-decoration-break:clone;box-decora
 .side dt:first-child{margin-top:0}
 .side dd{margin:0;font-size:8.3pt;color:#fff;overflow-wrap:anywhere}
 .side li{font-size:8.3pt;line-height:1.3;margin-bottom:.95mm;color:#eef4f9;break-inside:avoid}
-.side li small{display:block;font-size:inherit;line-height:inherit;color:#c4d6e4;margin-top:.6mm}
 .side .plain li{margin-bottom:.8mm}
 
 /* Coluna principal */
-main{padding:12mm 13mm 9mm 11mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+main{padding:12mm 13mm 9mm 11mm}
+.p2 aside{padding-top:12mm}
+.p2 .side{padding-top:0}
+.p2 .side h2:first-child,.p2 main>section:first-child{margin-top:0}
 .name{font:600 24pt/1.05 "Plex Serif",Georgia,serif;color:var(--navy);letter-spacing:-.005em;margin:0}
 .sub{margin-top:2.2mm;font-size:10.6pt;font-weight:500;color:var(--ink)}
 .sub2{margin-top:.6mm;font-size:9pt;color:var(--muted)}
 section{margin-top:6.2mm}
 h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin:0 0 2.6mm;padding-bottom:1.5mm;background:linear-gradient(var(--accent),var(--accent)) left bottom/14mm 1.6pt no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% .6pt no-repeat;break-after:avoid}
 .entry{break-inside:avoid;margin-top:3mm}
+.area{margin-top:2mm}
 .entry:first-of-type{margin-top:0}
 .bar>.dash:first-child>li:first-child{margin-top:0}
 .t{font-weight:600;color:var(--ink);font-size:9.4pt}
 .m{font-size:8.5pt;color:var(--muted);margin-top:.3mm}
-.official{font-style:italic;color:var(--ink);margin-top:.8mm}
-.gloss{color:var(--muted);margin-top:.6mm}
 .desc{margin-top:.8mm}
 .dash li{position:relative;padding-left:4.2mm;margin-top:1mm;break-inside:avoid}
 .dash li::before{content:"\2013";position:absolute;left:0;top:0;color:var(--accent);font-weight:600}
-.just,.desc,.official,.gloss,.dash li,.side li,.side li small,.complement{text-align:justify;-webkit-hyphens:manual;hyphens:manual}
-.link{display:inline-block;margin-top:1mm;font-weight:600;color:var(--accent)}
+.just,.desc,.dash li,.side li{text-align:justify;-webkit-hyphens:manual;hyphens:manual}
 .nw{white-space:nowrap}
 .bar{border-left:1.6pt solid var(--accent);padding-left:3mm}
 
+@media print{
+  .pg{min-height:296.8mm;break-after:page}
+  .p2{break-after:auto}
+}
+/* Na tela, as duas páginas ficam uma embaixo da outra, sem espaço vazio entre elas */
+@media screen{
+  .p1 main{padding-bottom:0}
+  .p2 main,.p2 aside{padding-top:6.2mm}
+}
 /* Na tela estreita (celular), o currículo vira uma coluna só */
 @media screen and (max-width:720px){
   html{background:#fff}
   body{font-size:14.5px;line-height:1.5}
-  .sheet{display:block}
+  .sheet{display:flex;flex-direction:column}
+  .pg{display:contents}
+  .p2 aside{order:1}
   aside{background:var(--navy);padding:0 0 18px}
   .photo{width:min(200px,56vw);margin:0 auto}
   .side{padding:2px 20px 0}
@@ -73,7 +85,11 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
   .side dd{font-size:14px}
   .side li{font-size:14px;line-height:1.42;margin-bottom:7px}
   .side .plain li{margin-bottom:4px}
-  main{padding:22px 20px 28px}
+  main{padding:22px 20px 0}
+  .p2 aside{padding-top:18px}
+  .p2 main{padding:24px 20px 28px}
+  .p2 .side{padding-top:0}
+  .p2 .side h2:first-child{margin-top:0}
   .name{font-size:28px}
   .sub{font-size:16px;margin-top:8px}
   .sub2{font-size:13.5px;margin-top:2px}
@@ -82,6 +98,7 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
   .t{font-size:15px}
   .m{font-size:13.5px}
   .entry{margin-top:14px}
+  .area{margin-top:12px}
   .dash li{padding-left:16px;margin-top:6px}
   .bar{border-left-width:2px;padding-left:12px}
 }
@@ -89,101 +106,135 @@ h2{font:600 9.8pt/1.2 "Plex Sans",Arial,sans-serif;letter-spacing:.07em;text-tra
 </head>
 <body>
 <div class="sheet">
+<div class="pg p1">
 <aside>
   <img class="photo" src="/assets/img/michael-pacori-arapa-cv.jpg" width="480" height="552" alt="Foto de Michael Pacori Arapa">
   <div class="side">
     <h2>Datos personales</h2>
     <dl>
       <dt>Dirección</dt><dd>Vila C Velha, Foz do Iguaçu (PR), Brasil</dd>
-      <dt>Teléfono</dt><dd><a href="tel:+5545998299980">+55 (45) 99829-9980</a></dd>
+      <dt>Teléfono (WhatsApp)</dt><dd><a href="tel:+5545998299980">+55 (45) 99829-9980</a></dd>
       <dt>Correo electrónico</dt><dd><a href="mailto:johan.pacori.01@gmail.com">johan.pacori.01@gmail.com</a></dd>
       <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/michael-pacori-arapa" target="_blank" rel="noopener">linkedin.com/in/michael-pacori-arapa</a></dd>
+      <dt>Portafolio</dt><dd><a href="https://johanpacori01.github.io/es/" target="_top">johanpacori01.github.io/es</a></dd>
     </dl>
     <h2>Idiomas</h2>
     <ul class="plain"><li>Español nativo</li><li>Portugués avanzado</li><li>Inglés básico</li></ul>
-    <h2>Competencias</h2>
-    <ul>
-      <li>AutoCAD, Civil 3D, Revit (BIM), SketchUp, QGIS, SAP2000, MATLAB, MS Project y Paquete Office.</li>
-      <li>Planificación y gestión de obras con diagrama de Gantt y línea de balance.</li>
-      <li>Ensayos de suelos en laboratorio y en campo según las normas ABNT y DNIT:<small>humedad, granulometría, límites de Atterberg, ensayo de compactación, ISC/CBR, densidad in situ y conductividad hidráulica (triaxial).</small></li>
-      <li>Ensayos de suelos y conocimientos de geotecnia.</li>
-      <li>Control tecnológico y compactación de suelos.</li>
-      <li>Elaboración de informes técnicos y memorias descriptivas.</li>
-      <li>Conocimiento de las normas técnicas ABNT y DNIT.</li>
-      <li>Planificación y seguimiento de obras.</li>
-      <li>Organización, análisis crítico y atención al detalle.</li>
-      <li>Facilidad de adaptación y aprendizaje continuo.</li>
-    </ul>
+    <h2>Software</h2>
+    <dl>
+      <dt>CAD, BIM y modelado 3D</dt><dd>AutoCAD, <span class="nw">Civil 3D</span>, Revit y SketchUp</dd>
+      <dt>Geoprocesamiento</dt><dd>QGIS</dd>
+      <dt>Estructuras y cálculo</dt><dd>SAP2000 y MATLAB</dd>
+      <dt>Planificación y oficina</dt><dd><span class="nw">MS Project</span> y Paquete Office</dd>
+    </dl>
+    <h2>Disponibilidad</h2>
+    <dl>
+      <dt>Jornada</dt><dd>Tiempo completo</dd>
+      <dt>Lugar</dt><dd>Foz do Iguaçu <span class="nw">(PR)</span>, presencial, híbrido o trabajo remoto</dd>
+      <dt>Residencia</dt><dd>Residente en Brasil por plazo indeterminado (CRNM)</dd>
+    </dl>
   </div>
 </aside>
 <main>
   <h1 class="name">Michael Pacori Arapa</h1>
   <p class="sub">Graduando de Ingeniería Civil de Infraestructura</p>
-  <p class="sub2"><span lang="pt-BR">Universidade Federal da Integração Latino-Americana</span> (UNILA)<br>Foz do Iguaçu (PR)</p>
+  <p class="sub2"><span lang="pt-BR">Universidade Federal da Integração Latino-Americana</span> (UNILA)</p>
 
   <section>
     <h2>Objetivo profesional</h2>
-    <p class="just">Trabajar como asistente o auxiliar de ingeniería, colaborando en la elaboración y el desarrollo de proyectos, detalles técnicos, memorias descriptivas y hojas de cálculo. Aplicar conocimientos técnicos, con organización y compromiso, para apoyar al equipo de ingeniería y lograr resultados de calidad, además del crecimiento profesional.</p>
+    <p class="just">Trabajar como asistente o auxiliar de ingeniería en las áreas de geotecnia, pavimentos, saneamiento, estructuras y planificación de obras. Apoyar al equipo en la elaboración de proyectos, detalles técnicos, memorias descriptivas y hojas de cálculo, con organización y compromiso, para lograr resultados de calidad, además del crecimiento profesional.</p>
+  </section>
+
+  <section>
+    <h2>Perfil profesional</h2>
+    <p class="just">Graduando de Ingeniería Civil de Infraestructura, con tres años como becario de investigación y con prácticas en los laboratorios de la UNILA. Manejo de ensayos de suelos (caracterización, compactación y conductividad hidráulica), aprendido en clases de laboratorio, en los proyectos de iniciación científica y en el trabajo final. Conocimiento de AutoCAD, <span class="nw">Civil 3D</span>, Revit y <span class="nw">MS Project</span>, de las normas ABNT y DNIT y de redacción de informes técnicos. Facilidad para el aprendizaje continuo y la adaptación dinámica.</p>
   </section>
 
   <section>
     <h2>Formación académica</h2>
     <div class="entry bar">
-      <p class="t"><span lang="pt-BR">Engenharia Civil de Infraestrutura | UNILA</span></p><p class="m">Grado universitario (Bacharelado) en Ingeniería Civil de Infraestructura</p>
-      <p class="m">Carrera concluida en diciembre de 2026. Graduación prevista para el 27/02/2027.</p>
-      <p class="desc"><b>Trabajo de fin de carrera (TCC):</b> <span lang="pt-BR" class="official">Influência do lodo de ETA na microestrutura, mineralogia e condutividade hidráulica de um solo compactado para impermeabilização de fundo de aterros sanitários</span></p><p class="gloss">Influencia del lodo de plantas de tratamiento de agua en la microestructura, mineralogía y conductividad hidráulica de un suelo compactado para impermeabilizar el fondo de rellenos sanitarios.</p>
+      <p class="t">Ingeniería Civil de Infraestructura | UNILA</p>
+      <p class="m">Grado universitario (Bacharelado) · Foz do Iguaçu (PR), Brasil · 2021 a 2026</p>
+      <p class="m">Carrera concluida. Graduación prevista: 03/2027.</p>
+      <p class="desc"><b>Trabajo de fin de carrera (TCC):</b> Influencia del lodo de plantas de tratamiento de agua en la microestructura, mineralogía y conductividad hidráulica de un suelo compactado para impermeabilizar el fondo de rellenos sanitarios.</p>
     </div>
   </section>
 
+  <section>
+    <h2>Competencias técnicas por área</h2>
+    <div class="entry area bar">
+      <p class="t">Geotecnia y laboratorio de suelos</p>
+      <p class="desc">Ensayos de humedad, granulometría, límites de Atterberg, compactación (Proctor), CBR y conductividad hidráulica (triaxial).</p>
+    </div>
+    <div class="entry area bar">
+      <p class="t">Pavimentos y control de calidad</p>
+      <p class="desc">Verificación del grado de compactación en campo, estudiada en clases y ensayos de laboratorio.</p>
+    </div>
+    <div class="entry area bar">
+      <p class="t">Saneamiento y medio ambiente</p>
+      <p class="desc">Investigación con lodo de plantas de tratamiento de agua en capas impermeabilizantes de rellenos sanitarios (iniciación científica y TCC).</p>
+    </div>
+    <div class="entry area bar">
+      <p class="t">Estructuras y puentes</p>
+      <p class="desc">Modelado estructural en SAP2000 y rutinas en MATLAB para obtener líneas de influencia de puentes, hechas en la iniciación tecnológica.</p>
+    </div>
+    <div class="entry area bar">
+      <p class="t">Proyectos, CAD y BIM</p>
+      <p class="desc">Dibujo, modelado y detallado en AutoCAD, <span class="nw">Civil 3D</span>, Revit y SketchUp, y mapas en QGIS.</p>
+    </div>
+    <div class="entry area bar">
+      <p class="t">Planificación y seguimiento de obras</p>
+      <p class="desc">Cronogramas con diagrama de Gantt y línea de balance, realizados durante la carrera.</p>
+    </div>
+  </section>
+</main>
+</div>
 
+<div class="pg p2">
+<aside>
+  <div class="side">
+    <h2>Competencias personales</h2>
+    <ul><li>Organización, análisis crítico y atención al detalle.</li><li>Facilidad de adaptación y aprendizaje continuo.</li></ul>
+    <h2>Formación adicional</h2>
+    <ul>
+      <li>Charlas y eventos, con el documento original, organizados por área en:</li>
+      <li><a href="https://johanpacori01.github.io/es/#certificados" target="_top">johanpacori01.github.io/es</a></li>
+    </ul>
+  </div>
+</aside>
+<main>
   <section>
     <h2>Experiencia profesional</h2>
     <div class="entry bar">
-      <p class="t"><span>Practicante | Laboratórios da UNILA</span></p>
+      <p class="t">Practicante | Laboratorios de la UNILA</p>
       <p class="m">Foz do Iguaçu (PR), Brasil · Jul/2025 a Dic/2025</p>
-      <ul class="dash"><li>Apoyo administrativo a los laboratorios, con control de préstamos, inventario y existencias.</li><li>Seguimiento del mantenimiento de equipos.</li><li>Organización de datos y apoyo a la divulgación de las investigaciones del laboratorio.</li></ul>
+      <ul class="dash"><li>Apoyo administrativo a los laboratorios, con control de préstamos, inventario y existencias.</li><li>Seguimiento del mantenimiento de equipos.</li><li>Organización de datos y apoyo a la divulgación de las investigaciones.</li></ul>
     </div>
   </section>
 
   <section>
-    <h2>Iniciación científica</h2>
+    <h2>Iniciación científica y tecnológica</h2>
     <div class="entry bar">
-      <p class="t">Becario de Iniciación Científica (IC)</p>
+      <p class="t">Becario de Iniciación Científica (IC) | UNILA</p>
       <p class="m">Sep/2025 a Ago/2026 · 20 horas semanales</p>
-      <p class="official" lang="pt-BR">Análise da incorporação do lodo de uma estação de tratamento de água (ETA) em solo para utilização em camadas impermeabilizantes de aterro sanitário</p>
-      <p class="gloss">Incorporación de lodo de una planta de tratamiento de agua (ETA) al suelo para su uso en capas impermeabilizantes de rellenos sanitarios.</p>
+      <p class="desc">Análisis de la incorporación de lodo de una planta de tratamiento de agua (ETA) al suelo para su uso en capas impermeabilizantes de rellenos sanitarios.</p>
+      <ul class="dash"><li>Ensayos en laboratorio, investigación y análisis científico.</li></ul>
     </div>
     <div class="entry bar">
-      <p class="t">Becario de Iniciación Científica (IC)</p>
+      <p class="t">Becario de Iniciación Científica (IC) | UNILA</p>
       <p class="m">Sep/2024 a Ago/2025 · 20 horas semanales</p>
-      <p class="official" lang="pt-BR">Avaliação do efeito da adição de resíduos de concreto em pó na permeabilidade de solos da região de Foz do Iguaçu</p>
-      <p class="gloss">Efecto de la adición de residuos de concreto en polvo en la permeabilidad de suelos de la región de Foz do Iguaçu.</p>
+      <p class="desc">Evaluación del efecto de la adición de residuos de concreto en polvo en la permeabilidad de suelos de la región de Foz do Iguaçu.</p>
+      <ul class="dash"><li>Ensayos en laboratorio e investigación científica.</li></ul>
     </div>
     <div class="entry bar">
-      <p class="t">Becario de Iniciación Tecnológica (ITI)</p>
+      <p class="t">Becario de Iniciación Tecnológica (ITI) | UNILA</p>
       <p class="m">Sep/2023 a Oct/2024 · 20 horas semanales</p>
-      <p class="official" lang="pt-BR">Desenvolvimento de rotinas computacionais para obtenção de linhas de influência a partir de dados de monitoramento para emprego em sistemas B-WIM</p>
-      <p class="gloss">Desarrollo de rutinas computacionales para obtener líneas de influencia a partir de datos de monitoreo, para su uso en sistemas B-WIM de pesaje en movimiento en puentes.</p>
+      <p class="desc">Desarrollo de rutinas computacionales para obtener líneas de influencia a partir de datos de monitoreo, para su uso en sistemas <span class="nw">B-WIM</span> de pesaje en movimiento en puentes.</p>
+      <ul class="dash"><li>Implementación de los algoritmos en MATLAB.</li></ul>
     </div>
-  </section>
-
-  <section class="entry">
-    <h2>Formación complementaria (certificados)</h2>
-    <p class="complement">Certificados de cursos, charlas y eventos, organizados por área, con el documento original:</p>
-    <a class="link" href="https://johanpacori01.github.io/es/#certificados" target="_top">johanpacori01.github.io/es/</a>
-  </section>
-
-  <section>
-    <h2>Perfil profesional</h2>
-    <p class="just">Graduando de Ingeniería Civil de Infraestructura, con práctica en ensayos de suelos adquirida en las clases de laboratorio, en los trabajos de campo de la carrera, en las iniciaciones científicas y en el TCC, y conocimiento intermedio del área geotécnica. Ensayos realizados conforme a las normas ABNT y DNIT, además de las demás normas estudiadas en la carrera. Familiaridad con la elaboración de informes técnicos y con el control de compactación. Conocimiento de AutoCAD, Civil 3D, Revit, SketchUp y MS Project, con enfoque en el desarrollo de proyectos y en la planificación y el seguimiento de obras de infraestructura. Perfil analítico, organizado y comprometido con la calidad y la eficiencia de los procesos de ingeniería. Facilidad de adaptación, con interés en el aprendizaje continuo y en la aplicación de nuevos conocimientos.</p>
-  </section>
-
-  <section>
-    <h2>Disponibilidad</h2>
-    <p class="just">Tiempo completo. Presencial o híbrido en Foz do Iguaçu (PR) y en Ciudad del Este, en la zona del Puente de la Amistad, o remoto. Otras ciudades, con transporte o ayuda de mudanza ofrecidos por la empresa.</p>
-    <p class="just desc">Residente en Brasil por plazo indeterminado (CRNM).</p>
   </section>
 </main>
+</div>
 </div>
 <script>
 /* Dentro do site, avisa a página principal da altura do currículo */

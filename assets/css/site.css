@@ -187,7 +187,7 @@ html:not(.js) .subnav{display:none}
 .exp .dash{margin-top:12px;font-size:var(--fs-text)}
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .skill h3{display:flex;align-items:center;gap:12px;font-size:16.5px;font-weight:600;margin-bottom:12px}
-.skill .dash{font-size:var(--fs-text);gap:5px}
+.skill-text{font-size:var(--fs-text)}
 .langs{list-style:none;display:grid;gap:8px}
 .langs li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
 .langs b{font-weight:600;color:var(--ink);font-size:var(--fs-text)}
@@ -201,6 +201,7 @@ html:not(.js) .subnav{display:none}
 .p-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;font-size:var(--fs-text)}
 .p-dl dt{color:var(--muted)}
 .p-dl dd{margin:0}
+.nw{white-space:nowrap}
 .p-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .p-status{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-small);color:var(--ok);font-weight:500}
 .p-pending{font-size:var(--fs-small);color:var(--muted)}

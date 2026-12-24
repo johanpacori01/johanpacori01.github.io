@@ -2,7 +2,7 @@
   "code": "es",
   "meta": {
     "title": "Michael Pacori Arapa | Ingeniería Civil de Infraestructura · Foz do Iguaçu, Brasil",
-    "description": "Graduando de Ingeniería Civil de Infraestructura en la UNILA, Foz do Iguaçu (Brasil). Ensayos de suelos, control de compactación e informes técnicos. Currículum y certificados.",
+    "description": "Graduando de Ingeniería Civil de Infraestructura en la UNILA, Foz do Iguaçu (Brasil). Ensayos de suelos, AutoCAD, Civil 3D y Revit, normas ABNT y DNIT. Currículum y certificados.",
     "og_title": "Michael Pacori Arapa | Graduando de Ingeniería Civil de Infraestructura",
     "og_description": "Currículum, proyectos de investigación y certificados organizados por área. Disponible para puestos de asistente o auxiliar de ingeniería civil.",
     "og_alt": "Michael Pacori Arapa, graduando de Ingeniería Civil de Infraestructura en la UNILA",
@@ -53,14 +53,14 @@
     "status": "Disponible para oportunidades laborales",
     "title": "Graduando de Ingeniería Civil de Infraestructura",
     "inst_prefix": "en la",
-    "summary": "Práctica en ensayos de suelos, control de compactación e informes técnicos, adquirida en la carrera según las normas ABNT y DNIT. Busco oportunidades como asistente o auxiliar de ingeniería civil.",
-    "areas_label": "Áreas de actuación",
+    "summary": "Tres años como becario de investigación y prácticas en los laboratorios de la UNILA. Manejo de ensayos de suelos y conocimiento de AutoCAD, Civil 3D, Revit y MS Project. Busco oportunidades como asistente o auxiliar de ingeniería civil.",
+    "areas_label": "Áreas de interés",
     "areas": [
       "Geotecnia",
-      "Ensayos de suelos",
-      "Control tecnológico",
-      "Planificación de obras",
-      "Informes técnicos"
+      "Pavimentos",
+      "Saneamiento",
+      "Estructuras",
+      "Planificación de obras"
     ],
     "cta_cv": "Ver currículum",
     "areas_more": "y otras áreas de la ingeniería civil",
@@ -76,9 +76,9 @@
   },
   "profile": {
     "title": "Perfil profesional",
-    "summary": "Graduando de Ingeniería Civil de Infraestructura, con práctica en ensayos de suelos adquirida en las clases de laboratorio, en los trabajos de campo de la carrera, en las iniciaciones científicas y en el TCC, y conocimiento intermedio del área geotécnica. Ensayos realizados conforme a las normas ABNT y DNIT, además de las demás normas estudiadas en la carrera. Familiaridad con la elaboración de informes técnicos y con el control de compactación. Conocimiento de AutoCAD, Civil 3D, Revit, SketchUp y MS Project, con enfoque en el desarrollo de proyectos y en la planificación y el seguimiento de obras de infraestructura. Perfil analítico, organizado y comprometido con la calidad y la eficiencia de los procesos de ingeniería. Facilidad de adaptación, con interés en el aprendizaje continuo y en la aplicación de nuevos conocimientos.",
+    "summary": "Graduando de Ingeniería Civil de Infraestructura, con tres años como becario de investigación y con prácticas en los laboratorios de la UNILA. Manejo de ensayos de suelos (caracterización, compactación y conductividad hidráulica), aprendido en clases de laboratorio, en los proyectos de iniciación científica y en el trabajo final. Conocimiento de AutoCAD, Civil 3D, Revit y MS Project, de las normas ABNT y DNIT y de redacción de informes técnicos. Facilidad para el aprendizaje continuo y la adaptación dinámica.",
     "objective_title": "Objetivo",
-    "objective": "Trabajar como asistente o auxiliar de ingeniería, colaborando en la elaboración y el desarrollo de proyectos, detalles técnicos, memorias descriptivas y hojas de cálculo. Aplicar conocimientos técnicos, con organización y compromiso, para apoyar al equipo de ingeniería y lograr resultados de calidad, además del crecimiento profesional.",
+    "objective": "Trabajar como asistente o auxiliar de ingeniería en las áreas de geotecnia, pavimentos, saneamiento, estructuras y planificación de obras. Apoyar al equipo en la elaboración de proyectos, detalles técnicos, memorias descriptivas y hojas de cálculo, con organización y compromiso, para lograr resultados de calidad, además del crecimiento profesional.",
     "roles_title": "Oportunidades de interés",
     "roles": [
       "Asistente de ingeniería civil",
@@ -90,7 +90,7 @@
       "Auxiliar de ingeniería geotécnica",
       "Asistente de infraestructura"
     ],
-    "availability": "Tiempo completo · presencial o híbrido en Foz do Iguaçu (PR), Brasil, y en Ciudad del Este (zona del Puente de la Amistad), o remoto · otras ciudades con transporte o ayuda de mudanza de la empresa"
+    "availability": "Tiempo completo · Foz do Iguaçu (PR), Brasil, presencial, híbrido o trabajo remoto"
   },
   "education": {
     "title": "Formación académica",
@@ -98,7 +98,7 @@
     "course_note": "Ingeniería Civil de Infraestructura",
     "period": "2021 a 2026",
     "status_label": "Situación",
-    "status": "Carrera concluida en diciembre de 2026 · graduación prevista para el 27/02/2027",
+    "status": "Carrera concluida · graduación prevista: 03/2027",
     "tcc_label": "Trabajo de fin de carrera (TCC)",
     "tcc_gloss": "Influencia del lodo de plantas de tratamiento de agua en la microestructura, mineralogía y conductividad hidráulica de un suelo compactado para impermeabilizar el fondo de rellenos sanitarios."
   },
@@ -113,48 +113,48 @@
         "bullets": [
           "Apoyo administrativo a los laboratorios, con control de préstamos, inventario y existencias.",
           "Seguimiento del mantenimiento de equipos.",
-          "Organización de datos y apoyo a la divulgación de las investigaciones del laboratorio."
+          "Organización de datos y apoyo a la divulgación de las investigaciones."
         ]
       }
     ]
   },
   "skills": {
     "title": "Competencias técnicas",
-    "groups": [
+    "areas": [
       {
         "icon": "soil",
-        "title": "Geotecnia y ensayos de suelos",
-        "items": [
-          "Ensayos de suelos en laboratorio y en campo según las normas ABNT y DNIT",
-          "Humedad, granulometría y límites de Atterberg",
-          "Ensayo de compactación (Proctor) e ISC/CBR",
-          "Densidad in situ por el método del cono de arena",
-          "Conductividad hidráulica (triaxial)",
-          "Conocimientos de geotecnia"
-        ]
+        "title": "Geotecnia y laboratorio de suelos",
+        "text": "Ensayos de humedad, granulometría, límites de Atterberg, compactación (Proctor), CBR y conductividad hidráulica (triaxial)."
       },
       {
         "icon": "gauge",
-        "title": "Control tecnológico",
-        "items": [
-          "Control tecnológico y compactación de suelos",
-          "Verificación del grado de compactación en campo",
-          "Cálculo de deflexiones con viga Benkelman (DNIT 133/2025-ME)"
-        ]
+        "title": "Pavimentos y control de calidad",
+        "text": "Verificación del grado de compactación en campo, estudiada en clases y ensayos de laboratorio."
       },
       {
-        "icon": "plan",
-        "title": "Planificación y documentación de obras",
-        "items": [
-          "Planificación y seguimiento de obras",
-          "Diagrama de Gantt y línea de balance",
-          "Informe diario de obra (RDO)",
-          "Informes técnicos y memorias descriptivas",
-          "Normas técnicas ABNT y DNIT"
-        ]
+        "icon": "drop",
+        "title": "Saneamiento y medio ambiente",
+        "text": "Investigación con lodo de plantas de tratamiento de agua en capas impermeabilizantes de rellenos sanitarios (iniciación científica y TCC)."
+      },
+      {
+        "icon": "bridge",
+        "title": "Estructuras y puentes",
+        "text": "Modelado estructural en SAP2000 y rutinas en MATLAB para obtener líneas de influencia de puentes, hechas en la iniciación tecnológica."
       },
       {
         "icon": "cad",
+        "title": "Proyectos, CAD y BIM",
+        "text": "Dibujo, modelado y detallado en AutoCAD, Civil 3D, Revit y SketchUp, y mapas en QGIS."
+      },
+      {
+        "icon": "plan",
+        "title": "Planificación y seguimiento de obras",
+        "text": "Cronogramas con diagrama de Gantt y línea de balance, realizados durante la carrera."
+      }
+    ],
+    "groups": [
+      {
+        "icon": "screen",
         "title": "Software y herramientas",
         "items": [
           "AutoCAD",
@@ -360,70 +360,93 @@
     "personal": "Datos personales",
     "address": "Dirección",
     "address_value": "Vila C Velha, Foz do Iguaçu (PR), Brasil",
-    "residence": "Residencia",
-    "residence_value": "Residente en Brasil por plazo indeterminado (CRNM)",
-    "phone": "Teléfono",
+    "phone": "Teléfono (WhatsApp)",
     "phone_value": "+55 (45) 99829-9980",
     "email": "Correo electrónico",
     "linkedin": "LinkedIn",
+    "portfolio": "Portafolio",
     "languages": "Idiomas",
     "languages_list": [
       "Español nativo",
       "Portugués avanzado",
       "Inglés básico"
     ],
-    "skills": "Competencias",
-    "skills_list": [
-      "AutoCAD, Civil 3D, Revit (BIM), SketchUp, QGIS, SAP2000, MATLAB, MS Project y Paquete Office.",
-      "Planificación y gestión de obras con diagrama de Gantt y línea de balance.",
-      "Ensayos de suelos en laboratorio y en campo según las normas ABNT y DNIT:",
-      "Ensayos de suelos y conocimientos de geotecnia.",
-      "Control tecnológico y compactación de suelos.",
-      "Elaboración de informes técnicos y memorias descriptivas.",
-      "Conocimiento de las normas técnicas ABNT y DNIT.",
-      "Planificación y seguimiento de obras.",
+    "software": "Software",
+    "software_list": [
+      {
+        "label": "CAD, BIM y modelado 3D",
+        "text": "AutoCAD, Civil 3D, Revit y SketchUp"
+      },
+      {
+        "label": "Geoprocesamiento",
+        "text": "QGIS"
+      },
+      {
+        "label": "Estructuras y cálculo",
+        "text": "SAP2000 y MATLAB"
+      },
+      {
+        "label": "Planificación y oficina",
+        "text": "MS Project y Paquete Office"
+      }
+    ],
+    "availability": "Disponibilidad",
+    "availability_list": [
+      {
+        "label": "Jornada",
+        "text": "Tiempo completo"
+      },
+      {
+        "label": "Lugar",
+        "text": "Foz do Iguaçu (PR), presencial, híbrido o trabajo remoto"
+      },
+      {
+        "label": "Residencia",
+        "text": "Residente en Brasil por plazo indeterminado (CRNM)"
+      }
+    ],
+    "objective": "Objetivo profesional",
+    "summary": "Perfil profesional",
+    "education": "Formación académica",
+    "degree_line": "Ingeniería Civil de Infraestructura | UNILA",
+    "degree_place": "Grado universitario (Bacharelado) · Foz do Iguaçu (PR), Brasil · 2021 a 2026",
+    "graduation": "Carrera concluida. Graduación prevista: 03/2027.",
+    "tcc": "Trabajo de fin de carrera (TCC)",
+    "tcc_title": "Influencia del lodo de plantas de tratamiento de agua en la microestructura, mineralogía y conductividad hidráulica de un suelo compactado para impermeabilizar el fondo de rellenos sanitarios.",
+    "skills": "Competencias técnicas por área",
+    "personal_skills": "Competencias personales",
+    "personal_skills_list": [
       "Organización, análisis crítico y atención al detalle.",
       "Facilidad de adaptación y aprendizaje continuo."
     ],
-    "skills_tests_index": 2,
-    "skills_tests": "humedad, granulometría, límites de Atterberg, ensayo de compactación, ISC/CBR, densidad in situ y conductividad hidráulica (triaxial).",
-    "availability": "Disponibilidad",
-    "availability_value": "Tiempo completo. Presencial o híbrido en Foz do Iguaçu (PR) y en Ciudad del Este, en la zona del Puente de la Amistad, o remoto. Otras ciudades, con transporte o ayuda de mudanza ofrecidos por la empresa.",
-    "objective": "Objetivo profesional",
-    "education": "Formación académica",
-    "degree_line": "Engenharia Civil de Infraestrutura | UNILA",
-    "degree_translation": "Grado universitario (Bacharelado) en Ingeniería Civil de Infraestructura",
-    "graduation": "Carrera concluida en diciembre de 2026. Graduación prevista para el 27/02/2027.",
-    "tcc": "Trabajo de fin de carrera (TCC)",
-    "activities": "Actividades desarrolladas",
+    "complementary": "Formación adicional",
+    "complementary_text": "Charlas y eventos, con el documento original, organizados por área en:",
     "work": "Experiencia profesional",
-    "intern_role": "Practicante | Laboratórios da UNILA",
+    "intern_role": "Practicante | Laboratorios de la UNILA",
     "intern_place": "Foz do Iguaçu (PR), Brasil · Jul/2025 a Dic/2025",
-    "research": "Iniciación científica",
+    "research": "Iniciación científica y tecnológica",
     "research_items": [
       {
         "id": "ic-2025",
-        "role": "Becario de Iniciación Científica (IC)",
+        "role": "Becario de Iniciación Científica (IC) | UNILA",
         "period": "Sep/2025 a Ago/2026 · 20 horas semanales",
-        "text": "Incorporación de lodo de una planta de tratamiento de agua (ETA) al suelo para su uso en capas impermeabilizantes de rellenos sanitarios."
+        "text": "Análisis de la incorporación de lodo de una planta de tratamiento de agua (ETA) al suelo para su uso en capas impermeabilizantes de rellenos sanitarios.",
+        "task": "Ensayos en laboratorio, investigación y análisis científico."
       },
       {
         "id": "ic-2024",
-        "role": "Becario de Iniciación Científica (IC)",
+        "role": "Becario de Iniciación Científica (IC) | UNILA",
         "period": "Sep/2024 a Ago/2025 · 20 horas semanales",
-        "text": "Efecto de la adición de residuos de concreto en polvo en la permeabilidad de suelos de la región de Foz do Iguaçu."
+        "text": "Evaluación del efecto de la adición de residuos de concreto en polvo en la permeabilidad de suelos de la región de Foz do Iguaçu.",
+        "task": "Ensayos en laboratorio e investigación científica."
       },
       {
         "id": "iti-2023",
-        "role": "Becario de Iniciación Tecnológica (ITI)",
+        "role": "Becario de Iniciación Tecnológica (ITI) | UNILA",
         "period": "Sep/2023 a Oct/2024 · 20 horas semanales",
-        "text": "Desarrollo de rutinas computacionales para obtener líneas de influencia a partir de datos de monitoreo, para su uso en sistemas B-WIM de pesaje en movimiento en puentes."
+        "text": "Desarrollo de rutinas computacionales para obtener líneas de influencia a partir de datos de monitoreo, para su uso en sistemas B-WIM de pesaje en movimiento en puentes.",
+        "task": "Implementación de los algoritmos en MATLAB."
       }
-    ],
-    "research_official": "Título oficial",
-    "complementary": "Formación complementaria (certificados)",
-    "complementary_text": "Certificados de cursos, charlas y eventos, organizados por área, con el documento original:",
-    "summary": "Perfil profesional",
-    "page": "Página"
+    ]
   }
 }

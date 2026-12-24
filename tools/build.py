@@ -18,6 +18,7 @@ import datetime
 import functools
 import hashlib
 import json
+import re
 import shutil
 import sys
 import threading
@@ -25,6 +26,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from markupsafe import Markup, escape
 
 ROOT = Path(__file__).resolve().parent.parent
 ORDER = ['pt-BR', 'es', 'en']
@@ -100,23 +102,9 @@ def projects(common, t):
     return out
 
 
-def research(common, t, code):
-    titles = {p['id']: p['title'] for p in common['projects']}
-    out = []
-    for r in t['cvdoc']['research_items']:
-        d = dict(r)
-        d['official'] = titles[r['id']]
-        d['translated'] = code != 'pt-BR'
-        out.append(d)
-    return out
-
-
 def jsonld(common, t, lang, today):
     url = common['site_url']
-    skills = []
-    for g in t['skills']['groups']:
-        if g['icon'] in ('soil', 'gauge', 'plan', 'cad'):
-            skills.extend(g['items'])
+    skills = [a['title'] for a in t['skills']['areas']] + common['software']
     return {
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
@@ -164,10 +152,16 @@ def version():
     return h.hexdigest()[:8]
 
 
+def junto(text):
+    """Mantém na mesma linha nomes como Civil 3D, MS Project e B-WIM."""
+    return Markup(re.sub(r'Civil 3D|MS Project|B-WIM|\(PR\)', r'<span class="nw">\g<0></span>', str(escape(text))))
+
+
 def environment():
     env = Environment(loader=FileSystemLoader(str(ROOT / 'templates')),
                       autoescape=select_autoescape(['html', 'j2']),
                       undefined=StrictUndefined, trim_blocks=False, lstrip_blocks=False)
+    env.filters['junto'] = junto
     return env
 
 
@@ -186,9 +180,9 @@ def context(common, texts, certs, code, today, v):
     }
     return dict(
         L=lang, langs=langs, t=t, c=common, s=stats(certs, code),
-        projects=projects(common, t), research=research(common, t, code), v=v,
+        projects=projects(common, t), v=v,
         jsonld=jsonld(common, t, lang, today), site_data=site_data,
-        cert_link_label=f'{site}{lang["path"]}',
+        site_label=f'{site}{lang["path"]}'.rstrip('/'),
     )
 
 
